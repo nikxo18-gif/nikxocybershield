@@ -3,86 +3,329 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>NIXO CYBER SHIELD</title>
 
 <style>
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
-body{
-background:#070b14;
-color:white;
+
+html {
+    scroll-behavior: smooth;
 }
-header{
-padding:22px;
-display:flex;
-justify-content:space-between;
-align-items:center;
-background:#101827;
-border-bottom:1px solid #00e5ff;
+
+body {
+    background: #070b16;
+    color: white;
 }
-.logo{
-font-size:22px;
-font-weight:bold;
-color:#00e5ff;
+
+header {
+    background: #101a2b;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #00d9ff;
 }
-.hero{
-text-align:center;
-padding:90px 20px;
-background:linear-gradient(135deg,#071525,#101b35);
+
+.logo {
+    color: #00d9ff;
+    font-size: 22px;
+    font-weight: bold;
 }
-.hero h1{
-font-size:38px;
-color:#00e5ff;
-margin-bottom:18px;
+
+.hero {
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: radial-gradient(circle, #123451, #070b16 75%);
 }
-.hero p{
-color:#b9c8d8;
-font-size:16px;
+
+.hero h1 {
+    font-size: 42px;
+    color: #00d9ff;
+    margin-bottom: 20px;
 }
-.btn{
-display:inline-block;
-margin-top:25px;
-padding:13px 25px;
-background:#00e5ff;
-color:#07101c;
-text-decoration:none;
-border-radius:7px;
-font-weight:bold;
+
+.hero p {
+    color: #c5d5e5;
+    line-height: 1.7;
+    max-width: 600px;
 }
-section{
-padding:45px 20px;
-text-align:center;
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 28px;
+    background: #00d9ff;
+    color: #07111c;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 7px;
 }
-h2{
-color:#00e5ff;
-margin-bottom:25px;
+
+section {
+    padding: 60px 7%;
+    text-align: center;
 }
-.cards{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:18px;
-max-width:1000px;
-margin:auto;
+
+h2 {
+    color: #00d9ff;
+    margin-bottom: 30px;
+    font-size: 28px;
 }
-.card{
-background:#111c2d;
-padding:25px;
-border:1px solid #183b50;
-border-radius:12px;
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    max-width: 1100px;
+    margin: auto;
 }
-.card h3{
-margin-bottom:12px;
-color:#00e5ff;
+
+.card {
+    background: #111d30;
+    padding: 30px 20px;
+    border: 1px solid #17435a;
+    border-radius: 12px;
+    transition: 0.3s;
 }
-.card p{
-color:#b9c8d8;
-line-height:1.6;
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #00d9ff;
 }
-form{
-max-width:450px;
-margin:auto;
-background:#111c
+
+.card h3 {
+    color: #00d9ff;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #bdc9d8;
+    line-height: 1.6;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+    background: #111d30;
+    padding: 28px;
+    border-radius: 12px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    background: #07111e;
+    color: white;
+    border: 1px solid #31516a;
+    border-radius: 7px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #00d9ff;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.notice {
+    max-width: 650px;
+    margin: 25px auto 0;
+    color: #aebdce;
+    line-height: 1.6;
+}
+
+footer {
+    background: #101a2b;
+    padding: 30px 15px;
+    text-align: center;
+    color: #9aabba;
+}
+
+footer span {
+    color: #00d9ff;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡️ NIXO CYBER SHIELD</div>
+</header>
+
+<div class="hero">
+
+    <h1>STOP CYBER CRIME</h1>
+
+    <p>
+        Protect Your Identity.
+        Protect Your Digital World.
+        Together We Can Make The Internet Safer.
+    </p>
+
+    <a href="#report" class="btn">
+        REPORT AN INCIDENT
+    </a>
+
+</div>
+
+<section>
+
+    <h2>OUR SERVICES</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🛡️ Fake ID Reporting</h3>
+            <p>
+                Get guidance to report fake
+                social media profiles.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🚨 Blackmail Help</h3>
+            <p>
+                Learn how to respond safely
+                to online blackmail.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🔍 Scam Detection</h3>
+            <p>
+                Learn to recognize suspicious
+                links and online scams.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🔐 Account Security</h3>
+            <p>
+                Protect your accounts
+                from unauthorized access.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="report">
+
+    <h2>REPORT CYBER INCIDENT</h2>
+
+    <form onsubmit="submitReport(event)">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Your Name"
+            required
+        >
+
+        <select id="incident" required>
+
+            <option value="">Select Incident</option>
+
+            <option>Fake Instagram ID</option>
+            <option>Online Blackmail</option>
+            <option>Online Fraud</option>
+            <option>Cyber Harassment</option>
+            <option>Other Cyber Crime</option>
+
+        </select>
+
+        <textarea
+            id="details"
+            rows="5"
+            placeholder="Describe the incident"
+            required
+        ></textarea>
+
+        <button type="submit">
+            PREPARE REPORT
+        </button>
+
+    </form>
+
+    <p class="notice">
+        This is a demonstration website.
+        Reports are not stored or sent anywhere.
+        For actual complaints, use the official
+        Government Cyber Crime Portal.
+    </p>
+
+</section>
+
+<section>
+
+    <h2>OFFICIAL CYBER HELP</h2>
+
+    <p>
+        Need help with a real cybercrime complaint?
+    </p>
+
+    <a
+        href="https://cybercrime.gov.in/"
+        target="_blank"
+        class="btn"
+    >
+        VISIT CYBER CRIME PORTAL
+    </a>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 <span>NIXO CYBER SHIELD</span>
+    </p>
+
+    <p>Stay Safe. Stay Secure.</p>
+
+</footer>
+
+<script>
+
+function submitReport(event) {
+
+    event.preventDefault();
+
+    alert(
+        "Demo report prepared. " +
+        "No information has been sent or stored. " +
+        "For a real complaint, use the official portal."
+    );
+
+}
+
+</script>
+
+</body>
+</html>
