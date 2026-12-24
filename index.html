@@ -3,134 +3,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NIKXO CYBER SHIELD V5</title>
+<meta name="theme-color" content="#07111c">
+<title>NIKXO CYBER SHIELD V6</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#07111c;
+--panel:#101f30;
+--panel2:#14283b;
+--line:#28465d;
+--text:#eaf5ff;
+--muted:#9bb2c5;
+--green:#00f5a0;
+--blue:#48b9ff;
+--red:#ff687c;
+--yellow:#ffd166;
+}
+
+*{box-sizing:border-box}
 
 body{
-background:#070b12;
-color:#eaf5ff;
-font-family:Arial,sans-serif;
+margin:0;
+background:radial-gradient(circle at 10% 0%,#10334a 0,transparent 35%),var(--bg);
+color:var(--text);
+font:15px/1.55 system-ui,Arial,sans-serif;
 }
 
 header{
-padding:25px;
-background:#101a27;
-border-bottom:2px solid #00ff99;
-text-align:center;
+padding:24px 5%;
+border-bottom:1px solid var(--line);
+background:#07111cef;
+position:sticky;
+top:0;
+z-index:10;
+backdrop-filter:blur(12px);
 }
 
-header h1{
-color:#00ff99;
-font-size:28px;
+.brand{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
 }
 
-header p{color:#9bb4c9;margin-top:8px}
+.brand h1{
+margin:0;
+color:var(--green);
+letter-spacing:1.5px;
+font-size:clamp(21px,4vw,32px);
+}
+
+.brand small{color:var(--muted)}
 
 nav{
 display:flex;
-gap:10px;
-padding:15px;
-overflow-x:auto;
-background:#0d1420;
+gap:8px;
+overflow:auto;
+padding-top:17px;
 }
 
-nav button{
-background:#172538;
-color:white;
-border:1px solid #00ff99;
-padding:12px 18px;
-border-radius:8px;
+nav button,.btn{
+border:1px solid var(--line);
+background:var(--panel2);
+color:var(--text);
+padding:10px 14px;
+border-radius:10px;
 cursor:pointer;
 white-space:nowrap;
+font-weight:650;
 }
 
-nav button:hover{
-background:#00ff99;
-color:#000;
+nav button:hover,.btn:hover{
+border-color:var(--green);
+color:var(--green);
 }
 
-.container{
-padding:20px;
-max-width:1200px;
+.btn.primary{
+background:var(--green);
+color:#04130d;
+border-color:var(--green);
+}
+
+.btn.warn{border-color:#946b2b;color:var(--yellow)}
+.btn.danger{border-color:#874050;color:#ff9cac}
+
+main{
+max-width:1250px;
 margin:auto;
+padding:26px 18px 60px;
 }
 
-.section{
-display:none;
+.view{display:none}
+.view.active{display:block}
+
+.hero{
+padding:30px;
+border:1px solid var(--line);
+border-radius:20px;
+background:linear-gradient(120deg,#102b3d,#101b2b 65%,#12352f);
+margin-bottom:22px;
 }
 
-.section.active{
-display:block;
+.hero h2{
+font-size:clamp(26px,5vw,42px);
+margin:0 0 8px;
 }
 
-h2{
-color:#00ff99;
-margin-bottom:20px;
-}
+.hero h2 span{color:var(--green)}
+.muted{color:var(--muted)}
 
 .grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:18px;
+grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
+gap:16px;
 }
 
 .card{
-background:#111d2c;
-padding:20px;
-border:1px solid #263b50;
-border-radius:14px;
-box-shadow:0 5px 20px #0008;
+background:linear-gradient(145deg,var(--panel),#0d1927);
+border:1px solid var(--line);
+border-radius:16px;
+padding:19px;
+min-width:0;
 }
 
 .card h3{
-color:#00ff99;
-margin-bottom:15px;
+margin:0 0 10px;
+color:var(--green);
+font-size:18px;
+}
+
+.card p{color:var(--muted)}
+
+.stat{
+font-size:28px;
+font-weight:800;
+color:var(--green);
+}
+
+.section-title{
+margin:26px 0 14px;
+color:var(--green);
+}
+
+label{
+display:block;
+margin:9px 0;
+color:var(--muted);
 }
 
 input,textarea,select{
 width:100%;
 padding:12px;
-margin:8px 0;
-background:#07111d;
-border:1px solid #38516b;
-border-radius:7px;
-color:white;
+border:1px solid var(--line);
+border-radius:9px;
+background:#071421;
+color:var(--text);
+margin:5px 0 10px;
+font:inherit;
 }
 
-button.action{
-background:#00ff99;
-color:#00150b;
-padding:12px 18px;
-border:0;
-border-radius:7px;
-font-weight:bold;
-cursor:pointer;
-margin-top:8px;
+textarea{
+min-height:100px;
+resize:vertical;
 }
 
-.result{
-margin-top:12px;
-padding:12px;
-background:#07111d;
-border-radius:8px;
+input[type=checkbox]{
+width:auto;
+margin-right:8px;
+}
+
+input[type=file]{padding:8px}
+
+.out{
+white-space:pre-wrap;
 overflow-wrap:anywhere;
+background:#06111b;
+border:1px solid #20394c;
+padding:12px;
+border-radius:9px;
+margin-top:10px;
+min-height:42px;
 }
+
+.row{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+.pill{
+display:inline-block;
+padding:4px 9px;
+border:1px solid var(--line);
+border-radius:99px;
+color:var(--muted);
+font-size:12px;
+}
+
+.good{color:var(--green)}
+.bad{color:var(--red)}
+.warning{color:var(--yellow)}
+
+.checklist label{color:var(--text)}
 
 footer{
 text-align:center;
 padding:25px;
-color:#71899f;
+color:var(--muted);
+border-top:1px solid var(--line);
 }
 
+a{color:var(--blue)}
+.small{font-size:12px}
+
 .terminal{
-background:#020704;
-color:#00ff99;
-padding:15px;
-min-height:130px;
-border-radius:8px;
-font-family:monospace;
+font-family:ui-monospace,monospace;
+background:#020a0b;
+color:#00f5a0;
+min-height:170px;
+padding:14px;
+border-radius:10px;
+white-space:pre-wrap;
 }
 </style>
 </head>
@@ -138,346 +235,926 @@ font-family:monospace;
 <body>
 
 <header>
-<h1>⚡ NIKXO CYBER SHIELD V5</h1>
-<p>Cyber Security | Ethical Hacking | Learning Lab</p>
-</header>
+<div class="brand">
+<div>
+<h1>⚡ NIKXO CYBER SHIELD <span style="color:#fff">V6</span></h1>
+<small>V4 Core • V5 Learning Lab • V6 Security Toolkit</small>
+</div>
+<span class="pill">EDUCATIONAL • DEFENSIVE • SAFE LABS</span>
+</div>
 
 <nav>
-<button onclick="show('home')">Dashboard</button>
-<button onclick="show('password')">Password Lab</button>
-<button onclick="show('web')">URL Scanner</button>
-<button onclick="show('hash')">Hash Generator</button>
-<button onclick="show('crypto')">Encryption</button>
-<button onclick="show('hacking')">Hacking Lab</button>
-<button onclick="show('terminal')">Linux Lab</button>
-<button onclick="show('quiz')">Challenges</button>
-<button onclick="show('instagram')">Instagram Safety</button>
+<button onclick="showView('home')">Dashboard</button>
+<button onclick="showView('password')">Password Tools</button>
+<button onclick="showView('web')">URL / Web</button>
+<button onclick="showView('network')">IP / DNS</button>
+<button onclick="showView('files')">File Hash</button>
+<button onclick="showView('qr')">QR Scanner</button>
+<button onclick="showView('instagram')">Instagram Safety</button>
+<button onclick="showView('labs')">Ethical Hacking Lab</button>
+<button onclick="showView('crypto')">Crypto Lab</button>
+<button onclick="showView('learn')">Academy / Quiz</button>
 </nav>
+</header>
 
-<div class="container">
+<main>
 
 <!-- DASHBOARD -->
-<section id="home" class="section active">
-<h2>Welcome to Cyber Shield</h2>
+
+<section id="home" class="view active">
+
+<div class="hero">
+<span class="pill">ULTIMATE EDITION</span>
+
+<h2>Defend. Learn. <span>Build.</span></h2>
+
+<p class="muted">
+A practical cyber-safety toolkit with local learning simulators.
+Use scanning tools only on systems and files you own or have permission to assess.
+</p>
+
+<div class="row">
+<button class="btn primary" onclick="showView('labs')">Open Practice Lab</button>
+<button class="btn" onclick="showView('password')">Open Security Tools</button>
+</div>
+</div>
 
 <div class="grid">
+
 <div class="card">
-<h3>🔐 Password Security</h3>
-<p>Create and test strong passwords.</p>
+<h3>🔐 Password Generator</h3>
+<div class="stat">V4</div>
+<p>Generate strong random passwords locally.</p>
 </div>
 
 <div class="card">
-<h3>🌐 Website Safety</h3>
-<p>Learn how to identify suspicious URLs.</p>
+<h3>🌐 URL Safety Inspector</h3>
+<div class="stat">V4</div>
+<p>Check suspicious URL patterns.</p>
 </div>
 
 <div class="card">
-<h3>🛡️ Ethical Hacking</h3>
-<p>Practice cybersecurity in safe simulations.</p>
+<h3>🧪 Practice Simulators</h3>
+<div class="stat">V5</div>
+<p>SQL injection and XSS concepts using harmless local examples.</p>
 </div>
 
 <div class="card">
-<h3>📚 Learning Academy</h3>
-<p>Learn Linux, encryption and web security.</p>
+<h3>🛡️ Defensive Toolkit</h3>
+<div class="stat">V6</div>
+<p>DNS lookup, file hashing, security checklist and incident notes.</p>
 </div>
+
 </div>
+
+<h2 class="section-title">Quick Safety Reminders</h2>
+
+<div class="card">
+<p>
+Never enter Instagram, email, or other account passwords into this website.
+Do not test attacks against real accounts or websites.
+A report draft does not submit a report or guarantee account removal.
+</p>
+</div>
+
 </section>
 
-<!-- PASSWORD -->
-<section id="password" class="section">
-<h2>Password Security Lab</h2>
+<!-- PASSWORD TOOLS -->
+
+<section id="password" class="view">
+
+<h2 class="section-title">🔐 Password Security Tools</h2>
 
 <div class="grid">
 
 <div class="card">
 <h3>Password Generator</h3>
-<input id="passLength" type="number" value="16" min="8" max="64">
-<button class="action" onclick="generatePass()">Generate Password</button>
-<div id="generated" class="result"></div>
-<button class="action" onclick="copyText('generated')">Copy</button>
+
+<label>Password length (8–64)</label>
+<input id="passLen" type="number" min="8" max="64" value="18">
+
+<label>
+<input id="useSymbols" type="checkbox" checked>
+Include symbols
+</label>
+
+<button class="btn primary" onclick="generatePassword()">Generate</button>
+
+<div id="generatedPass" class="out"></div>
+
+<button class="btn" onclick="copyOut('generatedPass')">Copy Password</button>
 </div>
 
 <div class="card">
-<h3>Password Strength</h3>
-<input id="checkPass" type="password" placeholder="Test a sample password">
-<button class="action" onclick="checkStrength()">Check Strength</button>
-<div id="strength" class="result"></div>
-</div>
+<h3>Password Strength Checker</h3>
 
-</div>
-</section>
+<input id="strengthInput" type="password" placeholder="Type a sample password">
 
-<!-- URL -->
-<section id="web" class="section">
-<h2>Website Safety Checker</h2>
+<button class="btn primary" onclick="strengthCheck()">Check Strength</button>
+
+<div id="strengthOut" class="out">
+Your input is checked in this browser only.
+Do not enter a password you currently use.
+</div>
+</div>
 
 <div class="card">
-<h3>URL Inspector</h3>
-<input id="urlInput" placeholder="https://example.com">
-<button class="action" onclick="scanURL()">Inspect URL</button>
-<div id="urlResult" class="result"></div>
-<p style="margin-top:12px;color:#9bb4c9">
-This is a basic pattern checker, not a guarantee that a website is safe.
+<h3>Passphrase Tips</h3>
+<p>
+Use a unique long passphrase for every account.
+Store it in a reputable password manager and enable two-factor authentication.
+Never share one-time codes.
 </p>
 </div>
-</section>
 
-<!-- HASH -->
-<section id="hash" class="section">
-<h2>SHA-256 Hash Generator</h2>
-
-<div class="card">
-<input type="file" id="hashFile">
-<button class="action" onclick="makeHash()">Generate SHA-256</button>
-<div id="hashResult" class="result"></div>
 </div>
 </section>
 
-<!-- CRYPTO -->
-<section id="crypto" class="section">
-<h2>Encryption & Decryption Lab</h2>
+<!-- URL SCANNER -->
 
-<div class="card">
-<h3>Text Encoder</h3>
-<textarea id="cryptoText" placeholder="Enter sample text"></textarea>
-<button class="action" onclick="encodeText()">Encode</button>
-<button class="action" onclick="decodeText()">Decode</button>
-<div id="cryptoResult" class="result"></div>
-<p style="color:#9bb4c9;margin-top:10px">
-Educational Base64 encoding only. This is not secure encryption.
-</p>
-</div>
-</section>
+<section id="web" class="view">
 
-<!-- HACKING -->
-<section id="hacking" class="section">
-<h2>Ethical Hacking Practice Lab</h2>
+<h2 class="section-title">🌐 URL & Website Safety</h2>
 
 <div class="grid">
 
 <div class="card">
-<h3>SQL Injection Simulator</h3>
-<p>Learn how unsafe database queries can be exploited.</p>
-<input id="sqlInput" placeholder="Try a sample input">
-<button class="action" onclick="sqlLab()">Run Simulation</button>
-<div id="sqlResult" class="result"></div>
+<h3>URL Pattern Inspector</h3>
+
+<input id="urlInput" placeholder="https://example.com">
+
+<button class="btn primary" onclick="inspectURL()">Inspect URL</button>
+
+<div id="urlOut" class="out"></div>
 </div>
 
 <div class="card">
-<h3>XSS Learning Simulator</h3>
-<p>Understand why websites must safely handle user input.</p>
-<input id="xssInput" placeholder="Enter sample HTML text">
-<button class="action" onclick="xssLab()">Analyze Input</button>
-<div id="xssResult" class="result"></div>
+<h3>Phishing Awareness</h3>
+
+<p>
+Warning signs include misspelled domains, unexpected urgency,
+requests for passwords/OTP, unusual payment demands and links
+that do not match the claimed organisation.
+</p>
+
+<p class="warning">
+A URL pattern check is not a malware scan or proof of legitimacy.
+</p>
 </div>
 
 <div class="card">
-<h3>Security Learning</h3>
-<p>Learn these important topics:</p>
-<ul style="padding:20px;line-height:2">
-<li>OWASP Top 10</li>
-<li>Authentication Security</li>
-<li>Access Control</li>
-<li>Secure Coding</li>
-<li>Network Protection</li>
-</ul>
-</div>
+<h3>Website Security Check</h3>
 
-<div class="card">
-<h3>Security Checklist</h3>
-<label><input type="checkbox"> Use HTTPS</label><br><br>
-<label><input type="checkbox"> Enable 2FA</label><br><br>
-<label><input type="checkbox"> Update Software</label><br><br>
-<label><input type="checkbox"> Use Strong Passwords</label>
+<p>
+Check manually: HTTPS, correct domain spelling, privacy/contact details,
+browser warnings, and whether the page unexpectedly asks for credentials.
+This static page cannot reliably test remote server configuration.
+</p>
 </div>
 
 </div>
 </section>
 
-<!-- TERMINAL -->
-<section id="terminal" class="section">
-<h2>Linux Terminal Learning Simulator</h2>
+<!-- IP AND DNS -->
+
+<section id="network" class="view">
+
+<h2 class="section-title">📡 IP & DNS Information</h2>
+
+<div class="grid">
 
 <div class="card">
-<p>Try: help, date, whoami, pwd, clear</p>
-<input id="terminalInput" placeholder="Enter learning command">
-<button class="action" onclick="runTerminal()">Run</button>
-<div id="terminalOutput" class="terminal"></div>
+<h3>Public IP Lookup</h3>
+
+<p>
+Requests public IP information from ipapi.co.
+Your IP is shared with that service when you click.
+</p>
+
+<button class="btn primary" onclick="getIP()">Lookup My Public IP</button>
+
+<div id="ipOut" class="out"></div>
+</div>
+
+<div class="card">
+<h3>DNS Lookup</h3>
+
+<label>Domain Name</label>
+<input id="dnsDomain" placeholder="example.com">
+
+<label>Record Type</label>
+
+<select id="dnsType">
+<option>A</option>
+<option>AAAA</option>
+<option>MX</option>
+<option>TXT</option>
+<option>NS</option>
+<option>CNAME</option>
+</select>
+
+<button class="btn primary" onclick="dnsLookup()">Lookup DNS</button>
+
+<div id="dnsOut" class="out"></div>
+
+<p class="small">Uses Google's public DNS-over-HTTPS service.</p>
+</div>
+
 </div>
 </section>
 
-<!-- QUIZ -->
-<section id="quiz" class="section">
-<h2>Cyber Security Challenges</h2>
+<!-- FILE HASH -->
+
+<section id="files" class="view">
+
+<h2 class="section-title">📁 File Integrity – SHA-256</h2>
 
 <div class="card">
-<h3>Question 1</h3>
-<p>Which protocol protects website connections?</p>
-<button class="action" onclick="answer('wrong')">HTTP</button>
-<button class="action" onclick="answer('right')">HTTPS</button>
-<div id="quizResult" class="result"></div>
+
+<p>
+Select a file to calculate its SHA-256 hash locally in your browser.
+The file is not uploaded.
+</p>
+
+<input id="hashFile" type="file">
+
+<button class="btn primary" onclick="hashFile()">Generate SHA-256</button>
+
+<div id="hashOut" class="out"></div>
+
+</div>
+</section>
+
+<!-- QR SCANNER -->
+
+<section id="qr" class="view">
+
+<h2 class="section-title">▦ QR Code Scanner</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Scan with Camera</h3>
+
+<p>
+Allow camera permission only on a device you control.
+Check a QR destination before opening it.
+</p>
+
+<button class="btn primary" onclick="startQR()">Start Scanner</button>
+
+<button class="btn" onclick="stopQR()">Stop</button>
+
+<div id="qr-reader" style="max-width:420px;margin-top:14px"></div>
+
+<div id="qrOut" class="out"></div>
+</div>
+
+<div class="card">
+<h3>QR Safety</h3>
+
+<p>
+Do not open shortened or unexpected links.
+A QR code can lead to a phishing page just like an ordinary link.
+</p>
+</div>
+
 </div>
 </section>
 
 <!-- INSTAGRAM -->
-<section id="instagram" class="section">
-<h2>Instagram Safety Centre</h2>
+
+<section id="instagram" class="view">
+
+<h2 class="section-title">📸 Instagram Safety Centre</h2>
 
 <div class="grid">
+
 <div class="card">
 <h3>Profile Link Inspector</h3>
+
 <input id="instaURL" placeholder="https://www.instagram.com/username/">
-<button class="action" onclick="inspectInsta()">Inspect</button>
-<div id="instaResult" class="result"></div>
+
+<button class="btn primary" onclick="inspectInsta()">Inspect Profile Link</button>
+
+<div id="instaOut" class="out"></div>
+
+<p class="small">
+Checks URL format only. It cannot verify account identity or content.
+</p>
 </div>
 
 <div class="card">
 <h3>Complaint Draft Generator</h3>
-<input id="profileURL" placeholder="Instagram profile URL">
-<select id="category">
-<option>Bullying/Harassment</option>
-<option>Privacy Violation</option>
+
+<input id="reportURL" placeholder="Profile or post URL">
+
+<select id="reportCategory">
+<option>Privacy violation / photo used without permission</option>
+<option>Bullying or harassment</option>
 <option>Impersonation</option>
+<option>Other genuine abuse</option>
 </select>
-<textarea id="details" placeholder="Describe the actual incident"></textarea>
-<button class="action" onclick="complaint()">Generate Draft</button>
-<div id="complaintResult" class="result"></div>
-<button class="action" onclick="copyText('complaintResult')">Copy Draft</button>
+
+<textarea id="reportDetails" placeholder="Describe what happened factually. Include dates and post details, not insults or guesses."></textarea>
+
+<button class="btn primary" onclick="makeReport()">Generate Complaint Draft</button>
+
+<div id="reportOut" class="out"></div>
+
+<button class="btn" onclick="copyOut('reportOut')">Copy Draft</button>
 </div>
 
 <div class="card">
-<h3>Official Instagram Reporting</h3>
-<p>Open Instagram's official Help Centre to report a genuine violation.</p>
-<button class="action" onclick="window.open('https://help.instagram.com/','_blank')">Open Help Centre</button>
+<h3>Evidence Checklist</h3>
+
+<div class="checklist">
+<label><input type="checkbox"> Profile/post link saved</label>
+<label><input type="checkbox"> Relevant screenshots saved securely</label>
+<label><input type="checkbox"> Dates and context noted</label>
+<label><input type="checkbox"> Affected person has reviewed the report</label>
+<label><input type="checkbox"> No private content shared publicly</label>
 </div>
+
+<p class="small">
+Checkboxes are not submitted or stored on a server.
+</p>
+</div>
+
+<div class="card">
+<h3>Official Reporting</h3>
+
+<p>
+Use Instagram's own in-app report flow or Help Centre.
+This website cannot submit reports or disable accounts.
+</p>
+
+<a class="btn primary" href="https://help.instagram.com/" target="_blank" rel="noopener">
+Open Instagram Help Centre
+</a>
+</div>
+
 </div>
 </section>
 
+<!-- ETHICAL HACKING LAB -->
+
+<section id="labs" class="view">
+
+<h2 class="section-title">🧪 Ethical Hacking Practice Lab</h2>
+
+<p class="muted">
+All exercises below are local concept demonstrations.
+They do not connect to or attack real systems.
+</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>SQL Injection Concept Simulator</h3>
+
+<p>See why string-concatenated SQL is unsafe. No real database is contacted.</p>
+
+<input id="sqlSample" placeholder="Enter a sample username">
+
+<button class="btn primary" onclick="sqlDemo()">Analyze Sample</button>
+
+<div id="sqlOut" class="out"></div>
 </div>
 
+<div class="card">
+<h3>XSS Input Safety Checker</h3>
+
+<p>
+Checks a sample text for a few risky HTML patterns.
+The input is displayed as text, never executed.
+</p>
+
+<textarea id="xssSample" placeholder="Paste harmless sample text"></textarea>
+
+<button class="btn primary" onclick="xssDemo()">Analyze Sample</button>
+
+<div id="xssOut" class="out"></div>
+</div>
+
+<div class="card">
+<h3>Access Control Concepts</h3>
+
+<p>
+Learn: deny by default, check permissions on the server,
+validate ownership for every object, and never trust a hidden button as security.
+</p>
+</div>
+
+<div class="card">
+<h3>OWASP Learning Path</h3>
+
+<p>
+Study authentication, access control, cryptography, injection prevention,
+security logging, and secure configuration.
+Practice only in intentionally vulnerable training labs with permission.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- CRYPTO -->
+
+<section id="crypto" class="view">
+
+<h2 class="section-title">🔏 Cryptography Lab</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Base64 Encoder / Decoder</h3>
+
+<textarea id="baseText" placeholder="Enter text or Base64"></textarea>
+
+<button class="btn primary" onclick="baseEncode()">Encode</button>
+
+<button class="btn" onclick="baseDecode()">Decode</button>
+
+<div id="baseOut" class="out"></div>
+
+<p class="small warning">
+Base64 is encoding, not encryption. Do not use it to protect secrets.
+</p>
+</div>
+
+<div class="card">
+<h3>Random Token Generator</h3>
+
+<label>Bytes (8–64)</label>
+
+<input id="tokenBytes" type="number" min="8" max="64" value="24">
+
+<button class="btn primary" onclick="makeToken()">Generate Token</button>
+
+<div id="tokenOut" class="out"></div>
+
+<button class="btn" onclick="copyOut('tokenOut')">Copy</button>
+</div>
+
+</div>
+</section>
+
+<!-- ACADEMY -->
+
+<section id="learn" class="view">
+
+<h2 class="section-title">🎓 Cyber Academy & Quiz</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Learning Roadmap</h3>
+
+<ol class="muted">
+<li>Computer and networking basics</li>
+<li>Linux fundamentals</li>
+<li>HTTP, DNS and TLS</li>
+<li>HTML, JavaScript and secure coding</li>
+<li>Authentication and access control</li>
+<li>OWASP Top 10 concepts</li>
+<li>Defensive monitoring and incident response</li>
+</ol>
+</div>
+
+<div class="card">
+<h3>Quick Quiz</h3>
+
+<p>What should you do if an unexpected message asks for your OTP?</p>
+
+<button class="btn" onclick="quizAnswer(false)">Share it to verify</button>
+
+<button class="btn primary" onclick="quizAnswer(true)">Never share it; verify through the official app</button>
+
+<div id="quizOut" class="out"></div>
+</div>
+
+<div class="card">
+<h3>India Cybercrime Support</h3>
+
+<p>
+For cybercrime complaints in India, use the official National Cyber Crime Reporting Portal.
+For urgent financial cyber fraud, call 1930 promptly.
+</p>
+
+<a class="btn primary" href="https://cybercrime.gov.in/" target="_blank" rel="noopener">
+Open Cyber Crime Portal
+</a>
+
+<p class="small">Use accurate details and keep evidence. Do not make false reports.</p>
+</div>
+
+</div>
+</section>
+
+</main>
+
 <footer>
-NIKXO CYBER SHIELD V5 | Learn Cyber Security Responsibly
+NIKXO CYBER SHIELD V6 • Built for learning and defence • No unauthorised access
 </footer>
 
 <script>
 
-function show(id){
-document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+// NAVIGATION
+
+function showView(id){
+document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
 document.getElementById(id).classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
 }
 
-function generatePass(){
-let n=Math.max(8,Math.min(64,Number(document.getElementById('passLength').value)||16));
-let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
-let arr=new Uint32Array(n);
-crypto.getRandomValues(arr);
-let p=Array.from(arr,x=>chars[x%chars.length]).join('');
-document.getElementById('generated').textContent=p;
+// COPY
+
+function copyOut(id){
+let t=document.getElementById(id).innerText;
+if(!t)return;
+
+navigator.clipboard.writeText(t)
+.then(()=>alert('Copied'))
+.catch(()=>alert('Copy unavailable; select and copy manually.'));
 }
 
-function checkStrength(){
-let p=document.getElementById('checkPass').value;
-let score=0;
-if(p.length>=12)score++;
-if(/[A-Z]/.test(p))score++;
-if(/[a-z]/.test(p))score++;
-if(/[0-9]/.test(p))score++;
-if(/[^A-Za-z0-9]/.test(p))score++;
-document.getElementById('strength').textContent=
-score>=4?'Strong sample password':score>=3?'Moderate sample password':'Weak sample password';
+// PASSWORD GENERATOR
+
+function generatePassword(){
+
+let n=Math.max(8,Math.min(64,Number(document.getElementById('passLen').value)||18));
+
+let chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+
+if(document.getElementById('useSymbols').checked){
+chars+='!@#$%^&*()-_=+';
 }
 
-function scanURL(){
-let u=document.getElementById('urlInput').value.trim();
-let r=document.getElementById('urlResult');
+let a=new Uint32Array(n);
+crypto.getRandomValues(a);
+
+document.getElementById('generatedPass').textContent=
+Array.from(a,x=>chars[x%chars.length]).join('');
+}
+
+// PASSWORD STRENGTH
+
+function strengthCheck(){
+
+let p=document.getElementById('strengthInput').value;
+let s=0;
+
+if(p.length>=14)s++;
+if(/[a-z]/.test(p))s++;
+if(/[A-Z]/.test(p))s++;
+if(/[0-9]/.test(p))s++;
+if(/[^A-Za-z0-9]/.test(p))s++;
+
+document.getElementById('strengthOut').textContent=
+!p?'Enter a sample password.':
+s>=5?'Strong pattern (still use a unique password).':
+s>=3?'Moderate pattern; use a longer unique passphrase.':
+'Weak pattern; make it longer and unique.';
+}
+
+// URL INSPECTOR
+
+function inspectURL(){
+
+let v=document.getElementById('urlInput').value.trim();
+let o=document.getElementById('urlOut');
+
 try{
-let x=new URL(u);
-let warnings=[];
-if(x.protocol!=='https:')warnings.push('Not using HTTPS');
-if(x.username||x.password)warnings.push('Contains embedded credentials');
-if(x.hostname.includes('xn--'))warnings.push('Internationalized domain - inspect carefully');
-r.textContent=warnings.length?'Warnings: '+warnings.join(', '):'Basic URL format looks okay. This does not prove the site is safe.';
-}catch(e){r.textContent='Enter a valid full URL.'}
+
+let u=new URL(v);
+let w=[];
+
+if(!['https:','http:'].includes(u.protocol))w.push('Unusual protocol');
+
+if(u.protocol!=='https:')w.push('Not HTTPS');
+
+if(u.username||u.password)w.push('URL contains embedded credentials');
+
+if(u.hostname.startsWith('xn--')||u.hostname.includes('.xn--')){
+w.push('Punycode domain: inspect spelling carefully');
 }
 
-async function makeHash(){
+if(/\d+\.\d+\.\d+\.\d+/.test(u.hostname)){
+w.push('Uses an IP address instead of a familiar domain');
+}
+
+if(u.hostname.split('.').length>4){
+w.push('Many subdomains');
+}
+
+o.textContent=
+'Host: '+u.hostname+'\n'+
+(w.length?'Warnings:\n• '+w.join('\n• '):'No listed warning pattern found.')+
+'\nThis is not a reputation or malware scan.';
+
+}catch(e){
+
+o.textContent='Enter a complete valid URL, e.g. https://example.com';
+
+}
+}
+
+// PUBLIC IP
+
+async function getIP(){
+
+let o=document.getElementById('ipOut');
+o.textContent='Contacting ipapi.co…';
+
+try{
+
+let r=await fetch('https://ipapi.co/json/');
+
+if(!r.ok)throw Error('Service unavailable');
+
+let d=await r.json();
+
+o.textContent=
+'IP: '+(d.ip||'N/A')+
+'\nCity: '+(d.city||'N/A')+
+'\nRegion: '+(d.region||'N/A')+
+'\nCountry: '+(d.country_name||'N/A')+
+'\nOrganisation: '+(d.org||'N/A');
+
+}catch(e){
+
+o.textContent='Lookup unavailable. Check connection or try later.';
+
+}
+}
+
+// DNS LOOKUP
+
+async function dnsLookup(){
+
+let d=document.getElementById('dnsDomain').value.trim();
+let t=document.getElementById('dnsType').value;
+let o=document.getElementById('dnsOut');
+
+if(!/^[a-z0-9.-]+$/i.test(d)){
+o.textContent='Enter a domain name only.';
+return;
+}
+
+o.textContent='Looking up…';
+
+try{
+
+let r=await fetch(
+'https://dns.google/resolve?name='+
+encodeURIComponent(d)+'&type='+t
+);
+
+let j=await r.json();
+
+o.textContent=(j.Answer||[])
+.map(x=>x.data+' (TTL '+x.TTL+')')
+.join('\n')||'No answer returned. Status: '+j.Status;
+
+}catch(e){
+
+o.textContent='DNS service unavailable.';
+
+}
+}
+
+// FILE HASH
+
+async function hashFile(){
+
 let f=document.getElementById('hashFile').files[0];
-if(!f)return alert('Choose a file first');
+let o=document.getElementById('hashOut');
+
+if(!f){
+o.textContent='Choose a file first.';
+return;
+}
+
+try{
+
 let b=await f.arrayBuffer();
 let h=await crypto.subtle.digest('SHA-256',b);
-document.getElementById('hashResult').textContent=
-Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,'0')).join('');
-}
 
-function encodeText(){
-let t=document.getElementById('cryptoText').value;
-document.getElementById('cryptoResult').textContent=btoa(unescape(encodeURIComponent(t)));
-}
+o.textContent=
+Array.from(new Uint8Array(h))
+.map(x=>x.toString(16).padStart(2,'0'))
+.join('');
 
-function decodeText(){
-try{
-let t=document.getElementById('cryptoText').value;
-document.getElementById('cryptoResult').textContent=decodeURIComponent(escape(atob(t)));
 }catch(e){
-document.getElementById('cryptoResult').textContent='Invalid Base64 text';
+
+o.textContent='Hashing failed. Open this page over HTTPS.';
+
 }
 }
 
-function sqlLab(){
-document.getElementById('sqlResult').textContent=
-'Simulation only: real applications must use parameterized queries and safe database access.';
+// QR SCANNER
+
+let qrScanner=null;
+
+async function startQR(){
+
+let o=document.getElementById('qrOut');
+
+if(!window.Html5Qrcode){
+o.textContent='QR library did not load. Check internet connection.';
+return;
 }
 
-function xssLab(){
-let t=document.getElementById('xssInput').value;
-let dangerous=/<script|javascript:|onerror\s*=/i.test(t);
-document.getElementById('xssResult').textContent=
-dangerous?'Potentially unsafe pattern detected in this sample.':'No listed pattern detected. This is not a complete security scan.';
+try{
+
+if(qrScanner){
+await stopQR();
 }
 
-function runTerminal(){
-let c=document.getElementById('terminalInput').value.trim();
-let o=document.getElementById('terminalOutput');
-let commands={
-help:'Available learning commands: help, date, whoami, pwd, clear',
-whoami:'student@nikxo-lab',
-pwd:'/home/student/practice',
-date:new Date().toString()
-};
-if(c==='clear'){o.textContent='';return}
-o.textContent+='\n$ '+c+'\n'+(commands[c]||'Unknown simulator command. Type help.');
+qrScanner=new Html5Qrcode('qr-reader');
+
+await qrScanner.start(
+{facingMode:'environment'},
+{fps:10,qrbox:{width:230,height:230}},
+text=>{
+o.textContent='Scanned text/link:\n'+text+
+'\nReview it carefully before opening.';
+stopQR();
+}
+);
+
+o.textContent='Camera started.';
+
+}catch(e){
+
+o.textContent='Could not start camera. Allow camera permission and use HTTPS.';
+
+}
 }
 
-function answer(a){
-document.getElementById('quizResult').textContent=
-a==='right'?'Correct! HTTPS protects connections using encryption.':'Not quite. Try again!';
+async function stopQR(){
+
+if(qrScanner){
+
+try{
+
+if(qrScanner.isScanning){
+await qrScanner.stop();
 }
+
+await qrScanner.clear();
+
+}catch(e){}
+
+qrScanner=null;
+
+}
+}
+
+// INSTAGRAM LINK
 
 function inspectInsta(){
-let u=document.getElementById('instaURL').value.trim();
-let r=document.getElementById('instaResult');
+
+let v=document.getElementById('instaURL').value.trim();
+let o=document.getElementById('instaOut');
+
 try{
-let x=new URL(u);
-if(x.hostname!=='www.instagram.com'&&x.hostname!=='instagram.com')throw 0;
-r.textContent='Instagram profile URL format accepted. This does not verify the account.';
-}catch(e){r.textContent='Enter a valid Instagram profile URL.'}
+
+let u=new URL(v);
+
+if(
+!['instagram.com','www.instagram.com'].includes(u.hostname)||
+!u.pathname.split('/').filter(Boolean).length
+)throw 0;
+
+o.textContent=
+'Instagram URL format accepted. This does not verify who owns the account or whether a violation occurred.';
+
+}catch(e){
+
+o.textContent=
+'Enter a full profile URL such as https://www.instagram.com/username/';
+
+}
 }
 
-function complaint(){
-let u=document.getElementById('profileURL').value.trim();
-let c=document.getElementById('category').value;
-let d=document.getElementById('details').value.trim();
-document.getElementById('complaintResult').textContent=
-'Category: '+c+'\nProfile: '+u+'\nDetails: '+d+
-'\nPlease review this report and take appropriate action if a violation is confirmed.';
+// COMPLAINT DRAFT
+
+function makeReport(){
+
+let u=document.getElementById('reportURL').value.trim();
+let c=document.getElementById('reportCategory').value;
+let d=document.getElementById('reportDetails').value.trim();
+
+if(!u||!d){
+
+document.getElementById('reportOut').textContent=
+'Add the profile/post URL and factual incident details first.';
+
+return;
+
 }
 
-function copyText(id){
-let t=document.getElementById(id).textContent;
-if(!t)return;
-navigator.clipboard.writeText(t).then(()=>alert('Copied!')).catch(()=>alert('Copy unavailable'));
+document.getElementById('reportOut').textContent=
+'Category: '+c+
+'\nURL: '+u+
+'\nDetails: '+d+
+'\n\nPlease review this content under the platform policies and take appropriate action if a violation is confirmed. I can provide relevant evidence.';
+
+}
+
+// SQL SIMULATOR
+
+function sqlDemo(){
+
+let v=document.getElementById('sqlSample').value;
+let o=document.getElementById('sqlOut');
+
+o.textContent=
+'Local demonstration only. Treat all user input as data, never as executable SQL. Use parameterized queries/prepared statements and least-privilege database accounts. Sample length: '+
+v.length+' characters.';
+
+}
+
+// XSS SIMULATOR
+
+function xssDemo(){
+
+let v=document.getElementById('xssSample').value;
+let o=document.getElementById('xssOut');
+
+let patterns=/<\s*script|javascript\s*:|on\w+\s*=|<\s*iframe/i.test(v);
+
+o.textContent=
+(patterns?'Potential risky markup pattern found in this sample.':'No listed risky pattern found.')+
+'\nAlways encode output for its context, sanitize where appropriate, and use a Content Security Policy. This checker is incomplete and never executes the input.';
+
+}
+
+// BASE64 ENCODER
+
+function baseEncode(){
+
+try{
+
+document.getElementById('baseOut').textContent=
+btoa(unescape(encodeURIComponent(
+document.getElementById('baseText').value
+)));
+
+}catch(e){
+
+document.getElementById('baseOut').textContent='Could not encode text.';
+
+}
+}
+
+// BASE64 DECODER
+
+function baseDecode(){
+
+try{
+
+document.getElementById('baseOut').textContent=
+decodeURIComponent(escape(atob(
+document.getElementById('baseText').value.trim()
+)));
+
+}catch(e){
+
+document.getElementById('baseOut').textContent='Invalid Base64 input.';
+
+}
+}
+
+// RANDOM TOKEN
+
+function makeToken(){
+
+let n=Math.max(8,Math.min(64,Number(document.getElementById('tokenBytes').value)||24));
+
+let a=new Uint8Array(n);
+
+crypto.getRandomValues(a);
+
+document.getElementById('tokenOut').textContent=
+Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');
+
+}
+
+// QUIZ
+
+function quizAnswer(ok){
+
+document.getElementById('quizOut').textContent=
+ok?
+'Correct. Never share OTPs; verify requests using the official app or website.':
+'Incorrect. Never share an OTP, even with someone claiming to be support.';
+
 }
 
 </script>
+
 </body>
 </html>
