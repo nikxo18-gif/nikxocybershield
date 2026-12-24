@@ -3,66 +3,119 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NIKXO CYBER SHIELD V3</title>
+<title>NIKXO CYBER SHIELD V4</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
 
 :root{
 --bg:#050a08;
---card:#0c1911;
+--card:#0d1912;
 --green:#00ff88;
---text:white;
---muted:#a6b7ad;
+--text:#fff;
+--muted:#aabbb0;
 }
 
-body{background:var(--bg);color:var(--text);transition:.3s}
+body{
+background:var(--bg);
+color:var(--text);
+transition:.3s;
+}
 
 header{
-padding:20px 6%;
+padding:18px 5%;
 display:flex;
 justify-content:space-between;
 align-items:center;
-background:#07110bee;
+flex-wrap:wrap;
+gap:15px;
+background:#07110bf5;
 border-bottom:1px solid #164b30;
-position:sticky;top:0;z-index:10;
+position:sticky;
+top:0;
+z-index:10;
 }
 
-.logo{font-size:22px;font-weight:bold;color:var(--green)}
+.logo{
+font-size:22px;
+font-weight:bold;
+color:var(--green);
+}
 
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:13px}
+nav{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
 
-button{cursor:pointer}
+nav a{
+color:white;
+text-decoration:none;
+font-size:13px;
+}
+
+button{
+cursor:pointer;
+}
+
+#theme{
+background:transparent;
+color:var(--green);
+border:1px solid var(--green);
+padding:9px 13px;
+border-radius:7px;
+}
 
 .hero{
-padding:85px 6%;
+padding:85px 5%;
 text-align:center;
 background:radial-gradient(circle,#12452b,#050a08 70%);
 }
 
-.hero h1{font-size:clamp(35px,7vw,65px);margin:12px}
-.hero span{color:var(--green)}
-.hero p{color:var(--muted);line-height:1.8}
-
-.btn{
-background:var(--green);color:black;
-border:0;padding:13px 22px;
-border-radius:7px;font-weight:bold;
-margin-top:20px;
+.hero h1{
+font-size:clamp(34px,7vw,65px);
+margin:12px;
 }
 
-.clock{color:var(--green);margin-top:20px}
+.hero span,.title span{
+color:var(--green);
+}
 
-section{padding:60px 6%}
+.hero p{
+color:var(--muted);
+line-height:1.8;
+}
 
-.title{text-align:center;margin-bottom:35px}
-.title h2{font-size:30px}
-.title span{color:var(--green)}
+.clock{
+margin-top:20px;
+color:var(--green);
+}
+
+section{
+padding:60px 5%;
+scroll-margin-top:100px;
+}
+
+.title{
+text-align:center;
+margin-bottom:35px;
+}
+
+.title h2{
+font-size:30px;
+margin-bottom:10px;
+}
 
 .grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(235px,1fr));
 gap:20px;
 }
 
@@ -75,76 +128,146 @@ transition:.3s;
 }
 
 .card:hover{
-transform:translateY(-5px);
+transform:translateY(-4px);
 border-color:var(--green);
 box-shadow:0 0 20px #00ff8825;
 }
 
-.icon{font-size:32px;margin-bottom:13px}
-.card h3{color:var(--green);margin-bottom:12px}
-.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.icon{
+font-size:32px;
+margin-bottom:15px;
+}
 
-input{
-width:100%;padding:13px;
-margin:12px 0;
+.card h3{
+color:var(--green);
+margin-bottom:12px;
+}
+
+.card p{
+color:var(--muted);
+font-size:14px;
+line-height:1.7;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin:10px 0;
 background:#07120b;
 border:1px solid #28543a;
-border-radius:6px;color:white;
+border-radius:7px;
+color:white;
+outline:none;
+}
+
+textarea{
+min-height:100px;
+resize:vertical;
 }
 
 .action{
 background:var(--green);
-color:black;border:0;
-padding:11px 15px;
-border-radius:6px;
+color:#001b0d;
+border:0;
+padding:12px 16px;
+border-radius:7px;
 font-weight:bold;
 margin-top:8px;
 }
 
-.result{color:var(--green);margin-top:13px;line-height:1.7;white-space:pre-line}
+.secondary{
+background:#163b26;
+color:var(--green);
+border:1px solid var(--green);
+}
+
+.result{
+color:var(--green);
+margin-top:14px;
+line-height:1.8;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+font-size:14px;
+}
 
 .stat{
-font-size:30px;color:var(--green);
-font-weight:bold;margin-bottom:8px;
+font-size:30px;
+color:var(--green);
+font-weight:bold;
+margin-bottom:10px;
 }
 
 .quiz-option{
-width:100%;padding:13px;
-margin:7px 0;
+display:block;
+width:100%;
 text-align:left;
+padding:13px;
+margin:8px 0;
 background:#10251a;
 border:1px solid #28543a;
-color:white;border-radius:6px;
+color:white;
+border-radius:7px;
+}
+
+.checkline{
+display:block;
+color:var(--muted);
+padding:9px 0;
+}
+
+.checkline input{
+width:auto;
+margin-right:10px;
+}
+
+#reader{
+max-width:400px;
+margin-top:15px;
 }
 
 footer{
-padding:35px;text-align:center;
+text-align:center;
+padding:35px;
 border-top:1px solid #174a30;
 color:var(--muted);
 }
 
-#theme{
-background:transparent;
-border:1px solid var(--green);
+footer span{
 color:var(--green);
-padding:9px;border-radius:6px;
 }
 
 body.light{
 --bg:#eaf4ed;
---card:white;
+--card:#fff;
 --text:#102019;
 --muted:#52665a;
 }
 
-body.light header{background:#eaf4ed}
-body.light nav a{color:#102019}
-body.light input{background:white;color:#102019}
+body.light header{
+background:#eaf4ed;
+}
+
+body.light nav a{
+color:#102019;
+}
+
+body.light input,
+body.light textarea,
+body.light select{
+background:white;
+color:#102019;
+}
 
 @media(max-width:650px){
-header{flex-direction:column;gap:15px}
-nav{justify-content:center}
-section{padding:45px 5%}
+header{
+flex-direction:column;
+}
+nav{
+justify-content:center;
+}
+section{
+padding:45px 5%;
+}
 }
 </style>
 </head>
@@ -152,56 +275,77 @@ section{padding:45px 5%}
 <body>
 
 <header>
+
 <div class="logo">⚡ NIKXO CYBER</div>
+
 <nav>
 <a href="#home">Home</a>
 <a href="#dashboard">Dashboard</a>
 <a href="#tools">Tools</a>
 <a href="#instagram">Instagram</a>
 <a href="#quiz">Quiz</a>
+<a href="#help">Help</a>
 </nav>
+
 <button id="theme" onclick="toggleTheme()">☀ Theme</button>
+
 </header>
 
-<div class="hero" id="home">
+<section class="hero" id="home">
+
 <h1>WELCOME TO</h1>
 <h1><span>NIKXO CYBER SHIELD</span></h1>
-<p>ADVANCED DIGITAL SECURITY PLATFORM</p>
-<p>Explore Security Tools | Learn | Stay Protected</p>
-<button class="btn" onclick="document.getElementById('tools').scrollIntoView()">EXPLORE TOOLS →</button>
+
+<p>ULTIMATE CYBER SECURITY PLATFORM</p>
+<p>Learn • Analyze • Protect • Stay Secure</p>
+
+<button class="action" onclick="go('tools')">
+EXPLORE SECURITY TOOLS →
+</button>
+
 <div class="clock" id="clock"></div>
-</div>
+
+</section>
 
 <section id="dashboard">
+
 <div class="title">
 <h2>PREMIUM <span>DASHBOARD</span></h2>
+<p>Your Cyber Security Control Centre</p>
 </div>
 
 <div class="grid">
+
 <div class="card">
-<div class="stat">12+</div>
-<h3>Security Features</h3>
-<p>Explore available security tools.</p>
+<div class="stat">V4</div>
+<h3>Platform Version</h3>
+<p>Ultimate Pro Edition</p>
 </div>
-<div class="card">
-<div class="stat">24/7</div>
-<h3>Digital Awareness</h3>
-<p>Stay informed about online safety.</p>
-</div>
+
 <div class="card">
 <div class="stat" id="visits">0</div>
-<h3>Local Tool Visits</h3>
-<p>Tool interactions in this browser.</p>
+<h3>Tool Activities</h3>
+<p>Activities recorded in this browser.</p>
 </div>
+
 <div class="card">
-<div class="stat">V3</div>
-<h3>Platform Version</h3>
-<p>NIKXO Cyber Shield Ultimate Edition.</p>
+<div class="stat" id="score">0%</div>
+<h3>Security Checklist</h3>
+<p>Complete your personal safety checklist.</p>
 </div>
+
+<div class="card">
+<div class="stat">24/7</div>
+<h3>Cyber Awareness</h3>
+<p>Learn safe digital practices.</p>
 </div>
+
+</div>
+
 </section>
 
 <section id="tools">
+
 <div class="title">
 <h2>ADVANCED <span>CYBER TOOLS</span></h2>
 </div>
@@ -210,53 +354,89 @@ section{padding:45px 5%}
 
 <div class="card">
 <div class="icon">🔐</div>
-<h3>Password Generator</h3>
+<h3>Password Generator Pro</h3>
 <p>Generate a random password locally.</p>
+
 <input id="passLength" type="number" min="12" max="32" value="16">
-<button class="action" onclick="generatePassword()">Generate Password</button>
+
+<button class="action" onclick="generatePassword()">Generate</button>
+<button class="action secondary" onclick="copyText('generated')">Copy</button>
+
 <div class="result" id="generated"></div>
 </div>
 
 <div class="card">
 <div class="icon">🛡️</div>
 <h3>Password Strength</h3>
-<p>Test a sample password locally.</p>
 <input id="password" type="password" placeholder="Test password">
+
 <button class="action" onclick="checkPassword()">Check Strength</button>
+
 <div class="result" id="passwordResult"></div>
 </div>
 
 <div class="card">
 <div class="icon">🌐</div>
-<h3>Website Safety Checker</h3>
-<p>Check URL format and HTTPS connection indicator.</p>
+<h3>Website URL Analyzer</h3>
 <input id="website" placeholder="https://example.com">
-<button class="action" onclick="checkWebsite()">Check Website</button>
+
+<button class="action" onclick="checkWebsite()">Analyze URL</button>
+
 <div class="result" id="websiteResult"></div>
 </div>
 
 <div class="card">
 <div class="icon">🔗</div>
-<h3>Phishing Awareness</h3>
-<p>Look for common suspicious URL patterns.</p>
-<input id="link" placeholder="Paste a URL">
-<button class="action" onclick="checkLink()">Analyze URL</button>
+<h3>Phishing Link Analyzer</h3>
+<input id="link" placeholder="Paste URL">
+
+<button class="action" onclick="checkLink()">Analyze Link</button>
+
 <div class="result" id="linkResult"></div>
 </div>
 
 <div class="card">
 <div class="icon">📡</div>
 <h3>Public IP Information</h3>
-<p>View public IP information using an external service. This shares your IP request with that service.</p>
-<button class="action" onclick="getIP()">Get IP Information</button>
+<p>Uses an external IP information service.</p>
+
+<button class="action" onclick="getIP()">Get IP Info</button>
+
 <div class="result" id="ipResult"></div>
+</div>
+
+<div class="card">
+<div class="icon">🔑</div>
+<h3>SHA-256 File Hash</h3>
+<p>Calculate a file's SHA-256 hash locally.</p>
+
+<input type="file" id="hashFile">
+
+<button class="action" onclick="calculateHash()">Calculate Hash</button>
+<button class="action secondary" onclick="copyText('hashResult')">Copy Hash</button>
+
+<div class="result" id="hashResult"></div>
+</div>
+
+<div class="card">
+<div class="icon">📷</div>
+<h3>QR Code Scanner</h3>
+<p>Scan a QR code using your camera. Check the resulting URL before opening it.</p>
+
+<button class="action" onclick="startQR()">Start Scanner</button>
+<button class="action secondary" onclick="stopQR()">Stop Scanner</button>
+
+<div id="reader"></div>
+<div class="result" id="qrResult"></div>
 </div>
 
 <div class="card">
 <div class="icon">📧</div>
 <h3>Email Scam Awareness</h3>
-<p>Learn common signs of suspicious emails.</p>
+<p>Learn how to identify suspicious emails.</p>
+
 <button class="action" onclick="emailGuide()">Open Guide</button>
+
 <div class="result" id="emailResult"></div>
 </div>
 
@@ -264,9 +444,10 @@ section{padding:45px 5%}
 </section>
 
 <section id="instagram">
+
 <div class="title">
 <h2>INSTAGRAM <span>SECURITY CENTRE</span></h2>
-<p>Account safety and impersonation awareness.</p>
+<p>Account protection and genuine impersonation reporting.</p>
 </div>
 
 <div class="grid">
@@ -274,103 +455,172 @@ section{padding:45px 5%}
 <div class="card">
 <div class="icon">📸</div>
 <h3>Profile Link Inspector</h3>
-<p>Check whether a supplied link has the expected Instagram domain. This does not verify ownership or account authenticity.</p>
+
 <input id="instaLink" placeholder="Instagram profile URL">
-<button class="action" onclick="checkInsta()">Inspect Link</button>
+
+<button class="action" onclick="checkInsta()">Inspect Profile Link</button>
+
 <div class="result" id="instaResult"></div>
 </div>
 
 <div class="card">
 <div class="icon">🚨</div>
 <h3>Fake Profile Awareness</h3>
-<p>Learn signs that may indicate impersonation.</p>
+
+<p>Identify possible impersonation warning signs.</p>
+
 <button class="action" onclick="fakeGuide()">Check Guide</button>
+
 <div class="result" id="fakeResult"></div>
+</div>
+
+<div class="card">
+<div class="icon">📋</div>
+<h3>Evidence Checklist</h3>
+
+<label class="checkline"><input type="checkbox"> Profile URL saved</label>
+<label class="checkline"><input type="checkbox"> Relevant screenshots saved</label>
+<label class="checkline"><input type="checkbox"> Original identity verified</label>
+<label class="checkline"><input type="checkbox"> Dates and details noted</label>
+<label class="checkline"><input type="checkbox"> Evidence kept safely</label>
+
+<p>Keep only relevant evidence and respect privacy.</p>
+</div>
+
+<div class="card">
+<div class="icon">📝</div>
+<h3>Complaint Draft Generator</h3>
+
+<input id="reportProfile" placeholder="Profile URL">
+
+<select id="reportType">
+<option>Impersonation</option>
+<option>Harassment</option>
+<option>Scam or Fraud</option>
+<option>Other genuine abuse</option>
+</select>
+
+<textarea id="reportDetails" placeholder="Describe what happened factually"></textarea>
+
+<button class="action" onclick="makeReport()">Generate Draft</button>
+<button class="action secondary" onclick="copyText('reportResult')">Copy Draft</button>
+
+<div class="result" id="reportResult"></div>
 </div>
 
 <div class="card">
 <div class="icon">🛡️</div>
 <h3>Account Protection</h3>
-<p>Secure your account using official safety settings.</p>
+
 <button class="action" onclick="protectGuide()">Open Guide</button>
+
 <div class="result" id="protectResult"></div>
 </div>
 
 <div class="card">
 <div class="icon">📢</div>
-<h3>Official Reporting</h3>
-<p>For genuine impersonation or abuse, use Instagram's official reporting process.</p>
+<h3>Official Instagram Reporting</h3>
+
+<p>Use the official Help Centre for genuine abuse or impersonation complaints.</p>
+
 <a href="https://help.instagram.com/" target="_blank" rel="noopener">
-<button class="action">Instagram Help Centre ↗</button>
+<button class="action">Open Instagram Help ↗</button>
 </a>
 </div>
 
 </div>
+
 </section>
 
 <section>
+
 <div class="title">
-<h2>CYBER <span>SAFETY AWARENESS</span></h2>
+<h2>PERSONAL <span>SECURITY SCORE</span></h2>
+<p>Complete this checklist to track your safety habits.</p>
 </div>
 
-<div class="grid">
 <div class="card">
-<div class="icon">🔑</div>
-<h3>Unique Passwords</h3>
-<p>Use a different strong password for every account.</p>
+
+<label class="checkline"><input type="checkbox" class="safety"> I use unique passwords.</label>
+<label class="checkline"><input type="checkbox" class="safety"> I enabled two-factor authentication.</label>
+<label class="checkline"><input type="checkbox" class="safety"> I never share OTPs.</label>
+<label class="checkline"><input type="checkbox" class="safety"> I update my devices.</label>
+<label class="checkline"><input type="checkbox" class="safety"> I check suspicious links.</label>
+
+<button class="action" onclick="calculateScore()">Calculate Score</button>
+
+<div class="result" id="scoreResult"></div>
+
 </div>
-<div class="card">
-<div class="icon">🔒</div>
-<h3>Two Factor Authentication</h3>
-<p>Enable 2FA to add another layer of protection.</p>
-</div>
-<div class="card">
-<div class="icon">🚨</div>
-<h3>Never Share OTP</h3>
-<p>Never share your OTP or recovery codes.</p>
-</div>
-<div class="card">
-<div class="icon">📱</div>
-<h3>Device Updates</h3>
-<p>Keep your phone and applications updated.</p>
-</div>
-</div>
+
 </section>
 
 <section id="quiz">
+
 <div class="title">
 <h2>CYBER <span>KNOWLEDGE QUIZ</span></h2>
 </div>
 
 <div class="card" style="max-width:600px;margin:auto">
+
 <h3 id="question"></h3>
+
 <div id="options"></div>
+
 <div class="result" id="quizResult"></div>
+
 <button class="action" onclick="nextQuestion()">Next Question →</button>
+
 </div>
+
 </section>
 
-<section>
+<section id="help">
+
 <div class="title">
 <h2>CYBER CRIME <span>HELP CENTRE</span></h2>
 </div>
+
+<div class="grid">
+
 <div class="card">
-<h3>Report Genuine Cyber Crime</h3>
-<p>In India, use the official National Cyber Crime Reporting Portal for genuine cybercrime complaints.</p>
+<div class="icon">🇮🇳</div>
+<h3>India Cyber Crime Portal</h3>
+<p>Official portal for reporting cybercrime.</p>
+
 <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">
-<button class="action">Open Official Portal ↗</button>
+<button class="action">Open Portal ↗</button>
 </a>
 </div>
+
+<div class="card">
+<div class="icon">📞</div>
+<h3>Cyber Fraud Helpline</h3>
+<p>For urgent financial cyber fraud in India, call 1930.</p>
+</div>
+
+<div class="card">
+<div class="icon">📚</div>
+<h3>Daily Safety Tips</h3>
+<p>Never share OTPs, avoid unknown downloads and keep your accounts protected.</p>
+</div>
+
+</div>
+
 </section>
 
 <footer>
-<h3>⚡ NIKXO CYBER SHIELD V3</h3>
+<h3>⚡ NIKXO <span>CYBER SHIELD V4</span></h3>
 <p>Protect Your Digital World.</p>
 <p>Educational Cyber Security Platform</p>
-<p style="margin-top:15px">© 2026 NIKXO CYBER SHIELD</p>
+<p>© 2026 NIKXO CYBER SHIELD</p>
 </footer>
 
 <script>
+
+function go(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
 
 function toggleTheme(){
 document.body.classList.toggle("light");
@@ -379,46 +629,69 @@ document.body.classList.toggle("light");
 function updateClock(){
 document.getElementById("clock").innerText=new Date().toLocaleString();
 }
+
 setInterval(updateClock,1000);
 updateClock();
 
 let visits=Number(localStorage.getItem("nikxoVisits")||0);
 
-function countVisit(){
+function activity(){
 visits++;
 localStorage.setItem("nikxoVisits",visits);
 document.getElementById("visits").innerText=visits;
 }
-countVisit();
+
+activity();
 
 function generatePassword(){
+
 let length=Number(document.getElementById("passLength").value);
 
 if(!Number.isInteger(length)||length<12||length>32){
-document.getElementById("generated").innerText="Choose length between 12 and 32.";
+generated.innerText="Choose a length between 12 and 32.";
 return;
 }
 
 let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?";
-let result="";
-let random=new Uint32Array(length);
-crypto.getRandomValues(random);
+let values=new Uint32Array(length);
+crypto.getRandomValues(values);
 
-for(let n of random){
-result+=chars[n%chars.length];
+let password="";
+
+for(let n of values){
+password+=chars[n%chars.length];
 }
 
-document.getElementById("generated").innerText=result;
+generated.innerText=password;
+activity();
+}
+
+async function copyText(id){
+
+let text=document.getElementById(id).innerText;
+
+if(!text){
+return;
+}
+
+try{
+await navigator.clipboard.writeText(text);
+alert("Copied successfully!");
+}catch(e){
+alert("Copy not supported. Select and copy manually.");
+}
 }
 
 function checkPassword(){
+
 let p=document.getElementById("password").value;
-let score=0;
 
 if(!p){
 passwordResult.innerText="Enter a test password.";
 return;
 }
+
+let score=0;
 
 if(p.length>=12)score++;
 if(/[A-Z]/.test(p))score++;
@@ -426,146 +699,346 @@ if(/[a-z]/.test(p))score++;
 if(/[0-9]/.test(p))score++;
 if(/[^A-Za-z0-9]/.test(p))score++;
 
-passwordResult.innerText="Strength: "+["Very Weak","Weak","Fair","Good","Strong","Very Strong"][score]+"\nScore: "+score+"/5";
+passwordResult.innerText=
+"Strength: "+
+["Very Weak","Weak","Fair","Good","Strong","Very Strong"][score]+
+"\nScore: "+score+"/5\n"+
+"Educational estimate only.";
+
+activity();
 }
 
 function checkWebsite(){
-let value=document.getElementById("website").value.trim();
-let result=document.getElementById("websiteResult");
+
+let value=website.value.trim();
 
 try{
+
 let url=new URL(value);
 
 if(!["http:","https:"].includes(url.protocol)){
-result.innerText="Unsupported URL protocol.";
-return;
+throw new Error();
 }
 
-result.innerText=
-"Valid URL format.\n"+
+websiteResult.innerText=
 "Domain: "+url.hostname+
 "\nHTTPS: "+(url.protocol==="https:"?"Yes":"No")+
-"\nNote: This does not prove the site is safe.";
+"\nNote: HTTPS does not guarantee trustworthiness.";
+
+activity();
+
 }catch(e){
-result.innerText="Please enter a valid full URL.";
+websiteResult.innerText="Enter a valid full URL.";
 }
 }
 
 function checkLink(){
-let value=document.getElementById("link").value.trim();
-let result=document.getElementById("linkResult");
+
+let value=link.value.trim();
 
 try{
+
 let url=new URL(value);
 let warnings=[];
 
-if(url.protocol!=="https:")warnings.push("No HTTPS");
+if(url.protocol!=="https:")warnings.push("Not using HTTPS");
 if(url.username||url.password)warnings.push("Contains embedded login details");
 if(url.hostname.startsWith("xn--"))warnings.push("Internationalized domain");
 
-result.innerText=warnings.length?
+linkResult.innerText=
+warnings.length?
 "Warning signs:\n"+warnings.join("\n"):
-"No basic warning pattern detected. This does NOT establish trustworthiness.";
+"No basic warning pattern found.\nThis does not prove the link is safe.";
+
+activity();
 
 }catch(e){
-result.innerText="Invalid URL format.";
+linkResult.innerText="Invalid URL.";
 }
 }
 
 async function getIP(){
-let result=document.getElementById("ipResult");
-result.innerText="Loading...";
+
+ipResult.innerText="Loading...";
 
 try{
+
 let response=await fetch("https://ipapi.co/json/");
+
 if(!response.ok)throw new Error();
 
 let data=await response.json();
 
-result.innerText=
+ipResult.innerText=
 "IP: "+data.ip+
 "\nCity: "+(data.city||"Unavailable")+
 "\nRegion: "+(data.region||"Unavailable")+
 "\nCountry: "+(data.country_name||"Unavailable")+
 "\nOrganization: "+(data.org||"Unavailable");
+
 }catch(e){
-result.innerText="Could not retrieve information. Check internet connection.";
+
+ipResult.innerText="Unable to fetch information. Check internet.";
+
 }
 }
 
-function emailGuide(){
-emailResult.innerText=
-"1. Check sender address.\n2. Avoid unknown attachments.\n3. Never share OTP.\n4. Verify urgent payment requests independently.";
-}
+async function calculateHash(){
 
-function checkInsta(){
-let value=document.getElementById("instaLink").value.trim();
-let result=document.getElementById("instaResult");
+let file=hashFile.files[0];
 
-try{
-let url=new URL(value);
-
-if(url.protocol!=="https:"||url.hostname!=="www.instagram.com"){
-result.innerText="This is not the expected Instagram profile domain.";
+if(!file){
+hashResult.innerText="Select a file first.";
 return;
 }
 
-result.innerText="Instagram domain format verified.\nThis tool cannot verify profile identity, ownership or authenticity.";
+try{
+
+let buffer=await file.arrayBuffer();
+let digest=await crypto.subtle.digest("SHA-256",buffer);
+
+let hash=Array.from(new Uint8Array(digest))
+.map(b=>b.toString(16).padStart(2,"0"))
+.join("");
+
+hashResult.innerText=hash;
+
+activity();
+
 }catch(e){
-result.innerText="Enter a valid Instagram profile URL.";
+hashResult.innerText="Hash calculation failed.";
 }
+}
+
+let qrScanner=null;
+
+async function startQR(){
+
+if(!window.Html5Qrcode){
+qrResult.innerText="QR library unavailable. Check internet.";
+return;
+}
+
+try{
+
+qrScanner=new Html5Qrcode("reader");
+
+await qrScanner.start(
+{facingMode:"environment"},
+{fps:10,qrbox:220},
+(decodedText)=>{
+qrResult.innerText="QR Content:\n"+decodedText;
+stopQR();
+},
+()=>{}
+);
+
+}catch(e){
+
+qrResult.innerText="Camera unavailable. Allow camera permission and use HTTPS.";
+
+}
+
+}
+
+async function stopQR(){
+
+if(qrScanner){
+
+try{
+await qrScanner.stop();
+qrScanner.clear();
+}catch(e){}
+
+qrScanner=null;
+
+}
+
+}
+
+function emailGuide(){
+
+emailResult.innerText=
+"1. Verify sender address.\n"+
+"2. Avoid unknown attachments.\n"+
+"3. Never share OTPs.\n"+
+"4. Verify payment requests independently.\n"+
+"5. Use official websites.";
+
+}
+
+function checkInsta(){
+
+let value=instaLink.value.trim();
+
+try{
+
+let url=new URL(value);
+
+if(url.protocol!=="https:"||url.hostname!=="www.instagram.com"){
+instaResult.innerText="Not an expected Instagram profile domain.";
+return;
+}
+
+instaResult.innerText=
+"Instagram domain format verified.\n"+
+"Profile authenticity and ownership cannot be verified by this tool.";
+
+activity();
+
+}catch(e){
+
+instaResult.innerText="Enter a valid Instagram URL.";
+
+}
+
 }
 
 function fakeGuide(){
+
 fakeResult.innerText=
-"Check for copied photos, misleading usernames, suspicious messages and requests for money. These signs alone do not prove an account is fake.";
+"Possible warning signs:\n"+
+"1. Copied identity or photos.\n"+
+"2. Suspicious messages.\n"+
+"3. Requests for money.\n"+
+"4. Misleading usernames.\n"+
+"5. Unusual links.\n\n"+
+"These signs alone do not prove an account is fake.";
+
 }
 
 function protectGuide(){
+
 protectResult.innerText=
-"1. Enable two-factor authentication.\n2. Use a unique password.\n3. Review login activity.\n4. Check recovery details.\n5. Never share OTPs.";
+"1. Enable two-factor authentication.\n"+
+"2. Use a unique password.\n"+
+"3. Review login activity.\n"+
+"4. Check recovery details.\n"+
+"5. Never share OTPs or recovery codes.";
+
+}
+
+function makeReport(){
+
+let profile=reportProfile.value.trim();
+let type=reportType.value;
+let details=reportDetails.value.trim();
+
+if(!profile||!details){
+
+reportResult.innerText="Enter the profile URL and factual details first.";
+return;
+
+}
+
+reportResult.innerText=
+"INSTAGRAM REPORT DRAFT\n\n"+
+"Report category: "+type+
+"\nProfile: "+profile+
+"\n\nDescription:\n"+details+
+"\n\nI request a review of this account under the platform's policies. The information above is provided for investigation.\n\n"+
+"Please verify all details before submitting.";
+
+activity();
+
+}
+
+function calculateScore(){
+
+let boxes=document.querySelectorAll(".safety");
+let total=0;
+
+boxes.forEach(box=>{
+if(box.checked)total++;
+});
+
+let percent=Math.round(total/boxes.length*100);
+
+document.getElementById("score").innerText=percent+"%";
+
+scoreResult.innerText=
+"Your safety checklist score: "+percent+"%\n"+
+"Completed: "+total+"/"+boxes.length;
+
 }
 
 const questions=[
-{q:"What does 2FA mean?",o:["Two Factor Authentication","Two File Access","Two Fast Accounts"],a:0},
-{q:"Should you share your OTP?",o:["Yes","No","Sometimes"],a:1},
-{q:"What does HTTPS provide?",o:["Encrypted connection","Guaranteed safe website","Free hosting"],a:0},
-{q:"What is phishing?",o:["Online deception","Computer update","Safe browsing"],a:0},
-{q:"Should passwords be reused?",o:["Always","Never","Only online"],a:1}
+
+{
+q:"What does 2FA mean?",
+o:["Two Factor Authentication","Two File Access","Two Fast Accounts"],
+a:0
+},
+
+{
+q:"Should you share OTP?",
+o:["Yes","No","Sometimes"],
+a:1
+},
+
+{
+q:"What does HTTPS indicate?",
+o:["Encrypted connection","Guaranteed safe website","Free hosting"],
+a:0
+},
+
+{
+q:"What is phishing?",
+o:["Online deception","Computer update","Safe browsing"],
+a:0
+},
+
+{
+q:"Should passwords be reused?",
+o:["Always","Never","Only online"],
+a:1
+}
+
 ];
 
 let current=0;
 let answered=false;
 
 function loadQuestion(){
+
 answered=false;
+
 let q=questions[current];
 
-document.getElementById("question").innerText=q.q;
-document.getElementById("quizResult").innerText="";
+question.innerText=q.q;
 
-document.getElementById("options").innerHTML=
-q.o.map((option,index)=>
+quizResult.innerText="";
+
+options.innerHTML=q.o.map((option,index)=>
 `<button class="quiz-option" onclick="answer(${index})">${option}</button>`
 ).join("");
+
 }
 
 function answer(index){
+
 if(answered)return;
+
 answered=true;
 
-document.getElementById("quizResult").innerText=
+quizResult.innerText=
 index===questions[current].a?
-"Correct Answer! ✅":"Incorrect. Learn the correct answer and try again.";
+"Correct Answer! ✅":
+"Incorrect. Learn the correct answer.";
+
 }
 
 function nextQuestion(){
+
 current=(current+1)%questions.length;
+
 loadQuestion();
+
 }
 
 loadQuestion();
 
 </script>
+
 </body>
 </html>
