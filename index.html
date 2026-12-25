@@ -3,989 +3,1478 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NIKXO CYBER SHIELD V7</title>
 
-<script src="https://unpkg.com/html5-qrcode"></script>
+<title>NIKXO CYBER SHIELD V9 ULTRA</title>
 
 <style>
 :root{
- --bg:#07111f;
- --card:#101f33;
- --card2:#142943;
- --green:#00ff9c;
- --blue:#00c8ff;
- --text:#ecf7ff;
- --muted:#91a9bd;
- --red:#ff5577;
- --yellow:#ffd166;
+--bg:#050b08;
+--card:#0c1711;
+--green:#00ff88;
+--text:#ffffff;
+--muted:#9ab3a4;
+--border:#17452e;
 }
-*{box-sizing:border-box}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
+background:var(--bg);
+color:var(--text);
+transition:.3s;
 }
+
+body.light{
+--bg:#edf5ef;
+--card:#ffffff;
+--text:#102017;
+--muted:#536b5b;
+--border:#b5d9c1;
+}
+
 header{
- padding:25px 15px;
- text-align:center;
- background:linear-gradient(120deg,#06101e,#102b43);
- border-bottom:1px solid #21445b;
+padding:20px;
+background:#07140d;
+border-bottom:1px solid var(--green);
+position:sticky;
+top:0;
+z-index:100;
 }
-header h1{
- margin:0;
- color:var(--green);
- font-size:29px;
- letter-spacing:2px;
+
+.logo{
+color:var(--green);
+font-size:23px;
+font-weight:bold;
 }
-header p{color:var(--muted)}
-.badge{
- display:inline-block;
- padding:6px 13px;
- border:1px solid var(--green);
- color:var(--green);
- border-radius:20px;
- font-size:12px;
- margin-top:8px;
-}
+
 nav{
- display:flex;
- gap:8px;
- overflow-x:auto;
- padding:12px;
- background:#0b1929;
- position:sticky;
- top:0;
- z-index:10;
+display:flex;
+gap:10px;
+overflow-x:auto;
+margin-top:15px;
+padding-bottom:5px;
 }
+
+button{
+cursor:pointer;
+border:none;
+padding:11px 15px;
+border-radius:8px;
+background:var(--green);
+color:#001b0c;
+font-weight:bold;
+}
+
 nav button{
- flex-shrink:0;
- border:1px solid #29445d;
- background:#14263b;
- color:white;
- padding:10px 15px;
- border-radius:9px;
- cursor:pointer;
+white-space:nowrap;
+background:#10251a;
+color:white;
+border:1px solid var(--border);
 }
-nav button:hover,nav button.active{
- background:var(--green);
- color:#00150c;
+
+nav button:hover{
+background:var(--green);
+color:black;
 }
-main{
- max-width:1200px;
- margin:auto;
- padding:18px;
+
+.container{
+padding:20px;
+max-width:1200px;
+margin:auto;
 }
-.page{display:none}
-.page.active{display:block}
+
+.hero{
+padding:45px 20px;
+text-align:center;
+background:linear-gradient(135deg,#061b10,#102e1c);
+border:1px solid var(--border);
+border-radius:18px;
+margin-bottom:25px;
+}
+
+.hero h1{
+font-size:35px;
+color:var(--green);
+margin-bottom:15px;
+}
+
+.hero p{
+color:#b4d8c0;
+line-height:1.7;
+}
+
+.section{
+display:none;
+}
+
+.section.active{
+display:block;
+}
+
 .grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
- gap:15px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-top:20px;
 }
+
 .card{
- background:var(--card);
- border:1px solid #203b55;
- border-radius:15px;
- padding:18px;
- margin-bottom:15px;
- box-shadow:0 5px 20px #0003;
+background:var(--card);
+padding:20px;
+border:1px solid var(--border);
+border-radius:13px;
 }
-.card h2,.card h3{color:var(--green);margin-top:0}
+
+.card h3{
+color:var(--green);
+margin-bottom:12px;
+}
+
+.card p{
+color:var(--muted);
+line-height:1.6;
+margin-bottom:12px;
+}
+
 input,select,textarea{
- width:100%;
- padding:12px;
- margin:7px 0 12px;
- border:1px solid #34516c;
- background:#071626;
- color:white;
- border-radius:8px;
- outline:none;
+width:100%;
+padding:13px;
+margin:10px 0;
+background:var(--bg);
+border:1px solid var(--border);
+color:var(--text);
+border-radius:8px;
 }
-textarea{min-height:90px;resize:vertical}
-button.action{
- background:var(--green);
- color:#00180e;
- border:0;
- padding:11px 16px;
- border-radius:8px;
- font-weight:bold;
- cursor:pointer;
- margin:4px 3px 4px 0;
-}
-button.secondary{
- background:#1c3c59;
- color:white;
- border:1px solid #42617d;
- padding:10px 14px;
- border-radius:8px;
- cursor:pointer;
- margin:4px;
-}
-button.danger{background:var(--red);color:white}
+
 .result{
- padding:12px;
- margin-top:10px;
- background:#071626;
- border-radius:8px;
- border-left:3px solid var(--green);
- overflow-wrap:anywhere;
+margin-top:12px;
+padding:12px;
+border-radius:8px;
+background:rgba(0,255,136,.08);
+color:var(--green);
+word-break:break-word;
 }
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-.stat{
- font-size:25px;
- font-weight:bold;
- color:var(--green);
+
+h2{
+color:var(--green);
+margin-bottom:15px;
 }
-.progress{
- height:9px;
- background:#263c50;
- border-radius:20px;
- overflow:hidden;
- margin:10px 0;
+
+.small{
+color:var(--muted);
+font-size:13px;
 }
-.progress div{
- height:100%;
- background:var(--green);
- width:0%;
+
+.badge{
+display:inline-block;
+padding:7px 12px;
+border-radius:20px;
+background:#123e27;
+color:var(--green);
+margin:5px;
 }
-.option{
- display:block;
- width:100%;
- text-align:left;
- padding:13px;
- margin:8px 0;
- background:#172e47;
- color:white;
- border:1px solid #34516c;
- border-radius:9px;
- cursor:pointer;
-}
-.option:hover{border-color:var(--green)}
-.option.correct{background:#075c3c;border-color:var(--green)}
-.option.wrong{background:#70283b;border-color:var(--red)}
+
 footer{
- text-align:center;
- padding:25px;
- color:var(--muted);
- border-top:1px solid #203b55;
- margin-top:30px;
+text-align:center;
+padding:30px;
+color:var(--muted);
+margin-top:30px;
+border-top:1px solid var(--border);
 }
-hr{border:0;border-top:1px solid #29445d;margin:15px 0}
-a{color:var(--blue)}
-.small{font-size:12px;color:var(--muted)}
-#quizQuestion{font-size:19px;line-height:1.5}
-#timer{font-size:25px;color:var(--yellow);font-weight:bold}
-#qr-reader{max-width:400px;background:white;color:black}
-@media(max-width:600px){
- header h1{font-size:22px}
- main{padding:10px}
- .card{padding:14px}
+
+button:disabled{
+opacity:.5;
+cursor:not-allowed;
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>⚡ NIKXO CYBER SHIELD</h1>
-<p>Cyber Security • Education • Quiz • Learning</p>
-<div class="badge">VERSION 7.0 PREMIUM</div>
-</header>
+
+<div class="logo">⚡ NIKXO CYBER SHIELD V9</div>
 
 <nav>
-<button class="active" onclick="showPage('home',this)">Home</button>
-<button onclick="showPage('quiz',this)">Quiz Academy</button>
-<button onclick="showPage('security',this)">Cyber Tools</button>
-<button onclick="showPage('instagram',this)">Instagram Security</button>
-<button onclick="showPage('learning',this)">Learning Hub</button>
-<button onclick="showPage('typing',this)">Typing Test</button>
-<button onclick="showPage('about',this)">About</button>
+<button onclick="show('home')">Home</button>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('tools')">Cyber Tools</button>
+<button onclick="show('quiz')">Quiz Academy</button>
+<button onclick="show('learning')">Learning</button>
+<button onclick="show('instagram')">Instagram Security</button>
+<button onclick="show('challenge')">Challenges</button>
+<button onclick="show('typing')">Typing Test</button>
+<button onclick="show('achievements')">Achievements</button>
+<button onclick="toggleTheme()">Theme</button>
 </nav>
 
-<main>
+</header>
+
+<div class="container">
 
 <!-- HOME -->
-<section id="home" class="page active">
-<div class="card">
-<h2>Welcome to NIKXO CYBER SHIELD V7</h2>
-<p>Learn cyber safety, improve your knowledge and practice GK, GS, Maths and logical reasoning.</p>
+
+<section id="home" class="section active">
+
+<div class="hero">
+
+<h1>NIKXO CYBER SHIELD</h1>
+
+<p>
+Your Digital Safety, Learning & Cyber Awareness Platform.
+<br>
+Learn Technology. Understand Cyber Security. Stay Protected.
+</p>
+
+<br>
+
+<button onclick="show('tools')">Explore Cyber Tools</button>
+
+<button onclick="show('quiz')">Start Quiz</button>
+
+</div>
+
 <div class="grid">
+
 <div class="card">
-<h3>📚 Quiz Academy</h3>
-<div class="stat">08+</div>
-<p class="muted">Quiz categories</p>
-<button class="action" onclick="showPage('quiz')">Start Quiz</button>
-</div>
-<div class="card">
-<h3>🔐 Cyber Tools</h3>
-<div class="stat">10+</div>
-<p class="muted">Educational security tools</p>
-<button class="action" onclick="showPage('security')">Open Tools</button>
-</div>
-<div class="card">
-<h3>🏆 Your Best Score</h3>
-<div class="stat" id="homeBest">0</div>
-<p class="muted">Saved on this device</p>
-</div>
-<div class="card">
-<h3>🔥 Learning Streak</h3>
-<div class="stat" id="homeStreak">0 Days</div>
-<p class="muted">Consecutive active days</p>
-</div>
-</div>
+<h3>🛡 Cyber Protection</h3>
+<p>Learn password safety, phishing awareness and online protection.</p>
+<button onclick="show('tools')">Explore</button>
 </div>
 
 <div class="card">
-<h2>Today's Learning Mission</h2>
-<p id="dailyMission">Complete a quiz and learn something new today.</p>
-<button class="action" onclick="showPage('quiz')">Take Today's Quiz</button>
+<h3>🧠 Quiz Academy</h3>
+<p>Practice GK, GS, Maths, Reasoning and programming.</p>
+<button onclick="show('quiz')">Start Quiz</button>
 </div>
 
 <div class="card">
-<h2>⚠️ Security Notice</h2>
-<p class="muted">This website is an educational project. Use security tools only on systems and accounts you own or have permission to test. Never share passwords, OTPs or private information.</p>
+<h3>💻 Programming</h3>
+<p>Learn HTML, CSS, JavaScript and Python basics.</p>
+<button onclick="show('learning')">Learn</button>
+</div>
+
+<div class="card">
+<h3>📱 Instagram Security</h3>
+<p>Learn about fake accounts, phishing and account protection.</p>
+<button onclick="show('instagram')">Explore</button>
+</div>
+
 </div>
 </section>
 
-<!-- QUIZ -->
-<section id="quiz" class="page">
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="section">
+
+<h2>📊 Premium Dashboard</h2>
+
+<div class="grid">
+
 <div class="card">
-<h2>🎓 Quiz Academy V7</h2>
-<p class="muted">Choose a subject, difficulty and number of questions.</p>
+<h3>Total Quiz Attempts</h3>
+<h1 id="attempts">0</h1>
+</div>
 
-<label>Choose Category</label>
-<select id="quizCategory">
-<option value="GK">General Knowledge (GK)</option>
-<option value="GS">General Studies (GS)</option>
-<option value="Maths">Maths</option>
-<option value="Puzzle">Puzzle & Reasoning</option>
-<option value="Cyber">Cyber Security</option>
-<option value="Programming">Programming</option>
-<option value="English">English Vocabulary</option>
+<div class="card">
+<h3>Best Score</h3>
+<h1 id="best">0</h1>
+</div>
+
+<div class="card">
+<h3>Learning Streak</h3>
+<h1 id="streak">0 Days</h1>
+</div>
+
+<div class="card">
+<h3>Security Score</h3>
+<h1 id="securityScore">0/100</h1>
+</div>
+
+<div class="card">
+<h3>Tools Used</h3>
+<h1 id="toolsUsed">0</h1>
+</div>
+
+<div class="card">
+<h3>Achievements</h3>
+<h1 id="badgeCount">0</h1>
+</div>
+
+</div>
+
+<div class="card" style="margin-top:20px">
+<h3>Recent Activity</h3>
+<div id="history">No activity yet.</div>
+</div>
+
+</section>
+
+
+<!-- CYBER TOOLS -->
+
+<section id="tools" class="section">
+
+<h2>🛡 Cyber Security Tools</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Password Strength Checker</h3>
+
+<input id="password" type="password" placeholder="Enter a test password">
+
+<button onclick="checkPassword()">Check Strength</button>
+
+<div id="passwordResult" class="result"></div>
+</div>
+
+
+<div class="card">
+<h3>Password Generator</h3>
+
+<input id="passLength" type="number" value="16" min="8" max="64">
+
+<button onclick="generatePassword()">Generate</button>
+
+<div id="generatedPassword" class="result"></div>
+</div>
+
+
+<div class="card">
+<h3>Base64 Encoder</h3>
+
+<textarea id="baseInput" placeholder="Enter text"></textarea>
+
+<button onclick="baseEncode()">Encode</button>
+<button onclick="baseDecode()">Decode</button>
+
+<div id="baseResult" class="result"></div>
+</div>
+
+
+<div class="card">
+<h3>SHA-256 Hash Generator</h3>
+
+<input id="hashInput" placeholder="Enter text">
+
+<button onclick="makeHash()">Generate Hash</button>
+
+<div id="hashResult" class="result"></div>
+</div>
+
+
+<div class="card">
+<h3>URL Safety Awareness</h3>
+
+<input id="urlInput" placeholder="https://example.com">
+
+<button onclick="checkURL()">Analyze URL</button>
+
+<div id="urlResult" class="result"></div>
+<p class="small">This is a basic local warning checker, not a live malware scanner.</p>
+</div>
+
+
+<div class="card">
+<h3>IP Information</h3>
+
+<input id="ipInput" placeholder="Enter an IP address">
+
+<button onclick="checkIP()">Validate IP</button>
+
+<div id="ipResult" class="result"></div>
+</div>
+
+
+<div class="card">
+<h3>DNS Lookup</h3>
+
+<input id="dnsInput" placeholder="example.com">
+
+<button onclick="dnsLookup()">Lookup DNS</button>
+
+<div id="dnsResult" class="result"></div>
+</div>
+
+
+<div class="card">
+<h3>Token Generator</h3>
+
+<button onclick="generateToken()">Generate Secure Token</button>
+
+<div id="tokenResult" class="result"></div>
+</div>
+
+
+<div class="card">
+<h3>QR Code Generator</h3>
+
+<input id="qrInput" placeholder="Enter text or URL">
+
+<button onclick="generateQR()">Generate QR</button>
+
+<div id="qrResult" class="result"></div>
+</div>
+
+
+<div class="card">
+<h3>Input Security Demo</h3>
+
+<input id="demoInput" placeholder="Enter sample text">
+
+<button onclick="inputDemo()">Test Input</button>
+
+<div id="demoResult" class="result"></div>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- QUIZ -->
+
+<section id="quiz" class="section">
+
+<h2>🧠 Quiz Academy</h2>
+
+<div class="card">
+
+<select id="subject">
+<option value="gk">General Knowledge</option>
+<option value="gs">General Science</option>
+<option value="math">Mathematics</option>
+<option value="reason">Reasoning</option>
+<option value="cyber">Cyber Security</option>
+<option value="english">English</option>
+<option value="programming">Programming</option>
 </select>
 
-<label>Difficulty</label>
-<select id="quizDifficulty">
-<option value="all">All Levels</option>
-<option value="Easy">Easy</option>
-<option value="Medium">Medium</option>
-<option value="Hard">Hard</option>
+<select id="difficulty">
+<option>Easy</option>
+<option>Medium</option>
+<option>Hard</option>
 </select>
 
-<label>Number of Questions</label>
-<select id="quizCount">
+<select id="questionCount">
 <option value="10">10 Questions</option>
 <option value="20">20 Questions</option>
 <option value="50">50 Questions</option>
 </select>
 
-<button class="action" onclick="startQuiz()">🚀 Start Quiz</button>
+<button onclick="startQuiz()">Start Quiz</button>
+
 </div>
 
-<div class="card" id="quizBox" style="display:none">
-<div class="grid">
-<div>Question <span id="qNumber">1</span></div>
-<div>Score: <span id="qScore">0</span></div>
-<div>Time: <span id="timer">30</span> sec</div>
-</div>
-<div class="progress"><div id="quizProgress"></div></div>
-<h3 id="quizCategoryName"></h3>
-<p id="quizQuestion"></p>
-<div id="quizOptions"></div>
-<div class="result" id="quizFeedback" style="display:none"></div>
-<button class="action" id="nextQuestion" onclick="nextQ()" style="display:none">Next Question →</button>
+<div id="quizArea" class="card" style="margin-top:20px;display:none">
+
+<h3 id="questionNumber"></h3>
+
+<h3 id="questionText"></h3>
+
+<div id="options"></div>
+
+<div id="quizFeedback" class="result"></div>
+
+<button id="nextButton" onclick="nextQuestion()" style="display:none">Next Question</button>
+
 </div>
 
-<div class="card" id="quizResult" style="display:none">
-<h2>🏆 Quiz Completed!</h2>
-<div class="stat" id="finalScore">0</div>
-<p id="finalMessage"></p>
-<p id="finalDetails"></p>
-<button class="action" onclick="startQuiz()">Play Again</button>
-<button class="secondary" onclick="showPage('quiz')">Choose Another Quiz</button>
-</div>
+<div id="quizResult" class="card" style="margin-top:20px"></div>
 
-<div class="card">
-<h3>🏅 Your Achievements</h3>
-<p id="achievementList" class="muted">Complete quizzes to unlock achievements.</p>
-</div>
 </section>
 
-<!-- CYBER TOOLS -->
-<section id="security" class="page">
-<h2>🔐 Cyber Security Tools</h2>
-<div class="grid">
-
-<div class="card">
-<h3>Password Generator</h3>
-<label>Password Length</label>
-<input type="number" id="passLength" min="8" max="64" value="16">
-<label><input type="checkbox" id="passSymbols" checked style="width:auto"> Include symbols</label>
-<button class="action" onclick="generatePassword()">Generate</button>
-<div class="result" id="generatedPass">Your password will appear here.</div>
-<button class="secondary" onclick="copyText('generatedPass')">Copy</button>
-</div>
-
-<div class="card">
-<h3>Password Strength Checker</h3>
-<input type="password" id="passCheck" placeholder="Enter a sample password">
-<button class="action" onclick="checkPassword()">Check Strength</button>
-<div class="result" id="passResult"></div>
-<p class="muted">Do not enter your real password. This checker runs in your browser.</p>
-</div>
-
-<div class="card">
-<h3>URL Safety Inspector</h3>
-<input id="urlInput" placeholder="https://example.com">
-<button class="action" onclick="checkURL()">Inspect URL</button>
-<div class="result" id="urlResult"></div>
-<p class="muted">This checks suspicious patterns only. It cannot guarantee that a website is safe.</p>
-</div>
-
-<div class="card">
-<h3>Public IP Lookup</h3>
-<button class="action" onclick="getIP()">Check Public IP</button>
-<div class="result" id="ipResult">Not checked yet.</div>
-<p class="muted">Uses an external IP information service.</p>
-</div>
-
-<div class="card">
-<h3>DNS Lookup</h3>
-<input id="dnsDomain" placeholder="example.com">
-<button class="action" onclick="dnsLookup()">Lookup DNS</button>
-<div class="result" id="dnsResult"></div>
-<p class="muted">Uses a public DNS-over-HTTPS service.</p>
-</div>
-
-<div class="card">
-<h3>SHA-256 File Hash</h3>
-<input type="file" id="hashFile">
-<button class="action" onclick="makeHash()">Generate Hash</button>
-<div class="result" id="hashResult"></div>
-<p class="muted">The file is processed locally in your browser.</p>
-</div>
-
-<div class="card">
-<h3>QR Code Scanner</h3>
-<button class="action" onclick="startQR()">Start Scanner</button>
-<button class="secondary" onclick="stopQR()">Stop Scanner</button>
-<div id="qr-reader"></div>
-<div class="result" id="qrResult">Scan result will appear here.</div>
-</div>
-
-<div class="card">
-<h3>Base64 Encoder / Decoder</h3>
-<textarea id="baseText" placeholder="Enter text"></textarea>
-<button class="action" onclick="encodeBase()">Encode</button>
-<button class="secondary" onclick="decodeBase()">Decode</button>
-<div class="result" id="baseResult"></div>
-</div>
-
-<div class="card">
-<h3>Random Token Generator</h3>
-<button class="action" onclick="makeToken()">Generate Token</button>
-<div class="result" id="tokenResult"></div>
-<button class="secondary" onclick="copyText('tokenResult')">Copy</button>
-</div>
-
-<div class="card">
-<h3>Safe Input Checker</h3>
-<textarea id="safeInput" placeholder="Enter sample text to check"></textarea>
-<button class="action" onclick="safeCheck()">Check Input</button>
-<div class="result" id="safeResult"></div>
-<p class="muted">Educational demonstration. It does not attack or test external websites.</p>
-</div>
-
-<div class="card">
-<h3>SQL Injection Concept Simulator</h3>
-<input id="sqlInput" placeholder="Try entering a normal sample input">
-<button class="action" onclick="sqlDemo()">Run Local Demo</button>
-<div class="result" id="sqlResult"></div>
-<p class="muted">This is a local awareness demonstration, not a real database attack.</p>
-</div>
-
-</div>
-</section>
-
-<!-- INSTAGRAM -->
-<section id="instagram" class="page">
-<div class="card">
-<h2>📱 Instagram Security Centre</h2>
-<p>Learn how to identify suspicious profiles and prepare an accurate report.</p>
-</div>
-
-<div class="grid">
-<div class="card">
-<h3>Profile URL Format Inspector</h3>
-<input id="instaURL" placeholder="https://www.instagram.com/username/">
-<button class="action" onclick="inspectInstagram()">Inspect Format</button>
-<div class="result" id="instaResult"></div>
-<p class="muted">This checks URL formatting only. It cannot confirm account identity or authenticity.</p>
-</div>
-
-<div class="card">
-<h3>Report Draft Helper</h3>
-<label>Reason for report</label>
-<select id="reportReason">
-<option>Harassment or bullying</option>
-<option>Impersonation</option>
-<option>Content shared without permission</option>
-<option>Spam or scam</option>
-<option>Other policy concern</option>
-</select>
-<textarea id="reportDetails" placeholder="Write only accurate facts about what happened."></textarea>
-<button class="action" onclick="makeReport()">Create Draft</button>
-<div class="result" id="reportResult"></div>
-<button class="secondary" onclick="copyText('reportResult')">Copy Draft</button>
-</div>
-
-<div class="card">
-<h3>Evidence Checklist</h3>
-<label><input type="checkbox" class="evidence" style="width:auto"> Profile link saved</label><br>
-<label><input type="checkbox" class="evidence" style="width:auto"> Relevant post link saved</label><br>
-<label><input type="checkbox" class="evidence" style="width:auto"> Date and time noted</label><br>
-<label><input type="checkbox" class="evidence" style="width:auto"> Facts checked for accuracy</label><br>
-<label><input type="checkbox" class="evidence" style="width:auto"> Private information protected</label><br>
-<button class="action" onclick="evidenceScore()">Check Progress</button>
-<div class="result" id="evidenceResult"></div>
-</div>
-</div>
-
-<div class="card">
-<h3>Official Help</h3>
-<p>Use Instagram's own reporting process. This website only prepares a draft; it does not submit reports or disable accounts.</p>
-<a href="https://help.instagram.com/" target="_blank" rel="noopener">Open Instagram Help Centre</a>
-<br><br>
-<a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">India Cyber Crime Portal</a>
-</div>
-</section>
 
 <!-- LEARNING -->
-<section id="learning" class="page">
-<h2>🚀 Learning Hub</h2>
+
+<section id="learning" class="section">
+
+<h2>💻 Learning Academy</h2>
+
 <div class="grid">
+
 <div class="card">
-<h3>Cyber Security Roadmap</h3>
-<ol>
-<li>Computer and internet basics</li>
-<li>Networking fundamentals</li>
-<li>Passwords and account security</li>
-<li>Phishing awareness</li>
-<li>Linux fundamentals</li>
-<li>Web security basics</li>
-<li>Ethical hacking in authorized labs</li>
-<li>Responsible disclosure</li>
-</ol>
+<h3>HTML</h3>
+<p>Learn website structure, elements, forms and semantic HTML.</p>
+<span class="badge">Beginner</span>
 </div>
 
 <div class="card">
-<h3>Programming Roadmap</h3>
-<ol>
-<li>HTML and CSS</li>
-<li>JavaScript fundamentals</li>
-<li>Python basics</li>
-<li>Git and GitHub</li>
-<li>Build small projects</li>
-<li>Learn APIs and databases</li>
-</ol>
+<h3>CSS</h3>
+<p>Learn styling, layouts, flexbox, grid and responsive design.</p>
+<span class="badge">Beginner</span>
 </div>
 
 <div class="card">
-<h3>Daily Learning Tracker</h3>
-<p class="stat" id="streakDisplay">0 Days</p>
-<button class="action" onclick="markLearning()">Mark Today's Learning Complete</button>
-<div class="result" id="streakMessage"></div>
+<h3>JavaScript</h3>
+<p>Learn variables, functions, events and DOM manipulation.</p>
+<span class="badge">Intermediate</span>
 </div>
 
 <div class="card">
-<h3>Security Checklist</h3>
-<label><input type="checkbox" class="secureCheck" style="width:auto"> Use unique passwords</label><br>
-<label><input type="checkbox" class="secureCheck" style="width:auto"> Enable two-factor authentication</label><br>
-<label><input type="checkbox" class="secureCheck" style="width:auto"> Never share OTPs</label><br>
-<label><input type="checkbox" class="secureCheck" style="width:auto"> Check suspicious links</label><br>
-<label><input type="checkbox" class="secureCheck" style="width:auto"> Keep software updated</label><br>
-<label><input type="checkbox" class="secureCheck" style="width:auto"> Review account login activity</label><br>
-<button class="action" onclick="securityScore()">Calculate Security Score</button>
-<div class="result" id="securityScoreResult"></div>
+<h3>Python</h3>
+<p>Learn programming fundamentals and problem solving.</p>
+<span class="badge">Beginner</span>
 </div>
+
+<div class="card">
+<h3>Cyber Security</h3>
+<p>Learn online privacy, authentication and cyber awareness.</p>
+<span class="badge">Important</span>
 </div>
+
+<div class="card">
+<h3>Ethical Hacking Awareness</h3>
+<p>Understand authorized security testing and responsible disclosure.</p>
+<span class="badge">Educational</span>
+</div>
+
+</div>
+
 </section>
+
+
+<!-- INSTAGRAM -->
+
+<section id="instagram" class="section">
+
+<h2>📱 Instagram Security Centre</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Fake Profile Awareness</h3>
+<p>Learn how to recognize suspicious profiles and impersonation.</p>
+</div>
+
+<div class="card">
+<h3>Account Protection</h3>
+<p>Use strong passwords, two-factor authentication and login alerts.</p>
+</div>
+
+<div class="card">
+<h3>Phishing Protection</h3>
+<p>Never share OTPs or passwords through suspicious links.</p>
+</div>
+
+<div class="card">
+<h3>Report Abuse</h3>
+<p>Use the official platform reporting process for impersonation, harassment or unauthorized content.</p>
+</div>
+
+<div class="card">
+<h3>Evidence Collection</h3>
+<p>Keep relevant screenshots, profile links, dates and messages safely. Avoid sharing private information publicly.</p>
+</div>
+
+<div class="card">
+<h3>Cybercrime Help India</h3>
+<p>Cybercrime Helpline: 1930</p>
+<p>Official Portal: cybercrime.gov.in</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CHALLENGE -->
+
+<section id="challenge" class="section">
+
+<h2>🔥 Daily Cyber Challenge</h2>
+
+<div class="card">
+
+<h3>Today's Challenge</h3>
+
+<p id="challengeText">What should you do if someone asks for your OTP?</p>
+
+<button onclick="challengeAnswer(1)">Never Share OTP</button>
+
+<button onclick="challengeAnswer(0)">Share OTP</button>
+
+<div id="challengeResult" class="result"></div>
+
+</div>
+
+</section>
+
 
 <!-- TYPING -->
-<section id="typing" class="page">
+
+<section id="typing" class="section">
+
+<h2>⌨ Typing Speed Test</h2>
+
 <div class="card">
-<h2>⌨️ Typing Speed Test</h2>
-<p id="typingText">Learning new skills every day makes you smarter and more confident.</p>
-<textarea id="typingInput" placeholder="Start typing the sentence above..." oninput="typingUpdate()"></textarea>
-<p>Time: <span id="typingTime">60</span> seconds</p>
-<p>Words per minute: <span class="stat" id="typingWPM">0</span></p>
-<p>Accuracy: <span id="typingAccuracy">100%</span></p>
-<button class="action" onclick="startTyping()">Start / Reset Test</button>
-<div class="result" id="typingResult"></div>
+
+<p id="typingText">
+Cyber security is important for everyone using the internet.
+</p>
+
+<textarea id="typingInput" placeholder="Start typing here..."></textarea>
+
+<button onclick="startTyping()">Start Test</button>
+
+<button onclick="finishTyping()">Finish Test</button>
+
+<div id="typingResult" class="result"></div>
+
 </div>
+
 </section>
 
-<!-- ABOUT -->
-<section id="about" class="page">
-<div class="card">
-<h2>About NIKXO CYBER SHIELD</h2>
-<p>NIKXO CYBER SHIELD is an educational website created to help users learn cyber safety, general knowledge, mathematics, reasoning and programming fundamentals.</p>
-<p><b>Version:</b> V7 Premium</p>
-<p><b>Creator:</b> NIKXO</p>
-<hr>
-<h3>Privacy & Safety</h3>
-<p class="muted">Quiz scores and learning streaks are stored in this browser. Some lookup tools contact external services. Do not submit private information, passwords or confidential files.</p>
-<p class="muted">This project is educational and is not a substitute for professional cybersecurity services.</p>
-</div>
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements" class="section">
+
+<h2>🏆 Achievements</h2>
+
+<div class="grid" id="achievementList"></div>
+
 </section>
 
-</main>
+</div>
+
 
 <footer>
-<p>⚡ NIKXO CYBER SHIELD V7</p>
-<p>Learn • Protect • Improve</p>
-<p class="small">Educational project | Stay safe online</p>
+
+<p>NIKXO CYBER SHIELD V9 ULTRA</p>
+
+<p>Learn • Protect • Practice • Grow</p>
+
+<p>Educational Cyber Security Platform</p>
+
+<p>© 2026 NIKXO</p>
+
 </footer>
 
+
 <script>
-// NAVIGATION
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn)btn.classList.add('active');
- window.scrollTo({top:0,behavior:'smooth'});
+
+/* NAVIGATION */
+
+function show(id){
+
+document.querySelectorAll(".section").forEach(s=>{
+s.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+updateDashboard();
+
 }
 
-// SAFE OUTPUT
-function safeText(id,text){
- document.getElementById(id).textContent=text;
-}
-function copyText(id){
- let text=document.getElementById(id).innerText;
- navigator.clipboard.writeText(text).then(()=>alert("Copied!")).catch(()=>alert("Copy not available. Select and copy manually."));
+
+/* THEME */
+
+function toggleTheme(){
+
+document.body.classList.toggle("light");
+
+localStorage.setItem(
+"nikxoTheme",
+document.body.classList.contains("light")?"light":"dark"
+);
+
 }
 
-// PASSWORD GENERATOR
-function generatePassword(){
- let len=Math.max(8,Math.min(64,Number(document.getElementById('passLength').value)||16));
- let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz0123456789";
- if(document.getElementById('passSymbols').checked)chars+="!@#$%&*_-+=";
- let arr=new Uint32Array(len);
- crypto.getRandomValues(arr);
- let pass=Array.from(arr,x=>chars[x%chars.length]).join('');
- safeText('generatedPass',pass);
-}
-function checkPassword(){
- let p=document.getElementById('passCheck').value;
- let score=0;
- if(p.length>=12)score++;
- if(/[a-z]/.test(p)&&/[A-Z]/.test(p))score++;
- if(/[0-9]/.test(p))score++;
- if(/[^a-zA-Z0-9]/.test(p))score++;
- let levels=["Very Weak","Weak","Fair","Good","Strong"];
- safeText('passResult',p.length?levels[score]+" — "+score+"/4 checks passed":"Enter a sample password.");
+if(localStorage.getItem("nikxoTheme")==="light"){
+document.body.classList.add("light");
 }
 
-// URL INSPECTOR
-function checkURL(){
- let v=document.getElementById('urlInput').value.trim();
- let out=[];
- try{
-  let u=new URL(v);
-  if(u.protocol!=="https:")out.push("Not using HTTPS.");
-  if(u.username||u.password)out.push("Contains unusual embedded login information.");
-  if(u.hostname.includes("xn--"))out.push("Internationalized domain: inspect carefully.");
-  if(u.hostname.split('.').length>5)out.push("Unusually long subdomain structure.");
-  if(!out.length)out.push("No basic warning pattern detected. This does not prove the site is safe.");
-  safeText('urlResult',u.hostname+": "+out.join(" "));
- }catch(e){
-  safeText('urlResult',"Invalid URL format. Include https://");
- }
-}
 
-// IP LOOKUP
-async function getIP(){
- safeText('ipResult',"Checking...");
- try{
-  let r=await fetch('https://ipapi.co/json/');
-  let d=await r.json();
-  safeText('ipResult',"IP: "+(d.ip||"Unavailable")+"\nCity: "+(d.city||"Unavailable")+"\nRegion: "+(d.region||"Unavailable")+"\nCountry: "+(d.country_name||"Unavailable"));
- }catch(e){safeText('ipResult',"Lookup unavailable. Check your connection.");}
-}
+/* DATA */
 
-// DNS
-async function dnsLookup(){
- let domain=document.getElementById('dnsDomain').value.trim();
- if(!domain){safeText('dnsResult',"Enter a domain.");return;}
- safeText('dnsResult',"Looking up...");
- try{
-  let r=await fetch('https://dns.google/resolve?name='+encodeURIComponent(domain)+'&type=A');
-  let d=await r.json();
-  let answers=(d.Answer||[]).map(x=>x.data).join(", ");
-  safeText('dnsResult',answers||"No A records found.");
- }catch(e){safeText('dnsResult',"DNS lookup failed.");}
-}
-
-// FILE HASH
-async function makeHash(){
- let f=document.getElementById('hashFile').files[0];
- if(!f){safeText('hashResult',"Choose a file first.");return;}
- try{
-  let data=await f.arrayBuffer();
-  let hash=await crypto.subtle.digest('SHA-256',data);
-  let hex=Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,'0')).join('');
-  safeText('hashResult',hex);
- }catch(e){safeText('hashResult',"Hash generation failed. Use HTTPS or a modern browser.");}
-}
-
-// QR SCANNER
-let qrScanner=null;
-async function startQR(){
- if(typeof Html5Qrcode==="undefined"){safeText('qrResult',"QR library could not load.");return;}
- try{
-  qrScanner=new Html5Qrcode("qr-reader");
-  await qrScanner.start({facingMode:"environment"},{fps:10,qrbox:220},
-   text=>{safeText('qrResult',text);stopQR();},
-   ()=>{}
-  );
- }catch(e){safeText('qrResult',"Camera unavailable. Check browser permission and HTTPS.");}
-}
-async function stopQR(){
- if(qrScanner){
-  try{await qrScanner.stop();qrScanner.clear();}catch(e){}
-  qrScanner=null;
- }
-}
-
-// BASE64
-function encodeBase(){
- try{safeText('baseResult',btoa(unescape(encodeURIComponent(document.getElementById('baseText').value))));}
- catch(e){safeText('baseResult',"Could not encode.");}
-}
-function decodeBase(){
- try{safeText('baseResult',decodeURIComponent(escape(atob(document.getElementById('baseText').value))));}
- catch(e){safeText('baseResult',"Invalid Base64 input.");}
-}
-function makeToken(){
- let a=new Uint8Array(24);crypto.getRandomValues(a);
- safeText('tokenResult',Array.from(a,x=>x.toString(16).padStart(2,'0')).join(''));
-}
-
-// SAFE INPUT DEMO
-function safeCheck(){
- let v=document.getElementById('safeInput').value;
- let warnings=[];
- if(/<script/i.test(v))warnings.push("Script-like markup detected.");
- if(/javascript:/i.test(v))warnings.push("JavaScript URL pattern detected.");
- if(/onerror\s*=/i.test(v)||/onload\s*=/i.test(v))warnings.push("Event-handler pattern detected.");
- safeText('safeResult',warnings.length?warnings.join(" "):"No basic suspicious pattern found. Always validate and safely encode user input.");
-}
-function sqlDemo(){
- let v=document.getElementById('sqlInput').value;
- safeText('sqlResult',v?"Local demo: treat all user input as untrusted. Use parameterized queries in real applications.":"Enter sample text first.");
-}
-
-// INSTAGRAM
-function inspectInstagram(){
- let v=document.getElementById('instaURL').value.trim();
- try{
-  let u=new URL(v);
-  if(u.hostname==="www.instagram.com"||u.hostname==="instagram.com"){
-   safeText('instaResult',"Instagram domain format recognized. This does not verify the account or its identity.");
-  }else safeText('instaResult',"This is not an Instagram domain.");
- }catch(e){safeText('instaResult',"Enter a valid profile URL.");}
-}
-function makeReport(){
- let reason=document.getElementById('reportReason').value;
- let details=document.getElementById('reportDetails').value.trim();
- if(!details){safeText('reportResult',"Please add accurate details before creating a draft.");return;}
- safeText('reportResult',"Report reason: "+reason+"\n\nDetails:\n"+details+"\n\nPlease review the information for accuracy before submitting through Instagram's official reporting process.");
-}
-function evidenceScore(){
- let n=[...document.querySelectorAll('.evidence')].filter(x=>x.checked).length;
- safeText('evidenceResult',n+"/5 evidence preparation steps completed.");
-}
-function securityScore(){
- let n=[...document.querySelectorAll('.secureCheck')].filter(x=>x.checked).length;
- safeText('securityScoreResult',"Security checklist: "+n+"/6 completed.");
-}
-
-// LEARNING STREAK
-function todayKey(){return new Date().toISOString().slice(0,10)}
-function yesterdayKey(){
- let d=new Date();d.setDate(d.getDate()-1);return d.toISOString().slice(0,10);
-}
-function updateStreak(){
- let last=localStorage.getItem('nikxoLastDay');
- let streak=Number(localStorage.getItem('nikxoStreak')||0);
- if(last!==todayKey()&&last!==yesterdayKey())streak=0;
- document.getElementById('homeStreak').textContent=streak+" Days";
- document.getElementById('streakDisplay').textContent=streak+" Days";
-}
-function markLearning(){
- let last=localStorage.getItem('nikxoLastDay');
- let streak=Number(localStorage.getItem('nikxoStreak')||0);
- if(last===todayKey()){
-  safeText('streakMessage',"Today's learning has already been recorded.");
-  return;
- }
- streak=last===yesterdayKey()?streak+1:1;
- localStorage.setItem('nikxoStreak',streak);
- localStorage.setItem('nikxoLastDay',todayKey());
- updateStreak();
- safeText('streakMessage',"Great! Today's learning activity has been saved on this device.");
-}
-
-// QUIZ QUESTION BANK
-const quizData={
-GK:[
-["What is the capital of India?","Mumbai","New Delhi","Kolkata","Chennai",1,"New Delhi is the capital of India.","Easy"],
-["Which is the national animal of India?","Lion","Elephant","Tiger","Leopard",2,"The Bengal tiger is India's national animal.","Easy"],
-["Which planet is known as the Red Planet?","Venus","Mars","Jupiter","Saturn",1,"Mars appears reddish due to iron oxide.","Easy"],
-["Who wrote the Indian national anthem?","Bankim Chandra","Rabindranath Tagore","Sarojini Naidu","Premchand",1,"Rabindranath Tagore wrote Jana Gana Mana.","Medium"],
-["Which is the largest ocean?","Atlantic","Indian","Arctic","Pacific",3,"The Pacific is the largest ocean.","Easy"],
-["How many colours are traditionally shown in a rainbow?","5","6","7","8",2,"A rainbow is commonly described as having seven colours.","Easy"],
-["Which gas do plants absorb?","Oxygen","Carbon dioxide","Nitrogen","Hydrogen",1,"Plants absorb carbon dioxide during photosynthesis.","Easy"],
-["Which is the smallest continent by land area?","Europe","Australia","Africa","South America",1,"Australia is the smallest continent.","Medium"],
-["Which instrument measures temperature?","Barometer","Thermometer","Hygrometer","Compass",1,"A thermometer measures temperature.","Easy"],
-["Which country is famous for the Eiffel Tower?","Italy","France","Spain","Germany",1,"The Eiffel Tower is in Paris, France.","Easy"]
-],
-GS:[
-["When was the Constitution of India adopted?","1947","1949","1950","1952",1,"It was adopted on 26 November 1949.","Medium"],
-["Who was the first President of India?","Jawaharlal Nehru","Dr Rajendra Prasad","Sardar Patel","Dr S Radhakrishnan",1,"Dr Rajendra Prasad was India's first President.","Easy"],
-["Which is the upper house of India's Parliament?","Lok Sabha","Rajya Sabha","Vidhan Sabha","Gram Sabha",1,"Rajya Sabha is the Council of States.","Easy"],
-["Fundamental Rights are in which part of the Constitution?","Part I","Part II","Part III","Part IV",2,"Fundamental Rights are covered in Part III.","Medium"],
-["Who appoints the Prime Minister of India?","Chief Justice","President","Speaker","Governor",1,"The President appoints the Prime Minister.","Medium"],
-["Which body conducts elections in India?","UPSC","Election Commission","NITI Aayog","Finance Commission",1,"The Election Commission of India conducts elections.","Easy"],
-["What is the minimum age to vote in India?","16","18","21","25",1,"The voting age is 18 years.","Easy"],
-["Which is the highest court in India?","High Court","District Court","Supreme Court","Sessions Court",2,"The Supreme Court is India's highest court.","Easy"],
-["Who is the constitutional head of a state?","Chief Minister","Governor","Speaker","Mayor",1,"The Governor is the constitutional head of a state.","Medium"],
-["Which amendment lowered voting age from 21 to 18?","42nd","44th","61st","73rd",2,"The 61st Constitutional Amendment lowered the voting age.","Hard"]
-],
-Maths:[
-["What is 15 + 27?","32","42","45","52",1,"15 + 27 = 42.","Easy"],
-["What is 12 × 8?","86","92","96","108",2,"12 multiplied by 8 equals 96.","Easy"],
-["What is 25% of 200?","25","40","50","75",2,"25% of 200 is 50.","Easy"],
-["What is the square of 9?","18","72","81","99",2,"9 × 9 = 81.","Easy"],
-["What is the average of 10, 20 and 30?","15","20","25","30",1,"(10+20+30)/3 = 20.","Easy"],
-["A number is 50 and increases by 10%. What is it?","55","60","65","70",0,"10% of 50 is 5, so the answer is 55.","Medium"],
-["What is 144 divided by 12?","10","11","12","14",2,"144 ÷ 12 = 12.","Easy"],
-["What is the perimeter of a square with side 5 cm?","10 cm","15 cm","20 cm","25 cm",2,"Perimeter = 4 × side = 20 cm.","Medium"],
-["If x + 7 = 15, what is x?","6","7","8","9",2,"x = 15 - 7 = 8.","Easy"],
-["What is 3/4 of 100?","25","50","75","80",2,"100 × 3/4 = 75.","Medium"]
-],
-Puzzle:[
-["Find the next number: 2, 4, 6, 8, ?","9","10","11","12",1,"The sequence increases by 2.","Easy"],
-["Find the next number: 3, 6, 12, 24, ?","36","42","48","52",2,"Each number is doubled.","Easy"],
-["Which one is different?","Apple","Mango","Carrot","Banana",2,"Carrot is a vegetable; the others are fruits.","Easy"],
-["If CAT is coded as DBU, DOG is coded as?","EPH","CNG","FQI","EOG",0,"Each letter moves one step forward.","Medium"],
-["Find the missing number: 5, 10, 15, ?, 25","18","20","21","22",1,"The pattern adds 5 each time.","Easy"],
-["A clock shows 3:00. What is the angle between its hands?","45°","60°","90°","180°",2,"At 3:00 the hands form a right angle.","Medium"],
-["Which number does not belong: 2, 4, 6, 9, 10?","2","6","9","10",2,"9 is odd; the others are even.","Easy"],
-["If all roses are flowers, are all flowers roses?","Yes","No","Always","Cannot grow",1,"The statement does not imply the reverse.","Medium"],
-["Find next: 1, 4, 9, 16, ?","20","24","25","36",2,"These are squares: 1², 2², 3², 4², 5².","Medium"],
-["A is taller than B, B taller than C. Who is shortest?","A","B","C","Cannot say",2,"C is shorter than both A and B.","Easy"]
-],
-Cyber:[
-["What does HTTPS help provide?","Encrypted connection","Free internet","More battery","Extra storage",0,"HTTPS helps encrypt data in transit.","Easy"],
-["What is phishing?","A type of scam","A browser","A keyboard","A file format",0,"Phishing attempts to trick people into revealing information.","Easy"],
-["What should you do with an OTP?","Share it","Post it","Keep it private","Send to strangers",2,"Never share an OTP with anyone.","Easy"],
-["What is 2FA?","Two-factor authentication","Two file access","Fast internet","Two free accounts",0,"2FA adds another verification step.","Easy"],
-["Which is a safer password habit?","Reuse everywhere","Use unique passwords","Share with friends","Use your name only",1,"Unique passwords reduce the impact of account compromise.","Easy"],
-["What is malware?","Harmful software","A search engine","A monitor","A cable",0,"Malware is software designed to cause harm or misuse.","Easy"],
-["What does a firewall help do?","Filter network traffic","Charge a laptop","Edit photos","Print documents",0,"Firewalls control network traffic based on rules.","Medium"],
-["What should you do with a suspicious link?","Open immediately","Forward it","Verify before opening","Enter your password",2,"Verify links before opening them.","Easy"],
-["What is encryption?","Converting data into protected form","Deleting files","Increasing screen size","Compressing photos",0,"Encryption protects information from unauthorized reading.","Medium"],
-["What is a software update useful for?","Security fixes","Only wallpapers","More spam","Removing keyboard",0,"Updates often fix security issues and bugs.","Easy"]
-],
-Programming:[
-["HTML is mainly used for?","Web page structure","Database storage","Video editing","Antivirus",0,"HTML defines the structure of web pages.","Easy"],
-["CSS is used for?","Styling web pages","Sending emails","Managing hardware","Scanning viruses",0,"CSS controls presentation and layout.","Easy"],
-["Which language is commonly used for browser scripting?","JavaScript","SQL","C only","Assembly only",0,"JavaScript is widely used in browsers.","Easy"],
-["Which symbol begins a JavaScript single-line comment?","//","##","<!--","**",0,"Two forward slashes begin a single-line JS comment.","Medium"],
-["What does CSS stand for?","Cascading Style Sheets","Computer Style System","Creative Sheet Setup","Central Styling Software",0,"CSS stands for Cascading Style Sheets.","Easy"],
-["Which is a Python list?","[1,2,3]","{1:2}","<1,2>","(=1)",0,"Square brackets create a Python list.","Easy"],
-["What does API commonly stand for?","Application Programming Interface","Applied Program Internet","Advanced Page Input","Automatic Private Internet",0,"API stands for Application Programming Interface.","Medium"],
-["Git is commonly used for?","Version control","Photo filters","Typing only","Audio playback",0,"Git tracks changes in files and code.","Easy"],
-["What does JSON represent?","JavaScript Object Notation","Java Source Open Network","Joint System Output Name","None",0,"JSON is a lightweight data interchange format.","Medium"],
-["Which HTML tag creates a link?","<a>","<p>","<h1>","<div>",0,"The anchor tag creates hyperlinks.","Easy"]
-],
-English:[
-["Choose the synonym of Happy.","Sad","Joyful","Angry","Tired",1,"Joyful means happy.","Easy"],
-["Choose the opposite of Ancient.","Old","Historic","Modern","Past",2,"Modern is the opposite of ancient.","Easy"],
-["What is the plural of Child?","Childs","Children","Childes","Childrens",1,"The plural form is children.","Easy"],
-["Choose the correct spelling.","Beautifull","Beutiful","Beautiful","Beautifal",2,"Beautiful is the correct spelling.","Easy"],
-["What is the past tense of Go?","Goed","Gone","Went","Going",2,"The past tense of go is went.","Easy"],
-["Choose the synonym of Begin.","Start","Finish","Close","Stop",0,"Start means begin.","Easy"],
-["What is the opposite of Expand?","Increase","Contract","Extend","Grow",1,"Contract means become smaller.","Medium"],
-["Which is a noun?","Quickly","Beautiful","Happiness","Run",2,"Happiness is a noun.","Medium"],
-["Choose the correct article: ___ apple.","A","An","The only","No article",1,"An is used before a vowel sound.","Easy"],
-["What is the plural of Mouse?","Mouses","Mice","Mousees","Mices",1,"The plural is mice.","Medium"]
-]
+let data=JSON.parse(
+localStorage.getItem("nikxoV9")
+)||{
+attempts:0,
+best:0,
+streak:1,
+tools:0,
+badges:[],
+history:[],
+lastDate:"",
+security:0
 };
 
-// QUIZ ENGINE
-let questions=[],qIndex=0,score=0,correctCount=0,wrongCount=0;
-let timerValue=30,timerInterval=null,answered=false;
 
-function shuffle(arr){
- let a=[...arr];
- for(let i=a.length-1;i>0;i--){
-  let j=Math.floor(Math.random()*(i+1));
-  [a[i],a[j]]=[a[j],a[i]];
- }
- return a;
-}
-function startQuiz(){
- clearInterval(timerInterval);
- let category=document.getElementById('quizCategory').value;
- let difficulty=document.getElementById('quizDifficulty').value;
- let count=Number(document.getElementById('quizCount').value);
- let bank=quizData[category]||[];
- if(difficulty!=="all")bank=bank.filter(q=>q[8]===difficulty);
- if(!bank.length){alert("No questions available for this level.");return;}
- questions=shuffle(bank).slice(0,count);
- qIndex=0;score=0;correctCount=0;wrongCount=0;
- document.getElementById('quizBox').style.display='block';
- document.getElementById('quizResult').style.display='none';
- document.getElementById('quizCategoryName').textContent=category+" Quiz";
- showQuestion();
-}
-function showQuestion(){
- answered=false;
- clearInterval(timerInterval);
- let q=questions[qIndex];
- document.getElementById('qNumber').textContent=(qIndex+1)+" / "+questions.length;
- document.getElementById('qScore').textContent=score;
- document.getElementById('quizProgress').style.width=(qIndex/questions.length*100)+"%";
- document.getElementById('quizQuestion').textContent=q[0];
- document.getElementById('quizFeedback').style.display='none';
- document.getElementById('nextQuestion').style.display='none';
- let box=document.getElementById('quizOptions');
- box.innerHTML="";
- for(let i=1;i<=4;i++){
-  let b=document.createElement('button');
-  b.className="option";
-  b.textContent=String.fromCharCode(64+i)+". "+q[i];
-  b.onclick=()=>answerQuestion(i-1,b);
-  box.appendChild(b);
- }
- timerValue=30;
- document.getElementById('timer').textContent=timerValue;
- timerInterval=setInterval(()=>{
-  timerValue--;
-  document.getElementById('timer').textContent=timerValue;
-  if(timerValue<=0){
-   clearInterval(timerInterval);
-   if(!answered)answerQuestion(-1,null);
-  }
- },1000);
-}
-function answerQuestion(choice,button){
- if(answered)return;
- answered=true;
- clearInterval(timerInterval);
- let q=questions[qIndex];
- let buttons=document.querySelectorAll('#quizOptions button');
- buttons.forEach((b,i)=>{
-  b.disabled=true;
-  if(i===q[5])b.classList.add('correct');
- });
- if(choice===q[5]){
-  score+=10;correctCount++;
-  if(button)button.classList.add('correct');
- }else{
-  wrongCount++;
-  if(button)button.classList.add('wrong');
- }
- document.getElementById('qScore').textContent=score;
- let msg=choice===q[5]?"Correct! ":"Not quite. ";
- if(choice===-1)msg="Time is up. ";
- document.getElementById('quizFeedback').textContent=msg+q[6];
- document.getElementById('quizFeedback').style.display='block';
- document.getElementById('nextQuestion').style.display='inline-block';
- document.getElementById('nextQuestion').textContent=qIndex===questions.length-1?"See Result":"Next Question →";
-}
-function nextQ(){
- if(!answered)return;
- qIndex++;
- if(qIndex<questions.length)showQuestion();
- else finishQuiz();
-}
-function finishQuiz(){
- clearInterval(timerInterval);
- document.getElementById('quizBox').style.display='none';
- document.getElementById('quizResult').style.display='block';
- let percent=Math.round(correctCount/questions.length*100);
- document.getElementById('finalScore').textContent=score+" Points";
- document.getElementById('finalMessage').textContent=percent>=80?"Excellent work!":percent>=50?"Good effort! Keep practising.":"Keep learning. You can improve!";
- document.getElementById('finalDetails').textContent="Correct: "+correctCount+" | Wrong: "+wrongCount+" | Accuracy: "+percent+"% | Questions: "+questions.length;
- let best=Number(localStorage.getItem('nikxoBest')||0);
- if(score>best){best=score;localStorage.setItem('nikxoBest',best);}
- document.getElementById('homeBest').textContent=best;
- let achievements=[];
- if(correctCount>=5)achievements.push("🌟 Quiz Starter");
- if(percent>=80)achievements.push("🏆 Quiz Champion");
- if(questions.length>=10)achievements.push("📚 Knowledge Seeker");
- if(score>=100)achievements.push("⚡ 100 Point Club");
- document.getElementById('achievementList').textContent=achievements.join(" • ")||"Complete more quizzes to unlock achievements.";
- updateStreak();
-}
-function loadBest(){
- document.getElementById('homeBest').textContent=localStorage.getItem('nikxoBest')||0;
- updateStreak();
-}
-loadBest();
+/* OLD VERSION DATA PRESERVATION */
 
-// TYPING TEST
-let typingTimer=null,typingLeft=60,typingStarted=false;
-function startTyping(){
- clearInterval(typingTimer);
- typingLeft=60;typingStarted=false;
- document.getElementById('typingTime').textContent=60;
- document.getElementById('typingInput').value="";
- document.getElementById('typingWPM').textContent=0;
- document.getElementById('typingAccuracy').textContent="100%";
- safeText('typingResult',"Start typing to begin the test.");
-}
-function typingUpdate(){
- let input=document.getElementById('typingInput').value;
- let target=document.getElementById('typingText').textContent;
- if(!typingStarted&&input.length){
-  typingStarted=true;
-  typingTimer=setInterval(()=>{
-   typingLeft--;
-   document.getElementById('typingTime').textContent=typingLeft;
-   let words=input.trim()?input.trim().split(/\s+/).length:0;
-   document.getElementById('typingWPM').textContent=Math.round(words/((60-typingLeft||1)/60));
-   if(typingLeft<=0){
-    clearInterval(typingTimer);
-    typingStarted=false;
-    safeText('typingResult',"Test completed!");
-   }
-  },1000);
- }
- let correct=0;
- for(let i=0;i<Math.min(input.length,target.length);i++)if(input[i]===target[i])correct++;
- let accuracy=input.length?Math.round(correct/input.length*100):100;
- document.getElementById('typingAccuracy').textContent=accuracy+"%";
- let elapsed=60-typingLeft;
- if(elapsed>0)document.getElementById('typingWPM').textContent=Math.round((input.trim()?input.trim().split(/\s+/).length:0)/(elapsed/60));
-}
-startTyping();
+function save(){
 
-// DAILY MISSION
-let missions=[
- "Complete a GK quiz and learn three new facts.",
- "Practise five Maths questions.",
- "Learn one cyber safety concept.",
- "Complete a Puzzle and Reasoning quiz.",
- "Learn five new English words."
+localStorage.setItem("nikxoV9",JSON.stringify(data));
+
+}
+
+function activity(text){
+
+data.history.unshift(text);
+
+data.history=data.history.slice(0,20);
+
+save();
+
+updateDashboard();
+
+}
+
+
+/* PASSWORD CHECKER */
+
+function checkPassword(){
+
+let p=document.getElementById("password").value;
+
+let score=0;
+
+if(p.length>=8)score++;
+if(/[A-Z]/.test(p))score++;
+if(/[a-z]/.test(p))score++;
+if(/[0-9]/.test(p))score++;
+if(/[^A-Za-z0-9]/.test(p))score++;
+
+let levels=[
+"Very Weak",
+"Weak",
+"Fair",
+"Good",
+"Strong",
+"Very Strong"
 ];
-document.getElementById('dailyMission').textContent=missions[new Date().getDate()%missions.length];
+
+document.getElementById("passwordResult").innerText=
+levels[score]+" ("+score+"/5)";
+
+data.security=Math.max(data.security,score*20);
+
+activity("Password strength checked");
+
+}
+
+
+/* PASSWORD GENERATOR */
+
+function generatePassword(){
+
+let len=Math.max(8,Math.min(64,
+Number(document.getElementById("passLength").value)||16));
+
+let chars=
+"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+
+let arr=new Uint32Array(len);
+
+crypto.getRandomValues(arr);
+
+let pass=Array.from(arr,x=>chars[x%chars.length]).join("");
+
+document.getElementById("generatedPassword").innerText=pass;
+
+activity("Password generated");
+
+}
+
+
+/* BASE64 */
+
+function baseEncode(){
+
+try{
+
+let value=document.getElementById("baseInput").value;
+
+let bytes=new TextEncoder().encode(value);
+
+let binary=Array.from(bytes,b=>String.fromCharCode(b)).join("");
+
+document.getElementById("baseResult").innerText=btoa(binary);
+
+activity("Base64 encoded");
+
+}catch(e){
+
+document.getElementById("baseResult").innerText="Encoding error";
+
+}
+
+}
+
+function baseDecode(){
+
+try{
+
+let binary=atob(document.getElementById("baseInput").value);
+
+let bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+
+document.getElementById("baseResult").innerText=
+new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+
+activity("Base64 decoded");
+
+}catch(e){
+
+document.getElementById("baseResult").innerText="Invalid Base64";
+
+}
+
+}
+
+
+/* SHA256 */
+
+async function makeHash(){
+
+let text=document.getElementById("hashInput").value;
+
+let buffer=await crypto.subtle.digest(
+"SHA-256",
+new TextEncoder().encode(text)
+);
+
+let hash=Array.from(new Uint8Array(buffer))
+.map(b=>b.toString(16).padStart(2,"0")).join("");
+
+document.getElementById("hashResult").innerText=hash;
+
+activity("SHA256 generated");
+
+}
+
+
+/* URL CHECK */
+
+function checkURL(){
+
+let value=document.getElementById("urlInput").value;
+
+let output=document.getElementById("urlResult");
+
+try{
+
+let u=new URL(value);
+
+let warnings=[];
+
+if(u.protocol!=="https:")warnings.push("Not using HTTPS");
+
+if(u.username||u.password)warnings.push("Contains embedded credentials");
+
+if(u.hostname.startsWith("xn--"))warnings.push("Internationalized domain: check carefully");
+
+if(warnings.length){
+
+output.innerText="Warnings: "+warnings.join(", ");
+
+}else{
+
+output.innerText="No basic warning detected. This does NOT prove the website is safe.";
+
+}
+
+activity("URL awareness check");
+
+}catch(e){
+
+output.innerText="Invalid URL";
+
+}
+
+}
+
+
+/* IP VALIDATION */
+
+function checkIP(){
+
+let ip=document.getElementById("ipInput").value.trim();
+
+let ipv4=/^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/;
+
+let ipv6=/^[0-9a-fA-F:]+$/;
+
+let valid=ipv4.test(ip)||(ip.includes(":")&&ipv6.test(ip)&&ip.length<=39);
+
+document.getElementById("ipResult").innerText=
+valid?"Valid-looking IP address. No ownership or location lookup performed.":"Invalid IP format.";
+
+activity("IP format checked");
+
+}
+
+
+/* DNS */
+
+async function dnsLookup(){
+
+let domain=document.getElementById("dnsInput").value.trim();
+
+let output=document.getElementById("dnsResult");
+
+if(!/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(domain)){
+
+output.innerText="Enter a valid domain.";
+
+return;
+
+}
+
+output.innerText="Looking up public DNS records...";
+
+try{
+
+let response=await fetch(
+"https://dns.google/resolve?name="+encodeURIComponent(domain)+"&type=A"
+);
+
+let result=await response.json();
+
+output.innerText=result.Answer?
+JSON.stringify(result.Answer.map(x=>x.data),null,2):
+"No A records returned.";
+
+activity("DNS lookup completed");
+
+}catch(e){
+
+output.innerText="DNS lookup unavailable.";
+
+}
+
+}
+
+
+/* TOKEN */
+
+function generateToken(){
+
+let bytes=new Uint8Array(32);
+
+crypto.getRandomValues(bytes);
+
+let token=Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
+
+document.getElementById("tokenResult").innerText=token;
+
+activity("Token generated");
+
+}
+
+
+/* QR */
+
+function generateQR(){
+
+let text=document.getElementById("qrInput").value;
+
+if(!text){
+
+alert("Enter text first");
+
+return;
+
+}
+
+let img=document.createElement("img");
+
+img.alt="Generated QR code";
+
+img.src=
+"https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+
+encodeURIComponent(text);
+
+img.style.marginTop="12px";
+
+img.style.maxWidth="200px";
+
+let output=document.getElementById("qrResult");
+
+output.replaceChildren(img);
+
+activity("QR code generated");
+
+}
+
+
+/* INPUT DEMO */
+
+function inputDemo(){
+
+let text=document.getElementById("demoInput").value;
+
+let output=document.getElementById("demoResult");
+
+output.textContent="Safe text display: "+text;
+
+activity("Input security demo used");
+
+}
+
+
+/* QUIZ DATABASE */
+
+const questions={
+
+gk:[
+
+["Capital of India?",["Delhi","Mumbai","Kolkata","Chennai"],0],
+
+["Largest planet?",["Earth","Mars","Jupiter","Venus"],2],
+
+["National animal of India?",["Lion","Tiger","Elephant","Deer"],1],
+
+["Who wrote the Indian Constitution's Draft?",["B.R. Ambedkar","Gandhi","Nehru","Patel"],0],
+
+["Currency of Japan?",["Dollar","Yen","Euro","Pound"],1],
+
+["Which is the largest ocean?",["Atlantic","Indian","Pacific","Arctic"],2],
+
+["Which planet is known as the Red Planet?",["Venus","Mars","Jupiter","Saturn"],1],
+
+["How many continents are there?",["5","6","7","8"],2],
+
+["Which is the smallest continent?",["Asia","Australia","Europe","Africa"],1],
+
+["Who is known as the Father of the Nation in India?",["Nehru","Gandhi","Patel","Bose"],1]
+
+],
+
+gs:[
+
+["Which gas do plants absorb?",["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],1],
+
+["Unit of force?",["Watt","Newton","Joule","Volt"],1],
+
+["Human heart has how many chambers?",["2","3","4","5"],2],
+
+["Which vitamin is produced in skin through sunlight?",["A","B","C","D"],3],
+
+["Boiling point of water at sea level?",["50°C","100°C","150°C","200°C"],1],
+
+["Which organ filters blood?",["Lungs","Kidneys","Heart","Stomach"],1],
+
+["Which gas is essential for respiration?",["Oxygen","Helium","Neon","Argon"],0],
+
+["What is the chemical symbol for gold?",["Ag","Au","Fe","Cu"],1],
+
+["Which is the basic unit of life?",["Atom","Cell","Tissue","Organ"],1],
+
+["Which force pulls objects toward Earth?",["Friction","Gravity","Magnetism","Pressure"],1]
+
+],
+
+math:[
+
+["12 × 12 = ?",["124","144","154","134"],1],
+
+["Square of 15?",["200","215","225","250"],2],
+
+["25% of 200?",["25","40","50","75"],2],
+
+["144 ÷ 12?",["10","11","12","13"],2],
+
+["7² = ?",["42","49","56","64"],1],
+
+["15 + 27 = ?",["40","41","42","43"],2],
+
+["1000 metres equals?",["1 km","10 km","100 km","0.1 km"],0],
+
+["Half of 250?",["100","115","125","150"],2],
+
+["9 × 8 = ?",["63","72","81","90"],1],
+
+["Cube of 3?",["9","18","27","36"],2]
+
+],
+
+reason:[
+
+["Find next: 2,4,6,8,?",["9","10","12","14"],1],
+
+["Odd one out?",["Apple","Mango","Carrot","Banana"],2],
+
+["5,10,15,20,?",["22","25","30","35"],1],
+
+["A is taller than B. B taller than C. Who is shortest?",["A","B","C","Cannot say"],2],
+
+["Find next: 1,4,9,16,?",["20","24","25","36"],2],
+
+["Which is different?",["Square","Triangle","Circle","Cube"],3],
+
+["3,6,12,24,?",["30","36","48","60"],2],
+
+["If CAT = 3120, C=3 A=1 T=20. What is DOG?",["4157","4156","4167","5147"],0],
+
+["Which comes next: Monday, Tuesday, Wednesday?",["Friday","Thursday","Sunday","Saturday"],1],
+
+["10,20,40,80,?",["100","120","160","180"],2]
+
+],
+
+cyber:[
+
+["What does HTTPS provide?",["Encrypted connection","Free internet","Antivirus","Storage"],0],
+
+["Should you share OTP?",["Yes","No","Sometimes","Always"],1],
+
+["What is phishing?",["Online fraud attempt","Programming","Gaming","Backup"],0],
+
+["What is 2FA?",["Two-Factor Authentication","Two File Access","Fast Access","None"],0],
+
+["What is a strong password?",["123456","password","Unique long password","Name"],2],
+
+["What does a firewall do?",["Filters network traffic","Prints files","Plays music","None"],0],
+
+["What should you do with suspicious links?",["Click immediately","Verify first","Share OTP","Ignore security"],1],
+
+["What is malware?",["Malicious software","A browser","A keyboard","A cable"],0],
+
+["Which is safer?",["Unique passwords","Same password everywhere","Public OTP","No screen lock"],0],
+
+["What is encryption?",["Protecting information using encoding","Deleting files","Formatting","Printing"],0]
+
+],
+
+english:[
+
+["Synonym of Happy?",["Sad","Joyful","Angry","Weak"],1],
+
+["Opposite of Hot?",["Warm","Cold","Heat","Fire"],1],
+
+["Correct spelling?",["Beautifull","Beautiful","Beutiful","Butiful"],1],
+
+["Plural of Child?",["Childs","Children","Childes","Childrens"],1],
+
+["Past tense of Go?",["Goed","Gone","Went","Going"],2],
+
+["Antonym of Brave?",["Courageous","Fearful","Strong","Bold"],1],
+
+["Choose correct article: ___ apple",["A","An","Thee","No article"],1],
+
+["Synonym of Quick?",["Slow","Fast","Late","Weak"],1],
+
+["Opposite of Ancient?",["Old","Modern","Historic","Past"],1],
+
+["Plural of Mouse?",["Mouses","Mice","Mices","Mouse"],1]
+
+],
+
+programming:[
+
+["HTML stands for?",["HyperText Markup Language","High Text Machine Language","Home Tool Markup Language","None"],0],
+
+["CSS is used for?",["Styling","Database","Hardware","Networking"],0],
+
+["JavaScript runs in?",["Browsers","Only printers","Only routers","None"],0],
+
+["Python is a?",["Programming language","Browser","Operating system","Cable"],0],
+
+["Which symbol is used for comments in JS single-line?",["//","##","<!--","**"],0],
+
+["HTML heading tag?",["<h1>","<p>","<div>","<br>"],0],
+
+["Which is a JavaScript variable keyword?",["let","style","html","body"],0],
+
+["CSS property for text colour?",["color","font","background-image","border"],0],
+
+["Which is an array method?",["push()","paint()","color()","screen()"],0],
+
+["Which tag creates a link?",["<a>","<p>","<img>","<h2>"],0]
+
+]
+
+};
+
+
+/* QUIZ ENGINE */
+
+let quizData=[];
+
+let qIndex=0;
+
+let score=0;
+
+let answered=false;
+
+let timer=null;
+
+function startQuiz(){
+
+clearInterval(timer);
+
+let subject=document.getElementById("subject").value;
+
+quizData=[...questions[subject]];
+
+let requested=Number(document.getElementById("questionCount").value);
+
+quizData=quizData.sort(()=>Math.random()-.5);
+
+let target=Math.min(requested,quizData.length);
+
+quizData=quizData.slice(0,target);
+
+qIndex=0;
+
+score=0;
+
+document.getElementById("quizResult").innerText=
+"Quiz started. Available questions: "+target;
+
+document.getElementById("quizArea").style.display="block";
+
+showQuestion();
+
+}
+
+function showQuestion(){
+
+answered=false;
+
+let q=quizData[qIndex];
+
+document.getElementById("questionNumber").innerText=
+"Question "+(qIndex+1)+" / "+quizData.length;
+
+document.getElementById("questionText").innerText=q[0];
+
+document.getElementById("quizFeedback").innerText="";
+
+document.getElementById("nextButton").style.display="none";
+
+let area=document.getElementById("options");
+
+area.replaceChildren();
+
+q[1].forEach((option,index)=>{
+
+let b=document.createElement("button");
+
+b.innerText=option;
+
+b.style.display="block";
+
+b.style.width="100%";
+
+b.style.margin="8px 0";
+
+b.onclick=()=>answerQuestion(index);
+
+area.appendChild(b);
+
+});
+
+}
+
+function answerQuestion(index){
+
+if(answered)return;
+
+answered=true;
+
+let correct=quizData[qIndex][2];
+
+if(index===correct){
+
+score++;
+
+document.getElementById("quizFeedback").innerText="Correct Answer!";
+
+}else{
+
+document.getElementById("quizFeedback").innerText=
+"Incorrect. Correct answer: "+quizData[qIndex][1][correct];
+
+}
+
+document.getElementById("nextButton").style.display="inline-block";
+
+}
+
+function nextQuestion(){
+
+qIndex++;
+
+if(qIndex<quizData.length){
+
+showQuestion();
+
+}else{
+
+finishQuiz();
+
+}
+
+}
+
+function finishQuiz(){
+
+clearInterval(timer);
+
+data.attempts++;
+
+data.best=Math.max(data.best,score);
+
+document.getElementById("quizResult").innerText=
+"Quiz Completed! Score: "+score+"/"+quizData.length;
+
+document.getElementById("quizArea").style.display="none";
+
+activity("Quiz completed: "+score+"/"+quizData.length);
+
+if(score>=5)unlock("Quiz Champion");
+
+}
+
+
+/* DAILY CHALLENGE */
+
+function challengeAnswer(answer){
+
+let output=document.getElementById("challengeResult");
+
+if(answer===1){
+
+output.innerText="Correct! OTP should never be shared.";
+
+unlock("Cyber Awareness");
+
+}else{
+
+output.innerText="Incorrect. Never share OTP with anyone.";
+
+}
+
+activity("Daily challenge attempted");
+
+}
+
+
+/* TYPING TEST */
+
+let typingStart=0;
+
+function startTyping(){
+
+typingStart=Date.now();
+
+document.getElementById("typingInput").value="";
+
+document.getElementById("typingResult").innerText="Test started!";
+
+}
+
+function finishTyping(){
+
+if(!typingStart){
+
+return;
+
+}
+
+let elapsed=(Date.now()-typingStart)/60000;
+
+let text=document.getElementById("typingInput").value;
+
+let words=text.trim()?text.trim().split(/\s+/).length:0;
+
+let speed=Math.round(words/Math.max(elapsed,.01));
+
+document.getElementById("typingResult").innerText=
+"Typing Speed: "+speed+" WPM";
+
+typingStart=0;
+
+activity("Typing test completed");
+
+if(speed>=30)unlock("Typing Master");
+
+}
+
+
+/* ACHIEVEMENTS */
+
+function unlock(name){
+
+if(!data.badges.includes(name)){
+
+data.badges.push(name);
+
+save();
+
+}
+
+updateDashboard();
+
+}
+
+function updateDashboard(){
+
+document.getElementById("attempts").innerText=data.attempts;
+
+document.getElementById("best").innerText=data.best;
+
+document.getElementById("streak").innerText=data.streak+" Days";
+
+document.getElementById("securityScore").innerText=
+data.security+"/100";
+
+document.getElementById("toolsUsed").innerText=data.tools;
+
+document.getElementById("badgeCount").innerText=data.badges.length;
+
+document.getElementById("history").innerText=
+data.history.length?data.history.join("\n"):"No activity yet.";
+
+let list=document.getElementById("achievementList");
+
+list.replaceChildren();
+
+let achievements=[
+"Quiz Champion",
+"Cyber Awareness",
+"Typing Master"
+];
+
+achievements.forEach(a=>{
+
+let div=document.createElement("div");
+
+div.className="card";
+
+div.innerHTML="<h3>🏆 "+a+"</h3>";
+
+div.append(
+document.createTextNode(
+data.badges.includes(a)?"Unlocked":"Locked"
+)
+);
+
+list.appendChild(div);
+
+});
+
+}
+
+
+/* INIT */
+
+updateDashboard();
 
 </script>
+
 </body>
 </html>
