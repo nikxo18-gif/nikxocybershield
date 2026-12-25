@@ -1,850 +1,845 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NIKXO CYBER SHIELD V10</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIKXO CYBER SHIELD V11</title>
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
 :root{
---bg:#050b08;
---card:#0d1912;
---green:#00ff88;
---text:#ffffff;
---muted:#a4b9aa;
---border:#174c30;
+--bg:#070b16;--panel:#101a2e;--panel2:#14213a;
+--blue:#00d9ff;--purple:#9c65ff;--green:#35e6a0;
+--white:#f5f7ff;--muted:#9eacc6;--border:#253957;
 }
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:var(--bg);color:var(--text)}
-header{padding:18px;background:#07150d;border-bottom:1px solid var(--green);position:sticky;top:0;z-index:10}
-.logo{font-size:22px;font-weight:bold;color:var(--green)}
-nav{display:flex;gap:8px;overflow-x:auto;margin-top:15px}
-button{padding:11px 15px;border:0;border-radius:8px;background:var(--green);color:#001b0d;font-weight:bold;cursor:pointer}
-nav button{background:#14291b;color:white;border:1px solid var(--border);white-space:nowrap}
-.container{max-width:1200px;margin:auto;padding:18px}
-.section{display:none}
-.section.active{display:block}
-.hero{padding:40px 15px;text-align:center;background:linear-gradient(135deg,#092414,#102f1b);border:1px solid var(--green);border-radius:18px;margin-bottom:22px}
-.hero h1{color:var(--green);font-size:32px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:18px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:19px;margin-bottom:12px}
-.card h3{color:var(--green);margin-bottom:12px}
-h2{color:var(--green);margin-bottom:18px}
-p{color:var(--muted);line-height:1.6;margin-bottom:10px}
-input,select,textarea{width:100%;padding:13px;margin:8px 0;background:#07120b;color:white;border:1px solid var(--border);border-radius:8px}
-.result{background:#102b1b;color:var(--green);padding:13px;border-radius:8px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.option{display:block;width:100%;margin:9px 0;text-align:left;background:#14291b;color:white;border:1px solid var(--border)}
-.option:hover{background:var(--green);color:black}
-.badge{display:inline-block;background:#123e27;color:var(--green);padding:7px 12px;border-radius:20px;margin:5px}
-footer{text-align:center;padding:30px;color:var(--muted)}
-.small{font-size:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.topline{height:3px;background:linear-gradient(90deg,var(--blue),var(--purple),var(--green))}
+header{
+position:sticky;top:0;z-index:1000;
+background:#080d1bed;backdrop-filter:blur(18px);
+border-bottom:1px solid var(--border);
+padding:13px 5%;display:flex;justify-content:space-between;
+align-items:center;gap:15px;flex-wrap:wrap
+}
+.brand{font-family:Orbitron,sans-serif;font-weight:800;font-size:20px;color:var(--blue);letter-spacing:1px}
+.brand small{display:block;font-family:Inter;font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:4px}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{font-size:12px;color:#d8e3f7;transition:.2s}
+nav a:hover{color:var(--blue)}
+.menuBtn{display:none}
+.hero{
+min-height:600px;padding:100px 6% 80px;text-align:center;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:radial-gradient(ellipse at 50% 0%,#153b69 0%,#11152c 40%,#070b16 78%);
+position:relative;overflow:hidden
+}
+.hero:before,.hero:after{
+content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+border:1px solid #00d9ff24;animation:float 7s ease-in-out infinite
+}
+.hero:before{top:30px;left:-130px}
+.hero:after{bottom:-150px;right:-70px;width:400px;height:400px}
+@keyframes float{50%{transform:translateY(-25px) rotate(20deg)}}
+.pill{padding:9px 17px;border:1px solid #00d9ff77;border-radius:50px;color:var(--blue);font-size:11px;letter-spacing:2px;background:#00d9ff0b;margin-bottom:25px}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(35px,7vw,75px);line-height:1.15;max-width:1000px}
+.hero h1 span{color:var(--blue);text-shadow:0 0 30px #00d9ff77}
+.hero p{max-width:700px;color:var(--muted);line-height:1.9;margin:23px 0;font-size:15px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{
+padding:12px 19px;border:1px solid #344c70;border-radius:9px;
+color:white;background:#162540;font-weight:700;font-size:13px;transition:.25s
+}
+.btn.primary{background:linear-gradient(110deg,#00aee8,#7654f6);border:0}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #00d9ff28}
+.live{margin-top:30px;color:var(--green);font-size:12px}
+section{padding:75px 5%;position:relative}
+.section-head{text-align:center;margin:0 auto 38px;max-width:750px}
+.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:3px;margin-bottom:12px}
+.section-head h2{font-size:clamp(25px,4vw,38px);margin-bottom:12px}
+.section-head p{color:var(--muted);font-size:14px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:19px}
+.card{
+background:linear-gradient(145deg,#14213a,#0d1628);
+border:1px solid var(--border);border-radius:17px;padding:23px;
+transition:.3s;position:relative;overflow:hidden
+}
+.card:hover{transform:translateY(-6px);border-color:#00d9ff99;box-shadow:0 15px 35px #0005}
+.card h3{font-size:16px;margin:10px 0}
+.card p{color:var(--muted);font-size:13px;line-height:1.7}
+.icon{font-size:29px}
+.tag{display:inline-block;color:var(--blue);font-size:10px;background:#00d9ff13;padding:5px 9px;border-radius:20px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.stat{background:#111c31;border:1px solid var(--border);padding:22px;border-radius:14px;text-align:center}
+.stat strong{font-family:Orbitron;font-size:27px;color:var(--blue);display:block;margin-bottom:8px}
+.stat span{font-size:12px;color:var(--muted)}
+.dashboard{margin-top:-30px;position:relative;z-index:2}
+.panel{max-width:850px;margin:20px auto;padding:27px;border:1px solid var(--border);background:linear-gradient(145deg,#15233d,#0d1628);border-radius:18px;text-align:center}
+.panel h3{margin-bottom:12px}
+.field{background:#080f20;border:1px solid #334a6b;border-radius:9px;padding:12px;color:white;margin:6px;max-width:100%;width:min(270px,95%)}
+textarea.field{width:95%;max-width:600px;min-height:100px}
+.result{color:var(--blue);font-size:14px;margin:14px;line-height:1.7}
+.gamebox{margin-top:20px}
+.board{display:grid;grid-template-columns:repeat(3,85px);gap:7px;justify-content:center;margin:20px auto}
+.cell{height:85px;border-radius:10px;background:#1b2c49;border:1px solid #3b5278;color:var(--blue);font-size:30px}
+.memory{display:grid;grid-template-columns:repeat(4,65px);gap:8px;justify-content:center;margin:20px}
+.mem{height:65px;border-radius:10px;background:#1b2c49;border:1px solid #3b5278;font-size:25px}
+.game-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px}
+.hidden{display:none!important}
+.answer{display:block;width:100%;max-width:500px;margin:9px auto;text-align:left}
+.answer.correct{background:#126a48}
+.answer.wrong{background:#8c2c42}
+#snakeCanvas{background:#08101e;border:2px solid var(--blue);border-radius:10px;max-width:100%}
+.codearea{width:100%;min-height:130px;background:#070e1b;color:#b8edff;border:1px solid #304b6c;border-radius:9px;padding:12px;font-family:monospace;margin:7px 0}
+.preview{width:100%;height:230px;background:white;border:0;border-radius:9px;margin-top:12px}
+footer{background:#050914;border-top:1px solid var(--border);padding:55px 5%;text-align:center}
+footer h2{font-family:Orbitron;color:var(--blue);margin-bottom:15px}
+footer p{color:var(--muted);font-size:12px;line-height:2}
+.footerlinks{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:20px}
+.footerlinks a{font-size:12px;color:#d9e7ff}
+.divider{border:0;border-top:1px solid var(--border);margin:25px 0}
+.progress{height:8px;background:#26354d;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple))}
+@media(max-width:800px){
+nav{gap:10px}
+nav a{font-size:11px}
+.hero{min-height:530px;padding-top:75px}
+}
+@media(max-width:560px){
+header{padding:12px 4%}
+.brand{font-size:16px}
+nav{width:100%;justify-content:center;gap:12px}
+nav a{font-size:10px}
+section{padding:55px 4%}
+.card{padding:19px}
+}
 </style>
 </head>
-
 <body>
+<div class="topline"></div>
 
 <header>
-<div class="logo">⚡ NIKXO CYBER SHIELD V10</div>
+<a class="brand" href="#home">⚡ NIKXO<small>CYBER SHIELD V11</small></a>
 <nav>
-<button onclick="show('home')">Home</button>
-<button onclick="show('dashboard')">Dashboard</button>
-<button onclick="show('quiz')">Quiz</button>
-<button onclick="show('exam')">Mock Test</button>
-<button onclick="show('math')">Maths Master</button>
-<button onclick="show('games')">Games</button>
-<button onclick="show('tools')">Cyber Tools</button>
-<button onclick="show('learning')">Learning</button>
-<button onclick="show('daily')">Daily GK</button>
-<button onclick="show('profile')">Profile</button>
-<button onclick="toggleTheme()">Theme</button>
+<a href="#home">HOME</a>
+<a href="#dashboard">DASHBOARD</a>
+<a href="#tools">TOOLS</a>
+<a href="#study">STUDY</a>
+<a href="#games">GAMES</a>
+<a href="#cyber">CYBER LAB</a>
+<a href="#coding">CODING</a>
+<a href="#about">ABOUT</a>
 </nav>
 </header>
 
-<div class="container">
-
-<section id="home" class="section active">
-<div class="hero">
-<h1>NIKXO MEGA LEARNING UNIVERSE</h1>
-<p>Learn • Practice • Test • Improve</p>
-<p>हिंदी और अंग्रेजी में पढ़ाई का नया डिजिटल प्लेटफॉर्म</p>
-<button onclick="show('quiz')">Start Quiz</button>
-<button onclick="show('exam')">Start Exam</button>
+<main>
+<div class="hero" id="home">
+<div class="pill">✦ VERSION 11 • ULTRA PREMIUM EDITION</div>
+<h1>WELCOME TO<br><span>NIKXO CYBER SHIELD</span></h1>
+<p>A complete digital universe for learning, gaming, coding, knowledge and cyber awareness. Explore new skills, challenge your mind and discover something new every day.</p>
+<div class="actions">
+<a class="btn primary" href="#dashboard">Explore Dashboard ↗</a>
+<a class="btn" href="#games">🎮 Play Games</a>
+<a class="btn" href="#study">📚 Start Learning</a>
+</div>
+<div class="live">● SYSTEM ONLINE &nbsp; | &nbsp; V11 FUTURE EDITION</div>
 </div>
 
+<section class="dashboard" id="dashboard">
+<div class="section-head">
+<div class="eyebrow">YOUR CONTROL CENTER</div>
+<h2>⚡ Personal Dashboard</h2>
+<p>Your learning and gaming progress in one place.</p>
+</div>
+<div class="stats">
+<div class="stat"><strong id="xp">0</strong><span>TOTAL XP POINTS</span></div>
+<div class="stat"><strong id="level">1</strong><span>YOUR LEVEL</span></div>
+<div class="stat"><strong id="gamesPlayed">0</strong><span>GAMES PLAYED</span></div>
+<div class="stat"><strong id="quizPlayed">0</strong><span>QUIZZES COMPLETED</span></div>
+</div>
+<div class="panel">
+<h3>🏆 Your Progress</h3>
+<p class="result" id="rank">Beginner Explorer</p>
+<div class="progress"><div id="xpbar"></div></div>
+<p class="small">Earn XP by completing games and quizzes.</p>
+</div>
+</section>
+
+<section id="tools">
+<div class="section-head">
+<div class="eyebrow">SMART UTILITIES</div>
+<h2>🧰 Digital Tools Center</h2>
+<p>Useful everyday tools, calculators and productivity utilities.</p>
+</div>
 <div class="grid">
-<div class="card"><h3>📚 Hindi Quiz</h3><p>GK, GS, Maths और Reasoning</p><button onclick="show('quiz')">Open</button></div>
-<div class="card"><h3>🎯 Exam Simulator</h3><p>समय के साथ Mock Test</p><button onclick="show('exam')">Open</button></div>
-<div class="card"><h3>🧠 Brain Games</h3><p>Memory और Number Puzzle</p><button onclick="show('games')">Play</button></div>
-<div class="card"><h3>🛡 Cyber Security</h3><p>डिजिटल सुरक्षा सीखें</p><button onclick="show('tools')">Explore</button></div>
+<div class="card"><div class="icon">🔐</div><h3>Password Strength</h3><p>Check the basic strength of a test password locally.</p><input class="field" id="password" type="password" placeholder="Test password"><button class="btn primary" onclick="checkPassword()">Check Strength</button><p id="passwordResult" class="result"></p></div>
+<div class="card"><div class="icon">🔑</div><h3>Password Generator</h3><p>Generate a random password for practice.</p><button class="btn primary" onclick="generatePassword()">Generate Password</button><p id="generatedPassword" class="result"></p></div>
+<div class="card"><div class="icon">🧮</div><h3>Smart Calculator</h3><p>Perform simple calculations.</p><input class="field" id="num1" type="number" placeholder="First number"><input class="field" id="num2" type="number" placeholder="Second number"><select class="field" id="operation"><option value="+">Addition</option><option value="-">Subtraction</option><option value="*">Multiplication</option><option value="/">Division</option></select><button class="btn primary" onclick="calculate()">Calculate</button><p id="calcResult" class="result"></p></div>
+<div class="card"><div class="icon">📊</div><h3>Percentage Tool</h3><p>Find a percentage of any number.</p><input class="field" id="percent" type="number" placeholder="Percentage"><input class="field" id="whole" type="number" placeholder="Number"><button class="btn primary" onclick="percentage()">Calculate</button><p id="percentResult" class="result"></p></div>
+<div class="card"><div class="icon">📐</div><h3>Average Calculator</h3><p>Calculate the average of numbers separated by commas.</p><input class="field" id="averageInput" placeholder="10,20,30,40"><button class="btn primary" onclick="average()">Find Average</button><p id="averageResult" class="result"></p></div>
+<div class="card"><div class="icon">🔢</div><h3>Multiplication Table</h3><p>Generate a multiplication table.</p><input class="field" id="tableNumber" type="number" placeholder="Enter number"><button class="btn primary" onclick="makeTable()">Show Table</button><p id="tableResult" class="result"></p></div>
+<div class="card"><div class="icon">⏱️</div><h3>Focus Timer</h3><p>Set a countdown for study sessions.</p><input class="field" id="focusMinutes" type="number" min="1" placeholder="Minutes"><button class="btn primary" onclick="focusTimer()">Start Timer</button><p id="focusDisplay" class="result">Ready</p></div>
+<div class="card"><div class="icon">📝</div><h3>Smart Notes</h3><p>Save notes locally in this browser.</p><textarea class="field" id="notes" placeholder="Write your notes..."></textarea><button class="btn primary" onclick="saveNotes()">Save Notes</button><p id="notesStatus" class="result"></p></div>
+<div class="card"><div class="icon">📋</div><h3>To-do Manager</h3><p>Add tasks and mark them complete.</p><input class="field" id="todoInput" placeholder="Write a task"><button class="btn primary" onclick="addTodo()">Add Task</button><div id="todoList"></div></div>
 </div>
 </section>
 
-<section id="dashboard" class="section">
-<h2>📊 Performance Dashboard</h2>
+<section id="study">
+<div class="section-head">
+<div class="eyebrow">KNOWLEDGE ARENA</div>
+<h2>📚 Study & Quiz Academy</h2>
+<p>Test your knowledge in General Knowledge, Science, Mathematics and Reasoning.</p>
+</div>
+<div class="panel">
+<h3>Choose Your Challenge</h3>
+<div class="game-actions">
+<button class="btn" onclick="startQuiz('GK')">🌍 GK</button>
+<button class="btn" onclick="startQuiz('GS')">🔬 GS</button>
+<button class="btn" onclick="startQuiz('Maths')">➗ Maths</button>
+<button class="btn" onclick="startQuiz('Reasoning')">🧠 Reasoning</button>
+</div>
+<hr class="divider">
+<h3 id="quizHeading">Ready to test yourself?</h3>
+<p id="question" class="result">Select a subject to begin.</p>
+<div id="answers"></div>
+<p id="quizResult" class="result"></p>
+<button class="btn primary hidden" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+</div>
+</section>
+
+<section id="games">
+<div class="section-head">
+<div class="eyebrow">ENTERTAINMENT ZONE</div>
+<h2>🎮 NIKXO Gaming Universe</h2>
+<p>Play fun browser games. These games run locally after the page has loaded.</p>
+</div>
 <div class="grid">
-<div class="card"><h3>Total Attempts</h3><h1 id="attempts">0</h1></div>
-<div class="card"><h3>Best Score</h3><h1 id="best">0</h1></div>
-<div class="card"><h3>Points</h3><h1 id="points">0</h1></div>
-<div class="card"><h3>Achievements</h3><h1 id="badges">0</h1></div>
+<div class="card"><div class="icon">⭕</div><h3>Tic Tac Toe</h3><p>Challenge yourself or a friend.</p><button class="btn primary" onclick="openGame('tic')">Play Now</button></div>
+<div class="card"><div class="icon">🧠</div><h3>Memory Match</h3><p>Find matching pairs and test your memory.</p><button class="btn primary" onclick="openGame('memory')">Play Now</button></div>
+<div class="card"><div class="icon">🔢</div><h3>Number Guess</h3><p>Guess the secret number from 1 to 100.</p><button class="btn primary" onclick="openGame('guess')">Play Now</button></div>
+<div class="card"><div class="icon">✊</div><h3>Rock Paper Scissors</h3><p>Play against the computer.</p><button class="btn primary" onclick="openGame('rps')">Play Now</button></div>
+<div class="card"><div class="icon">🐍</div><h3>Snake Game</h3><p>Collect points and avoid the walls.</p><button class="btn primary" onclick="openGame('snake')">Play Now</button></div>
+<div class="card"><div class="icon">🎯</div><h3>Reaction Challenge</h3><p>Test how quickly you react.</p><button class="btn primary" onclick="openGame('reaction')">Play Now</button></div>
+<div class="card"><div class="icon">➕</div><h3>Math Challenge</h3><p>Solve quick mental maths questions.</p><button class="btn primary" onclick="openGame('mathgame')">Play Now</button></div>
+<div class="card"><div class="icon">🔤</div><h3>Word Scramble</h3><p>Unscramble the letters to find the word.</p><button class="btn primary" onclick="openGame('word')">Play Now</button></div>
 </div>
-<div class="card"><h3>Recent Activity</h3><div id="history">No activity</div></div>
+
+<div class="panel" id="gamePanel">
+<h3>🎮 Game Station</h3>
+<p class="result" id="gameMessage">Choose any game above to start.</p>
+
+<div id="tic" class="gamebox hidden">
+<h3>Tic Tac Toe</h3>
+<div class="board" id="ticBoard"></div>
+<p class="result" id="ticStatus">Player X's turn</p>
+<button class="btn" onclick="resetTic()">Restart</button>
+</div>
+
+<div id="memory" class="gamebox hidden">
+<h3>Memory Match</h3>
+<div class="memory" id="memoryBoard"></div>
+<p id="memoryStatus" class="result">Moves: 0</p>
+<button class="btn" onclick="resetMemory()">Restart</button>
+</div>
+
+<div id="guess" class="gamebox hidden">
+<h3>Number Guess</h3>
+<input class="field" type="number" id="guessInput" placeholder="Your guess">
+<button class="btn primary" onclick="submitGuess()">Guess</button>
+<p class="result" id="guessStatus">Guess a number between 1 and 100.</p>
+<button class="btn" onclick="resetGuess()">New Game</button>
+</div>
+
+<div id="rps" class="gamebox hidden">
+<h3>Rock Paper Scissors</h3>
+<div class="game-actions">
+<button class="btn" onclick="playRPS('Rock')">✊ Rock</button>
+<button class="btn" onclick="playRPS('Paper')">✋ Paper</button>
+<button class="btn" onclick="playRPS('Scissors')">✌ Scissors</button>
+</div>
+<p id="rpsStatus" class="result"></p>
+</div>
+
+<div id="snake" class="gamebox hidden">
+<h3>Snake Game</h3>
+<canvas id="snakeCanvas" width="300" height="300"></canvas>
+<p class="result" id="snakeScore">Score: 0</p>
+<div class="game-actions">
+<button class="btn primary" onclick="startSnake()">Start / Restart</button>
+<button class="btn" onclick="snakeDirection('up')">↑</button>
+<button class="btn" onclick="snakeDirection('left')">←</button>
+<button class="btn" onclick="snakeDirection('down')">↓</button>
+<button class="btn" onclick="snakeDirection('right')">→</button>
+</div>
+<p class="small">Use arrow keys or the buttons.</p>
+</div>
+
+<div id="reaction" class="gamebox hidden">
+<h3>Reaction Challenge</h3>
+<button class="btn primary" id="reactionButton" onclick="reactionStart()">Start Challenge</button>
+<p id="reactionStatus" class="result">Wait for the signal and tap when it turns green.</p>
+</div>
+
+<div id="mathgame" class="gamebox hidden">
+<h3>Math Challenge</h3>
+<p id="mathQuestion" class="result">Press start to begin.</p>
+<input class="field" id="mathAnswer" type="number" placeholder="Your answer">
+<button class="btn primary" onclick="checkMath()">Submit</button>
+<button class="btn" onclick="newMath()">New Question</button>
+<p id="mathStatus" class="result"></p>
+</div>
+
+<div id="word" class="gamebox hidden">
+<h3>Word Scramble</h3>
+<p id="scrambledWord" class="result">Press new word.</p>
+<input class="field" id="wordAnswer" placeholder="Your answer">
+<button class="btn primary" onclick="checkWord()">Check</button>
+<button class="btn" onclick="newWord()">New Word</button>
+<p id="wordStatus" class="result"></p>
+</div>
+</div>
 </section>
 
-<section id="quiz" class="section">
-<h2>🧠 Hindi + English Quiz Academy</h2>
-<div class="card">
-<label>Language / भाषा</label>
-<select id="language">
-<option value="hi">हिंदी</option>
-<option value="en">English</option>
-</select>
-
-<label>Subject / विषय</label>
-<select id="subject">
-<option value="gk">GK / सामान्य ज्ञान</option>
-<option value="gs">GS / सामान्य विज्ञान</option>
-<option value="math">Maths / गणित</option>
-<option value="reason">Reasoning / रीजनिंग</option>
-<option value="cyber">Cyber Security</option>
-<option value="computer">Computer Knowledge</option>
-</select>
-
-<button onclick="startQuiz()">Start Quiz</button>
+<section id="cyber">
+<div class="section-head">
+<div class="eyebrow">DIGITAL DEFENCE</div>
+<h2>🛡️ Cyber Security Learning Lab</h2>
+<p>Understand online safety, privacy and responsible digital habits.</p>
 </div>
-<div id="quizArea" class="card" style="display:none">
-<h3 id="qNumber"></h3>
-<h3 id="question"></h3>
-<div id="options"></div>
-<div id="feedback" class="result"></div>
-<button id="next" onclick="nextQuestion()" style="display:none">Next</button>
-</div>
-<div id="quizResult" class="result"></div>
-</section>
-
-<section id="exam" class="section">
-<h2>🎯 Exam Simulator</h2>
-<div class="card">
-<p>यह अभ्यास के लिए बनाया गया Mock Test है।</p>
-<select id="examSubject">
-<option value="gk">GK</option>
-<option value="gs">GS</option>
-<option value="math">Maths</option>
-<option value="reason">Reasoning</option>
-</select>
-<select id="examLang">
-<option value="hi">हिंदी</option>
-<option value="en">English</option>
-</select>
-<select id="examTime">
-<option value="5">5 Minutes</option>
-<option value="10">10 Minutes</option>
-<option value="15">15 Minutes</option>
-</select>
-<button onclick="startExam()">Start Mock Test</button>
-</div>
-<div class="card" id="examArea" style="display:none">
-<h3 id="examTimer">Time: 00:00</h3>
-<h3 id="examQuestion"></h3>
-<div id="examOptions"></div>
-<button onclick="examNext()">Next Question</button>
-<button onclick="finishExam()">Submit Test</button>
-</div>
-<div id="examResult" class="result"></div>
-</section>
-
-<section id="math" class="section">
-<h2>🔢 Maths Master</h2>
 <div class="grid">
-<div class="card">
-<h3>Quick Calculation</h3>
-<p>दो संख्याओं का ऑपरेशन चुनें।</p>
-<input id="n1" type="number" placeholder="पहली संख्या">
-<select id="operation">
-<option value="+">जोड़ +</option>
-<option value="-">घटाव -</option>
-<option value="*">गुणा ×</option>
-<option value="/">भाग ÷</option>
-</select>
-<input id="n2" type="number" placeholder="दूसरी संख्या">
-<button onclick="calculate()">Calculate</button>
-<div id="calcResult" class="result"></div>
+<div class="card"><div class="icon">🔐</div><h3>Password Safety</h3><p>Use unique passwords, avoid reuse and enable two-factor authentication.</p></div>
+<div class="card"><div class="icon">🎣</div><h3>Phishing Awareness</h3><p>Learn to identify suspicious messages, unexpected links and fake login pages.</p></div>
+<div class="card"><div class="icon">🌐</div><h3>Website Safety</h3><p>Check the domain carefully. HTTPS does not guarantee that a site is trustworthy.</p></div>
+<div class="card"><div class="icon">📱</div><h3>Account Protection</h3><p>Review account sessions and never share passwords or verification codes.</p></div>
+<div class="card"><div class="icon">🕵️</div><h3>Privacy Awareness</h3><p>Think before sharing personal details, images or location online.</p></div>
+<div class="card"><div class="icon">🚨</div><h3>Report & Recover</h3><p>Use official reporting tools and ask a trusted adult for help with online abuse.</p></div>
 </div>
-<div class="card">
-<h3>Percentage Calculator</h3>
-<input id="percent" type="number" placeholder="प्रतिशत">
-<input id="total" type="number" placeholder="कुल संख्या">
-<button onclick="percentage()">Calculate</button>
-<div id="percentResult" class="result"></div>
-</div>
-<div class="card">
-<h3>Multiplication Tables</h3>
-<input id="tableNum" type="number" placeholder="संख्या डालें">
-<button onclick="table()">Show Table</button>
-<div id="tableResult" class="result"></div>
-</div>
-<div class="card">
-<h3>Average Calculator</h3>
-<input id="averageInput" placeholder="संख्याएँ लिखें: 10,20,30">
-<button onclick="average()">Calculate Average</button>
-<div id="averageResult" class="result"></div>
-</div>
+<div class="panel">
+<h3>🧪 Scam Awareness Mini Quiz</h3>
+<p id="scamQuestion" class="result">A message says your account will close unless you click an unknown link immediately. What should you do?</p>
+<button class="btn" onclick="scamAnswer(false)">Click immediately</button>
+<button class="btn" onclick="scamAnswer(true)">Verify through the official app or website</button>
+<p id="scamResult" class="result"></p>
 </div>
 </section>
 
-<section id="games" class="section">
-<h2>🎮 Brain Games</h2>
+<section id="coding">
+<div class="section-head">
+<div class="eyebrow">BUILD SOMETHING NEW</div>
+<h2>💻 NIKXO Coding Studio</h2>
+<p>Experiment with HTML, CSS and JavaScript in a simple local playground.</p>
+</div>
+<div class="panel">
+<h3>Live Code Playground</h3>
+<textarea class="codearea" id="htmlCode" spellcheck="false"><h1>Hello NIKXO!</h1>
+<p>My first web page.</p>
+<button onclick="alert('Hello!')">Click Me</button></textarea>
+<textarea class="codearea" id="cssCode" spellcheck="false">body { font-family: Arial; padding: 20px; background: #eef5ff; color: #14213a; }
+h1 { color: #087eb5; }</textarea>
+<textarea class="codearea" id="jsCode" spellcheck="false">console.log("Welcome to NIKXO Coding Studio!");</textarea>
+<button class="btn primary" onclick="runCode()">▶ Run Code</button>
+<iframe class="preview" id="codePreview" sandbox="allow-scripts"></iframe>
+</div>
+</section>
+
+<section>
+<div class="section-head">
+<div class="eyebrow">DAILY IMPROVEMENT</div>
+<h2>🚀 Skills & Challenges</h2>
+<p>Small activities to help you practise and build confidence.</p>
+</div>
 <div class="grid">
-<div class="card">
-<h3>Number Puzzle</h3>
-<p id="puzzleQuestion">2, 4, 6, 8, ?</p>
-<input id="puzzleAnswer" placeholder="उत्तर लिखें">
-<button onclick="checkPuzzle()">Check</button>
-<button onclick="newPuzzle()">New Puzzle</button>
-<div id="puzzleResult" class="result"></div>
-</div>
-<div class="card">
-<h3>Memory Test</h3>
-<p>नंबर याद करो और छिपने के बाद लिखो।</p>
-<h2 id="memoryNumber">Ready?</h2>
-<button onclick="startMemory()">Start Memory</button>
-<input id="memoryAnswer" placeholder="याद किया नंबर">
-<button onclick="checkMemory()">Check</button>
-<div id="memoryResult" class="result"></div>
-</div>
-<div class="card">
-<h3>Reaction Test</h3>
-<p id="reactionText">Start दबाकर तैयार हो जाओ।</p>
-<button onclick="startReaction()">Start</button>
-<button onclick="clickReaction()">Click Now!</button>
-<div id="reactionResult" class="result"></div>
-</div>
-<div class="card">
-<h3>Typing Test</h3>
-<p id="typingText">Cyber security is important for everyone.</p>
-<textarea id="typingInput" placeholder="यहाँ टाइप करें"></textarea>
-<button onclick="typingCheck()">Check Typing</button>
-<div id="typingResult" class="result"></div>
-</div>
+<div class="card"><div class="icon">⌨️</div><h3>Typing Arena</h3><p>Practise typing a short sentence.</p><button class="btn primary" onclick="typingStart()">Start Typing</button><p id="typingSentence" class="result"></p><input class="field hidden" id="typingInput" placeholder="Type the sentence here"><p id="typingResult" class="result"></p></div>
+<div class="card"><div class="icon">💡</div><h3>Daily Challenge</h3><p>Get a random learning challenge.</p><button class="btn primary" onclick="dailyChallenge()">Get Challenge</button><p id="dailyChallengeText" class="result"></p></div>
+<div class="card"><div class="icon">🏅</div><h3>Achievement Center</h3><p>Your points unlock new levels.</p><p id="achievementText" class="result">Your journey begins now!</p></div>
+<div class="card"><div class="icon">📖</div><h3>Digital Library</h3><p>Explore learning topics and study resources.</p><button class="btn" onclick="document.getElementById('study').scrollIntoView()">Open Academy</button></div>
 </div>
 </section>
 
-<section id="tools" class="section">
-<h2>🛡 Cyber Security Tools</h2>
+<section id="about">
+<div class="section-head">
+<div class="eyebrow">OUR VISION</div>
+<h2>🌟 About NIKXO CYBER SHIELD</h2>
+<p>A learning-focused digital platform built to make knowledge and technology more accessible.</p>
+</div>
+<div class="panel">
+<h2 style="font-family:Orbitron;color:var(--blue)">LEARN • EXPLORE • CREATE</h2>
+<p style="color:var(--muted);line-height:2;margin-top:18px">
+NIKXO CYBER SHIELD brings educational quizzes, browser games, productivity tools, coding practice and cyber safety awareness together in one place. Explore at your own pace, practise regularly and build useful digital skills.
+</p>
+</div>
+</section>
+
+<section>
+<div class="section-head">
+<div class="eyebrow">HELP CENTER</div>
+<h2>❓ Frequently Asked Questions</h2>
+</div>
 <div class="grid">
-<div class="card">
-<h3>Password Strength</h3>
-<input id="password" type="password" placeholder="Test password">
-<button onclick="passwordCheck()">Check</button>
-<div id="passwordResult" class="result"></div>
-</div>
-<div class="card">
-<h3>Password Generator</h3>
-<input id="passLength" type="number" value="16" min="8" max="64">
-<button onclick="generatePassword()">Generate</button>
-<div id="generated" class="result"></div>
-</div>
-<div class="card">
-<h3>Base64 Encoder</h3>
-<textarea id="baseInput"></textarea>
-<button onclick="baseEncode()">Encode</button>
-<button onclick="baseDecode()">Decode</button>
-<div id="baseResult" class="result"></div>
-</div>
-<div class="card">
-<h3>SHA-256 Hash</h3>
-<input id="hashInput" placeholder="Enter text">
-<button onclick="hashText()">Generate</button>
-<div id="hashResult" class="result"></div>
-</div>
-<div class="card">
-<h3>URL Awareness Checker</h3>
-<input id="urlInput" placeholder="https://example.com">
-<button onclick="urlCheck()">Analyze</button>
-<div id="urlResult" class="result"></div>
-</div>
-<div class="card">
-<h3>QR Code Generator</h3>
-<input id="qrInput" placeholder="Enter text or URL">
-<button onclick="qrGenerate()">Generate</button>
-<div id="qrResult" class="result"></div>
-</div>
+<div class="card"><h3>Do the games need internet?</h3><p>The included games use local browser code and work offline after the page has loaded. For full offline access, save the HTML file on your device.</p></div>
+<div class="card"><h3>Are my notes saved?</h3><p>Notes are saved in your browser's local storage on this device.</p></div>
+<div class="card"><h3>Is the coding studio connected to a server?</h3><p>No. The preview runs locally in your browser.</p></div>
+<div class="card"><h3>Does this website have real AI?</h3><p>No. This version has interactive JavaScript tools, not a connected AI service.</p></div>
+<div class="card"><h3>Will my progress sync to another device?</h3><p>No. Local browser storage does not automatically sync between devices.</p></div>
+<div class="card"><h3>Can I use it on mobile?</h3><p>Yes. The layout adapts to mobile and desktop screens.</p></div>
 </div>
 </section>
 
-<section id="learning" class="section">
-<h2>💻 Learning Academy</h2>
-<div class="grid">
-<div class="card"><h3>HTML</h3><p>वेबसाइट का ढाँचा बनाना सीखें।</p></div>
-<div class="card"><h3>CSS</h3><p>वेबसाइट को सुंदर बनाना सीखें।</p></div>
-<div class="card"><h3>JavaScript</h3><p>वेबसाइट में Functionality जोड़ें।</p></div>
-<div class="card"><h3>Python</h3><p>Programming की शुरुआत करें।</p></div>
-<div class="card"><h3>Cyber Security</h3><p>Online सुरक्षा और Privacy सीखें।</p></div>
-<div class="card"><h3>Computer Basics</h3><p>Hardware, Software और Internet सीखें।</p></div>
+<section>
+<div class="section-head">
+<div class="eyebrow">STAY CONNECTED</div>
+<h2>📩 Feedback Center</h2>
+<p>Share your thoughts about the platform.</p>
+</div>
+<div class="panel">
+<input class="field" id="feedbackName" placeholder="Your name (optional)">
+<textarea class="field" id="feedbackText" placeholder="Write your feedback..."></textarea><br>
+<button class="btn primary" onclick="saveFeedback()">Save Feedback Locally</button>
+<p id="feedbackResult" class="result"></p>
 </div>
 </section>
-
-<section id="daily" class="section">
-<h2>📅 Daily GK Challenge</h2>
-<div class="card">
-<h3 id="dailyQuestion"></h3>
-<div id="dailyOptions"></div>
-<div id="dailyResult" class="result"></div>
-</div>
-</section>
-
-<section id="profile" class="section">
-<h2>👤 User Profile</h2>
-<div class="card">
-<input id="username" placeholder="अपना नाम लिखें">
-<button onclick="saveProfile()">Save Profile</button>
-<div id="profileResult" class="result"></div>
-</div>
-<div class="card">
-<h3>🏆 Achievements</h3>
-<div id="achievementList"></div>
-</div>
-</section>
-
-</div>
+</main>
 
 <footer>
-<p>NIKXO CYBER SHIELD V10 MEGA UNIVERSE</p>
-<p>Learn • Protect • Practice • Grow</p>
-<p>© 2026 NIKXO</p>
+<h2>⚡ NIKXO CYBER SHIELD</h2>
+<p>V11 • ULTRA PREMIUM EDITION</p>
+<div class="footerlinks">
+<a href="#home">Home</a><a href="#tools">Tools</a><a href="#study">Academy</a>
+<a href="#games">Games</a><a href="#cyber">Cyber Lab</a><a href="#coding">Coding</a>
+</div>
+<hr class="divider">
+<p>LEARN • EXPLORE • PLAY • CREATE • STAY SAFE</p>
+<p>© 2026 NIKXO CYBER SHIELD. All Rights Reserved.</p>
+<p class="small">Educational project. Use digital tools responsibly.</p>
 </footer>
 
 <script>
+// V11 has separate storage keys. V10 data is not overwritten.
+const $=id=>document.getElementById(id);
+let xp=Number(localStorage.getItem("nikxoV11_XP")||0);
+let games=Number(localStorage.getItem("nikxoV11_Games")||0);
+let quizzes=Number(localStorage.getItem("nikxoV11_Quizzes")||0);
 
-/* STORAGE */
-
-let data=JSON.parse(localStorage.getItem("nikxoV9"))||{};
-let old=JSON.parse(localStorage.getItem("nikxoV10"))||{};
-
-data={
-attempts:0,best:0,points:0,badges:[],history:[],
-...data,...old
-};
-
-data.badges=data.badges||[];
-data.history=data.history||[];
-
-function save(){
-localStorage.setItem("nikxoV10",JSON.stringify(data));
+function updateDashboard(){
+$("xp").textContent=xp;
+$("level").textContent=Math.floor(xp/100)+1;
+$("gamesPlayed").textContent=games;
+$("quizPlayed").textContent=quizzes;
+$("xpbar").style.width=(xp%100)+"%";
+let rank=xp>=500?"Elite Explorer":xp>=300?"Pro Explorer":xp>=100?"Advanced Explorer":"Beginner Explorer";
+$("rank").textContent=rank;
+$("achievementText").textContent=rank+" • "+xp+" XP";
+localStorage.setItem("nikxoV11_XP",xp);
+localStorage.setItem("nikxoV11_Games",games);
+localStorage.setItem("nikxoV11_Quizzes",quizzes);
 }
+function earn(n){xp+=n;updateDashboard()}
+function gameComplete(n=5){games++;earn(n);updateDashboard()}
+updateDashboard();
 
-function activity(t){
-data.history.unshift(t);
-data.history=data.history.slice(0,15);
-save();
-dashboard();
-}
-
-function show(id){
-document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-dashboard();
-}
-
-function toggleTheme(){
-document.body.classList.toggle("light");
-}
-
-/* QUIZ DATABASE */
-
-const bank={
-
-gk:{
-hi:[
-["भारत की राजधानी क्या है?",["दिल्ली","मुंबई","जयपुर","लखनऊ"],0],
-["भारत का राष्ट्रीय पशु कौन है?",["शेर","बाघ","हाथी","घोड़ा"],1],
-["भारत का राष्ट्रीय पक्षी कौन है?",["कबूतर","मोर","तोता","हंस"],1],
-["भारत का संविधान कब लागू हुआ?",["15 अगस्त 1947","26 जनवरी 1950","2 अक्टूबर 1949","26 नवंबर 1949"],1],
-["ताजमहल कहाँ स्थित है?",["दिल्ली","आगरा","जयपुर","लखनऊ"],1],
-["भारत की सबसे लंबी नदी कौन सी है?",["यमुना","गंगा","गोदावरी","नर्मदा"],1],
-["भारत के प्रथम प्रधानमंत्री कौन थे?",["महात्मा गांधी","जवाहरलाल नेहरू","सरदार पटेल","डॉ. राजेंद्र प्रसाद"],1],
-["भारत का राष्ट्रीय फूल क्या है?",["गुलाब","कमल","चमेली","सूरजमुखी"],1],
-["क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन सा है?",["उत्तर प्रदेश","राजस्थान","मध्य प्रदेश","महाराष्ट्र"],1],
-["भारत का राष्ट्रीय खेल आधिकारिक रूप से कौन सा घोषित है?",["हॉकी","क्रिकेट","कबड्डी","कोई आधिकारिक राष्ट्रीय खेल नहीं"],3]
-],
-en:[
-["What is the capital of India?",["Delhi","Mumbai","Jaipur","Lucknow"],0],
-["National animal of India?",["Lion","Tiger","Elephant","Horse"],1],
-["National bird of India?",["Pigeon","Peacock","Parrot","Swan"],1],
-["When did the Indian Constitution come into force?",["1947","1950","1949","1952"],1],
-["Where is the Taj Mahal?",["Delhi","Agra","Jaipur","Lucknow"],1]
-]
-},
-
-gs:{
-hi:[
-["पौधे प्रकाश संश्लेषण में कौन सी गैस लेते हैं?",["ऑक्सीजन","कार्बन डाइऑक्साइड","नाइट्रोजन","हाइड्रोजन"],1],
-["मानव शरीर में रक्त को कौन पंप करता है?",["फेफड़े","हृदय","गुर्दे","यकृत"],1],
-["पानी का रासायनिक सूत्र क्या है?",["CO2","H2O","O2","NaCl"],1],
-["सूर्य के सबसे निकट ग्रह कौन सा है?",["शुक्र","बुध","मंगल","पृथ्वी"],1],
-["मानव शरीर में कितनी हड्डियाँ होती हैं?",["206","208","210","201"],0],
-["विटामिन D का मुख्य प्राकृतिक स्रोत क्या है?",["चाँदनी","सूर्य का प्रकाश","नमक","चीनी"],1],
-["पौधे भोजन किस प्रक्रिया से बनाते हैं?",["श्वसन","प्रकाश संश्लेषण","पाचन","वाष्पीकरण"],1],
-["ध्वनि किस माध्यम में नहीं चल सकती?",["जल","वायु","निर्वात","ठोस"],2],
-["रक्त का लाल रंग किसके कारण होता है?",["प्लाज्मा","हीमोग्लोबिन","पानी","कैल्शियम"],1],
-["मानव शरीर का सबसे बड़ा अंग कौन सा है?",["हृदय","त्वचा","मस्तिष्क","फेफड़ा"],1]
-],
-en:[
-["Which gas do plants absorb?",["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"],1],
-["Which organ pumps blood?",["Lungs","Heart","Kidneys","Liver"],1],
-["Chemical formula of water?",["CO2","H2O","O2","NaCl"],1],
-["Closest planet to the Sun?",["Venus","Mercury","Mars","Earth"],1],
-["How many bones are in an adult human body?",["206","208","210","201"],0]
-]
-},
-
-math:{
-hi:[
-["25 + 35 = ?",["50","60","70","65"],1],
-["15 × 12 = ?",["160","170","180","190"],2],
-["200 का 25% कितना है?",["25","40","50","75"],2],
-["144 का वर्गमूल क्या है?",["10","11","12","14"],2],
-["1000 मीटर कितने किलोमीटर होते हैं?",["1","10","100","0.1"],0],
-["12² कितना होगा?",["124","144","154","164"],1],
-["80 का आधा कितना है?",["20","30","40","50"],2],
-["7 × 8 = ?",["54","56","58","64"],1],
-["एक दर्जन में कितनी वस्तुएँ होती हैं?",["10","11","12","13"],2],
-["50 का 10% कितना है?",["2","5","10","15"],1]
-],
-en:[
-["What is 25 + 35?",["50","60","70","65"],1],
-["15 × 12 = ?",["160","170","180","190"],2],
-["25% of 200?",["25","40","50","75"],2],
-["Square root of 144?",["10","11","12","14"],2],
-["1000 metres equal?",["1 km","10 km","100 km","0.1 km"],0]
-]
-},
-
-reason:{
-hi:[
-["2, 4, 6, 8, अगली संख्या?",["9","10","12","14"],1],
-["5, 10, 15, 20, अगली संख्या?",["22","25","30","35"],1],
-["इनमें अलग कौन है?",["आम","सेब","गाजर","केला"],2],
-["1, 4, 9, 16, अगली संख्या?",["20","24","25","36"],2],
-["3, 6, 12, 24, अगली संख्या?",["30","36","48","60"],2]
-],
-en:[
-["2, 4, 6, 8, next?",["9","10","12","14"],1],
-["5, 10, 15, 20, next?",["22","25","30","35"],1],
-["Odd one out?",["Apple","Mango","Carrot","Banana"],2]
-]
-},
-
-cyber:{
-hi:[
-["OTP किसके साथ साझा करना चाहिए?",["दोस्त","किसी के साथ नहीं","अनजान व्यक्ति","सोशल मीडिया"],1],
-["Phishing क्या है?",["ऑनलाइन धोखाधड़ी","गेम","प्रोग्रामिंग","स्टोरेज"],0],
-["2FA का अर्थ क्या है?",["Two Factor Authentication","Two File Access","Fast Access","None"],0]
-],
-en:[
-["Should you share your OTP?",["Yes","No","Sometimes","Always"],1],
-["What is phishing?",["Online fraud","Gaming","Programming","Storage"],0],
-["What does 2FA mean?",["Two Factor Authentication","Two File Access","Fast Access","None"],0]
-]
-},
-
-computer:{
-hi:[
-["CPU का पूरा नाम क्या है?",["Central Processing Unit","Computer Personal Unit","Control Program Unit","Central Power Unit"],0],
-["कंप्यूटर का मस्तिष्क किसे कहा जाता है?",["Monitor","CPU","Mouse","Keyboard"],1],
-["HTML का उपयोग किसलिए होता है?",["वेब पेज बनाने","गेम खेलने","फोटो खींचने","कॉल करने"],0]
-],
-en:[
-["What does CPU stand for?",["Central Processing Unit","Computer Personal Unit","Control Program Unit","Central Power Unit"],0],
-["Which is called the brain of a computer?",["Monitor","CPU","Mouse","Keyboard"],1]
-]
-}
-
-};
-
-let quiz=[],index=0,score=0,answered=false;
-
-function startQuiz(){
-let subject=document.getElementById("subject").value;
-let lang=document.getElementById("language").value;
-quiz=[...bank[subject][lang]];
-quiz.sort(()=>Math.random()-.5);
-index=0;score=0;
-document.getElementById("quizArea").style.display="block";
-document.getElementById("quizResult").innerText="";
-renderQuestion();
-}
-
-function renderQuestion(){
-answered=false;
-let q=quiz[index];
-document.getElementById("qNumber").innerText="Question "+(index+1)+" / "+quiz.length;
-document.getElementById("question").innerText=q[0];
-document.getElementById("feedback").innerText="";
-document.getElementById("next").style.display="none";
-let area=document.getElementById("options");
-area.replaceChildren();
-q[1].forEach((o,i)=>{
-let b=document.createElement("button");
-b.className="option";
-b.textContent=o;
-b.onclick=()=>answer(i);
-area.appendChild(b);
-});
-}
-
-function answer(i){
-if(answered)return;
-answered=true;
-let correct=quiz[index][2];
-if(i===correct){
-score++;
-document.getElementById("feedback").innerText="✅ सही जवाब!";
-}else{
-document.getElementById("feedback").innerText="❌ सही उत्तर: "+quiz[index][1][correct];
-}
-document.getElementById("next").style.display="inline-block";
-}
-
-function nextQuestion(){
-index++;
-if(index<quiz.length){
-renderQuestion();
-}else{
-document.getElementById("quizArea").style.display="none";
-document.getElementById("quizResult").innerText="Quiz Completed! Score: "+score+"/"+quiz.length;
-data.attempts++;
-data.best=Math.max(data.best,score);
-data.points+=score*10;
-if(score===quiz.length)unlock("Perfect Quiz");
-activity("Quiz completed: "+score+"/"+quiz.length);
-}
-}
-
-/* EXAM SIMULATOR */
-
-let exam=[],examIndex=0,examScore=0,examAnswers={},examTimeLeft=0,examInterval=null;
-
-function startExam(){
-let subject=document.getElementById("examSubject").value;
-let lang=document.getElementById("examLang").value;
-exam=[...bank[subject][lang]];
-exam.sort(()=>Math.random()-.5);
-examIndex=0;examScore=0;examAnswers={};
-examTimeLeft=Number(document.getElementById("examTime").value)*60;
-document.getElementById("examArea").style.display="block";
-document.getElementById("examResult").innerText="";
-clearInterval(examInterval);
-examInterval=setInterval(()=>{
-examTimeLeft--;
-document.getElementById("examTimer").innerText="Time: "+Math.floor(examTimeLeft/60)+":"+String(examTimeLeft%60).padStart(2,"0");
-if(examTimeLeft<=0)finishExam();
-},1000);
-renderExam();
-}
-
-function renderExam(){
-let q=exam[examIndex];
-document.getElementById("examQuestion").innerText=(examIndex+1)+". "+q[0];
-let area=document.getElementById("examOptions");
-area.replaceChildren();
-q[1].forEach((o,i)=>{
-let b=document.createElement("button");
-b.className="option";
-b.innerText=o;
-b.style.border=examAnswers[examIndex]===i?"2px solid #00ff88":"";
-b.onclick=()=>{
-examAnswers[examIndex]=i;
-renderExam();
-};
-area.appendChild(b);
-});
-}
-
-function examNext(){
-if(examIndex<exam.length-1){
-examIndex++;
-renderExam();
-}else{
-finishExam();
-}
-}
-
-function finishExam(){
-if(!exam.length||document.getElementById("examArea").style.display==="none")return;
-clearInterval(examInterval);
-examScore=0;
-exam.forEach((q,i)=>{
-if(examAnswers[i]===q[2])examScore++;
-});
-document.getElementById("examArea").style.display="none";
-document.getElementById("examResult").innerText="Exam Completed! Score: "+examScore+"/"+exam.length;
-data.attempts++;
-data.best=Math.max(data.best,examScore);
-data.points+=examScore*15;
-activity("Mock test completed: "+examScore+"/"+exam.length);
-exam=[];
-}
-
-/* MATHS */
-
-function calculate(){
-let a=Number(document.getElementById("n1").value);
-let b=Number(document.getElementById("n2").value);
-let op=document.getElementById("operation").value;
-if(!document.getElementById("n1").value||!document.getElementById("n2").value)return;
-if(op==="/"&&b===0){
-document.getElementById("calcResult").innerText="शून्य से भाग संभव नहीं है।";
-return;
-}
-let r=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:a/b;
-document.getElementById("calcResult").innerText="उत्तर: "+r;
-activity("Math calculation");
-}
-
-function percentage(){
-let p=Number(document.getElementById("percent").value);
-let t=Number(document.getElementById("total").value);
-document.getElementById("percentResult").innerText=(p*t/100);
-}
-
-function table(){
-let n=Number(document.getElementById("tableNum").value);
-if(!n)return;
-document.getElementById("tableResult").innerText=
-Array.from({length:10},(_,i)=>n+" × "+(i+1)+" = "+n*(i+1)).join("\n");
-}
-
-function average(){
-let a=document.getElementById("averageInput").value.split(",").map(Number);
-if(!a.length||a.some(x=>!Number.isFinite(x)))return;
-document.getElementById("averageResult").innerText="औसत: "+(a.reduce((x,y)=>x+y,0)/a.length);
-}
-
-/* GAMES */
-
-let puzzles=[
-["2, 4, 6, 8, ?",10],
-["5, 10, 15, 20, ?",25],
-["1, 4, 9, 16, ?",25],
-["3, 6, 12, 24, ?",48],
-["10, 20, 30, 40, ?",50]
-];
-
-let currentPuzzle=0;
-
-function newPuzzle(){
-currentPuzzle=Math.floor(Math.random()*puzzles.length);
-document.getElementById("puzzleQuestion").innerText=puzzles[currentPuzzle][0];
-document.getElementById("puzzleAnswer").value="";
-document.getElementById("puzzleResult").innerText="";
-}
-
-function checkPuzzle(){
-let ans=Number(document.getElementById("puzzleAnswer").value);
-let correct=puzzles[currentPuzzle][1];
-document.getElementById("puzzleResult").innerText=ans===correct?"सही जवाब! 🎉":"फिर कोशिश करो!";
-if(ans===correct){
-data.points+=5;
-activity("Number puzzle solved");
-}
-}
-
-/* MEMORY */
-
-let memoryValue="";
-
-function startMemory(){
-memoryValue=String(Math.floor(10000+Math.random()*90000));
-document.getElementById("memoryNumber").innerText=memoryValue;
-document.getElementById("memoryResult").innerText="";
-setTimeout(()=>{
-document.getElementById("memoryNumber").innerText="अब नंबर लिखें!";
-},2500);
-}
-
-function checkMemory(){
-let answer=document.getElementById("memoryAnswer").value;
-if(answer===memoryValue){
-document.getElementById("memoryResult").innerText="Excellent! सही जवाब!";
-data.points+=10;
-activity("Memory game completed");
-}else{
-document.getElementById("memoryResult").innerText="गलत जवाब।";
-}
-}
-
-/* REACTION */
-
-let reactionReady=false,reactionStart=0,reactionTimer=null;
-
-function startReaction(){
-reactionReady=false;
-document.getElementById("reactionText").innerText="रुको...";
-clearTimeout(reactionTimer);
-reactionTimer=setTimeout(()=>{
-reactionReady=true;
-reactionStart=Date.now();
-document.getElementById("reactionText").innerText="अब क्लिक करो!";
-},1500+Math.random()*3000);
-}
-
-function clickReaction(){
-if(!reactionReady){
-document.getElementById("reactionResult").innerText="पहले हरा संकेत आने दो!";
-return;
-}
-let time=Date.now()-reactionStart;
-reactionReady=false;
-document.getElementById("reactionResult").innerText="Reaction Time: "+time+" ms";
-}
-
-/* TYPING */
-
-function typingCheck(){
-let text=document.getElementById("typingInput").value;
-let target=document.getElementById("typingText").innerText;
-let correct=0;
-for(let i=0;i<Math.min(text.length,target.length);i++){
-if(text[i]===target[i])correct++;
-}
-document.getElementById("typingResult").innerText="Correct Characters: "+correct+"/"+target.length;
-}
-
-/* CYBER TOOLS */
-
-function passwordCheck(){
-let p=document.getElementById("password").value;
-let s=0;
+// DIGITAL TOOLS
+function checkPassword(){
+let p=$("password").value,s=0;
 if(p.length>=12)s++;
 if(/[A-Z]/.test(p))s++;
 if(/[a-z]/.test(p))s++;
 if(/[0-9]/.test(p))s++;
 if(/[^A-Za-z0-9]/.test(p))s++;
-document.getElementById("passwordResult").innerText=["बहुत कमजोर","कमजोर","ठीक","अच्छा","मजबूत","बहुत मजबूत"][s];
+let labels=["Very weak","Weak","Fair","Good","Strong"];
+$("passwordResult").textContent=p?labels[Math.min(4,s)]:"Enter a test password.";
 }
-
 function generatePassword(){
-let n=Math.max(8,Math.min(64,Number(document.getElementById("passLength").value)||16));
-let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
-let a=new Uint32Array(n);
-crypto.getRandomValues(a);
-document.getElementById("generated").innerText=Array.from(a,x=>chars[x%chars.length]).join("");
+let c="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%";
+let p="";for(let i=0;i<16;i++)p+=c[Math.floor(Math.random()*c.length)];
+$("generatedPassword").textContent=p;
+}
+function calculate(){
+let a=Number($("num1").value),b=Number($("num2").value),o=$("operation").value;
+if(!$("num1").value||!$("num2").value){$("calcResult").textContent="Enter both numbers.";return}
+if(o==="/"&&b===0){$("calcResult").textContent="Cannot divide by zero.";return}
+let r=o==="+"?a+b:o==="-"?a-b:o==="*"?a*b:a/b;
+$("calcResult").textContent="Result: "+r;
+}
+function percentage(){
+$("percentResult").textContent="Result: "+(Number($("percent").value)*Number($("whole").value)/100);
+}
+function average(){
+let a=$("averageInput").value.split(",").map(Number);
+if(!a.length||a.some(Number.isNaN)){$("averageResult").textContent="Enter valid comma-separated numbers.";return}
+$("averageResult").textContent="Average: "+(a.reduce((x,y)=>x+y,0)/a.length);
+}
+function makeTable(){
+let n=Number($("tableNumber").value);
+if(!$("tableNumber").value)return;
+$("tableResult").innerHTML=Array.from({length:10},(_,i)=>n+" × "+(i+1)+" = "+n*(i+1)).join("<br>");
+}
+$("notes").value=localStorage.getItem("nikxoV11_Notes")||"";
+function saveNotes(){
+localStorage.setItem("nikxoV11_Notes",$("notes").value);
+$("notesStatus").textContent="Notes saved on this device.";
+}
+let focusInterval;
+function focusTimer(){
+clearInterval(focusInterval);
+let t=Math.max(1,Number($("focusMinutes").value))*60;
+if(!Number.isFinite(t))return;
+function tick(){
+$("focusDisplay").textContent=Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+if(t<=0){clearInterval(focusInterval);$("focusDisplay").textContent="Time is up!";earn(5)}
+t--;
+}
+tick();focusInterval=setInterval(tick,1000);
 }
 
-function baseEncode(){
-try{
-let v=document.getElementById("baseInput").value;
-let bytes=new TextEncoder().encode(v);
-let binary=Array.from(bytes,b=>String.fromCharCode(b)).join("");
-document.getElementById("baseResult").innerText=btoa(binary);
-}catch(e){
-document.getElementById("baseResult").innerText="Error";
-}
-}
-
-function baseDecode(){
-try{
-let b=atob(document.getElementById("baseInput").value);
-let bytes=Uint8Array.from(b,c=>c.charCodeAt(0));
-document.getElementById("baseResult").innerText=new TextDecoder().decode(bytes);
-}catch(e){
-document.getElementById("baseResult").innerText="Invalid Base64";
-}
-}
-
-async function hashText(){
-try{
-let value=document.getElementById("hashInput").value;
-let hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));
-document.getElementById("hashResult").innerText=Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,"0")).join("");
-}catch(e){
-document.getElementById("hashResult").innerText="Use HTTPS connection.";
-}
-}
-
-function urlCheck(){
-try{
-let u=new URL(document.getElementById("urlInput").value);
-let warnings=[];
-if(u.protocol!=="https:")warnings.push("HTTPS नहीं है");
-if(u.username||u.password)warnings.push("URL में credentials हैं");
-document.getElementById("urlResult").innerText=warnings.length?warnings.join(", "):"कोई सामान्य चेतावनी नहीं। वेबसाइट सुरक्षित होने की गारंटी नहीं है।";
-}catch(e){
-document.getElementById("urlResult").innerText="Invalid URL";
-}
-}
-
-function qrGenerate(){
-let text=document.getElementById("qrInput").value;
-if(!text)return;
-let img=document.createElement("img");
-img.src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(text);
-img.alt="QR Code";
-document.getElementById("qrResult").replaceChildren(img);
-}
-
-/* DAILY GK */
-
-let daily=[
-["भारत का राष्ट्रीय फूल कौन सा है?",["कमल","गुलाब","सूरजमुखी","चमेली"],0],
-["सूर्य के सबसे निकट ग्रह कौन सा है?",["शुक्र","बुध","मंगल","पृथ्वी"],1],
-["भारत की राजधानी क्या है?",["दिल्ली","मुंबई","जयपुर","पटना"],0],
-["पानी का सूत्र क्या है?",["CO2","H2O","O2","NaCl"],1]
-];
-
-let dailyIndex=new Date().getDate()%daily.length;
-
-function loadDaily(){
-let q=daily[dailyIndex];
-document.getElementById("dailyQuestion").innerText=q[0];
-let area=document.getElementById("dailyOptions");
-q[1].forEach((o,i)=>{
+// TO-DO
+let todos=JSON.parse(localStorage.getItem("nikxoV11_Todos")||"[]");
+function drawTodos(){
+$("todoList").innerHTML="";
+todos.forEach((item,i)=>{
+let row=document.createElement("p");
+row.style.cssText="margin:9px;color:#c8d8ef;font-size:13px";
+row.textContent=item+" ";
 let b=document.createElement("button");
-b.className="option";
-b.innerText=o;
-b.onclick=()=>{
-document.getElementById("dailyResult").innerText=i===q[2]?"सही जवाब!":"सही उत्तर: "+q[1][q[2]];
-};
-area.appendChild(b);
+b.className="btn";b.textContent="✓ Done";
+b.onclick=()=>{todos.splice(i,1);saveTodos()};
+row.appendChild(b);$("todoList").appendChild(row);
 });
 }
+function saveTodos(){localStorage.setItem("nikxoV11_Todos",JSON.stringify(todos));drawTodos()}
+function addTodo(){
+let v=$("todoInput").value.trim();if(!v)return;
+todos.push(v);$("todoInput").value="";saveTodos();
+}
+drawTodos();
 
-/* PROFILE */
-
-function saveProfile(){
-let name=document.getElementById("username").value.trim();
-if(!name)return;
-localStorage.setItem("nikxoProfile",name);
-document.getElementById("profileResult").innerText="Welcome "+name+"!";
+// QUIZ BANK
+const bank={
+GK:[
+["भारतीय संविधान कब लागू हुआ?","26 जनवरी 1950","15 अगस्त 1947","26 नवंबर 1949","2 अक्टूबर 1950",0],
+["वित्त आयोग का उल्लेख किस अनुच्छेद में है?","280","324","356","370",0],
+["सिंधु सभ्यता का प्रसिद्ध बंदरगाह कौन था?","लोथल","हड़प्पा","कालीबंगा","रोपड़",0],
+["राज्यसभा सदस्य का कार्यकाल कितना है?","6 वर्ष","5 वर्ष","4 वर्ष","2 वर्ष",0],
+["प्रथम पंचवर्षीय योजना कब शुरू हुई?","1951","1947","1961","1956",0],
+["भारत के नियंत्रक एवं महालेखा परीक्षक का उल्लेख किस अनुच्छेद में है?","148","280","110","324",0],
+["भारत में राष्ट्रीय आय का अनुमान कौन जारी करता है?","NSO","RBI","SEBI","UPSC",0],
+["भारतीय संसद के कितने सदन हैं?","दो","एक","तीन","चार",0]
+],
+GS:[
+["आवर्त सारणी का निर्माण किसने किया?","मेंडलीफ","रदरफोर्ड","बोर","न्यूटन",0],
+["यूरिया का निर्माण मुख्यतः किस अंग में होता है?","यकृत","हृदय","फेफड़े","गुर्दे",0],
+["विद्युत प्रतिरोध की SI इकाई क्या है?","ओम","वोल्ट","एम्पियर","वाट",0],
+["DNA के डबल हेलिक्स मॉडल से कौन जुड़े हैं?","वॉटसन और क्रिक","न्यूटन और गैलीलियो","डार्विन और लैमार्क","बोर और प्लांक",0],
+["प्रकाश की चाल लगभग कितनी है?","3 लाख किमी/सेकंड","300 किमी/सेकंड","30 हजार किमी/सेकंड","1500 किमी/सेकंड",0],
+["मानव रक्त का सामान्य pH लगभग कितना होता है?","7.4","5.5","8.8","6.0",0],
+["विटामिन D का प्रमुख प्राकृतिक स्रोत क्या है?","सूर्य का प्रकाश","नमक","चीनी","स्टार्च",0],
+["पौधों में प्रकाश संश्लेषण किस कोशिकांग में होता है?","क्लोरोप्लास्ट","माइटोकॉन्ड्रिया","राइबोसोम","न्यूक्लियस",0]
+],
+Maths:[
+["800 का 15% कितना है?","120","100","140","160",0],
+["600 रुपये में 20% लाभ पर बेची वस्तु का क्रय मूल्य?","500","480","520","550",0],
+["12 और 18 का LCM क्या है?","36","24","48","72",0],
+["5 व्यक्ति काम 12 दिन में करें, 10 व्यक्ति कितने दिन लेंगे?","6","8","10","12",0],
+["2000 रुपये पर 5% वार्षिक दर से 2 वर्ष का साधारण ब्याज?","200","100","250","300",0],
+["यदि x+7=19 तो x का मान?","12","10","14","16",0],
+["144 का वर्गमूल क्या है?","12","14","16","18",0],
+["एक संख्या का 40% = 80 है। संख्या क्या है?","200","160","240","180",0]
+],
+Reasoning:[
+["श्रृंखला पूरी करें: 2, 6, 12, 20, 30, ?","42","40","44","46",0],
+["यदि CAT को DBU लिखा जाए तो DOG कैसे लिखा जाएगा?","EPH","EOG","FPI","DPH",0],
+["घड़ी में 3 बजे दोनों सुइयों के बीच कोण?","90°","60°","120°","180°",0],
+["श्रृंखला: 1, 4, 9, 16, 25, ?","36","30","35","49",0],
+["A=1, B=2 तो CODE का अक्षर मानों का योग?","27","25","29","30",0],
+["श्रृंखला: 5, 10, 20, 40, ?","80","60","70","100",0],
+["विषम चुनें: 4, 9, 16, 25, 30","30","9","16","25",0],
+["उत्तर की ओर 5 किमी चलकर दाएँ मुड़ें। अब दिशा?","पूर्व","पश्चिम","उत्तर","दक्षिण",0]
+]
+};
+let qset=[],qindex=0,qscore=0,locked=false;
+function startQuiz(subject){
+qset=[...bank[subject]].sort(()=>Math.random()-.5);
+qindex=0;qscore=0;
+$("quizHeading").textContent=subject+" • Challenge";
+showQuestion();
+}
+function showQuestion(){
+locked=false;let q=qset[qindex];
+$("question").textContent=(qindex+1)+"/"+qset.length+" — "+q[0];
+$("answers").innerHTML="";
+q.slice(1,5).forEach((v,i)=>{
+let b=document.createElement("button");
+b.className="btn answer";b.textContent=v;
+b.onclick=()=>answerQuiz(i,b);
+$("answers").appendChild(b);
+});
+$("quizResult").textContent="";
+$("nextBtn").classList.add("hidden");
+}
+function answerQuiz(i,b){
+if(locked)return;locked=true;
+let q=qset[qindex];
+if(i===q[5]){qscore++;b.classList.add("correct");$("quizResult").textContent="Correct answer!";}
+else{b.classList.add("wrong");$("quizResult").textContent="Correct answer: "+q[q[5]+1];}
+$("nextBtn").classList.remove("hidden");
+$("nextBtn").textContent=qindex===qset.length-1?"View Result":"Next Question →";
+}
+function nextQuestion(){
+if(qindex<qset.length-1){qindex++;showQuestion();return}
+$("question").textContent="Challenge Completed!";
+$("answers").innerHTML="";
+$("quizResult").textContent="Your score: "+qscore+"/"+qset.length;
+quizzes++;earn(qscore*3);updateDashboard();
+$("nextBtn").classList.add("hidden");
 }
 
-function unlock(name){
-if(!data.badges.includes(name)){
-data.badges.push(name);
-save();
-}
-}
-
-/* DASHBOARD */
-
-function dashboard(){
-document.getElementById("attempts").innerText=data.attempts;
-document.getElementById("best").innerText=data.best;
-document.getElementById("points").innerText=data.points;
-document.getElementById("badges").innerText=data.badges.length;
-document.getElementById("history").innerText=data.history.join("\n")||"No activity yet";
-document.getElementById("achievementList").innerText=data.badges.join(" 🏆 ")||"अभी कोई Achievement नहीं";
+// GAME SELECTOR
+const gameIds=["tic","memory","guess","rps","snake","reaction","mathgame","word"];
+function openGame(id){
+gameIds.forEach(x=>$(x).classList.add("hidden"));
+$(id).classList.remove("hidden");
+$("gameMessage").textContent="Now playing: "+id.toUpperCase();
+$("gamePanel").scrollIntoView({behavior:"smooth",block:"center"});
+if(id==="memory")resetMemory();
+if(id==="tic")resetTic();
+if(id==="guess")resetGuess();
+if(id==="snake")drawSnake();
+if(id==="mathgame")newMath();
+if(id==="word")newWord();
 }
 
-if(localStorage.getItem("nikxoProfile")){
-document.getElementById("username").value=localStorage.getItem("nikxoProfile");
+// TIC TAC TOE
+let ticCells=Array(9).fill(""),ticTurn="X",ticOver=false;
+function drawTic(){
+$("ticBoard").innerHTML="";
+ticCells.forEach((v,i)=>{
+let b=document.createElement("button");b.className="cell";b.textContent=v;
+b.onclick=()=>ticPlay(i);$("ticBoard").appendChild(b);
+});
+}
+function ticPlay(i){
+if(ticCells[i]||ticOver)return;
+ticCells[i]=ticTurn;drawTic();
+let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+if(wins.some(a=>a.every(j=>ticCells[j]===ticTurn))){
+$("ticStatus").textContent=ticTurn+" wins!";
+ticOver=true;gameComplete(10);return;
+}
+if(ticCells.every(Boolean)){$("ticStatus").textContent="Draw!";ticOver=true;return}
+ticTurn=ticTurn==="X"?"O":"X";
+$("ticStatus").textContent="Player "+ticTurn+"'s turn";
+}
+function resetTic(){ticCells=Array(9).fill("");ticTurn="X";ticOver=false;$("ticStatus").textContent="Player X's turn";drawTic()}
+resetTic();
+
+// MEMORY MATCH
+const icons=["🍎","🚀","🎯","🌟","🎮","🐼","⚽","🎵"];
+let deck=[],firstCard=null,memLock=false,memMoves=0,memMatched=0;
+function resetMemory(){
+deck=[...icons,...icons].sort(()=>Math.random()-.5).map(symbol=>({symbol,open:false,done:false}));
+firstCard=null;memLock=false;memMoves=0;memMatched=0;drawMemory();
+$("memoryStatus").textContent="Moves: 0";
+}
+function drawMemory(){
+$("memoryBoard").innerHTML="";
+deck.forEach((c,i)=>{
+let b=document.createElement("button");b.className="mem";
+b.textContent=c.open||c.done?c.symbol:"❔";
+b.onclick=()=>flipCard(i);$("memoryBoard").appendChild(b);
+});
+}
+function flipCard(i){
+let c=deck[i];if(memLock||c.open||c.done)return;
+c.open=true;drawMemory();
+if(firstCard===null){firstCard=i;return}
+memMoves++;
+let old=firstCard;firstCard=null;
+if(deck[old].symbol===c.symbol){
+deck[old].done=true;c.done=true;memMatched+=2;drawMemory();
+if(memMatched===16){$("memoryStatus").textContent="You won in "+memMoves+" moves!";gameComplete(15)}
+}else{
+memLock=true;
+setTimeout(()=>{deck[old].open=false;c.open=false;memLock=false;drawMemory()},700);
+}
+$("memoryStatus").textContent="Moves: "+memMoves;
 }
 
-loadDaily();
-dashboard();
-save();
+// NUMBER GUESS
+let secretNumber,guessTries;
+function resetGuess(){secretNumber=Math.floor(Math.random()*100)+1;guessTries=0;$("guessInput").value="";$("guessStatus").textContent="Guess between 1 and 100."}
+function submitGuess(){
+let n=Number($("guessInput").value);
+if(!n||n<1||n>100){$("guessStatus").textContent="Enter a number from 1 to 100.";return}
+guessTries++;
+if(n===secretNumber){$("guessStatus").textContent="Correct! Attempts: "+guessTries;gameComplete(10)}
+else $("guessStatus").textContent=n<secretNumber?"Try a higher number.":"Try a lower number.";
+}
 
+// ROCK PAPER SCISSORS
+function playRPS(choice){
+let options=["Rock","Paper","Scissors"],computer=options[Math.floor(Math.random()*3)];
+let result=choice===computer?"Draw":(
+(choice==="Rock"&&computer==="Scissors")||
+(choice==="Paper"&&computer==="Rock")||
+(choice==="Scissors"&&computer==="Paper")?"You win!":"Computer wins!"
+);
+$("rpsStatus").textContent="You: "+choice+" | Computer: "+computer+" — "+result;
+if(result==="You win!")gameComplete(5);
+}
+
+// SNAKE
+let snake=[],food={},direction="right",snakeTimer=null,snakePoints=0;
+const canvas=$("snakeCanvas"),ctx=canvas.getContext("2d");
+function drawSnake(){
+ctx.fillStyle="#08101e";ctx.fillRect(0,0,300,300);
+ctx.fillStyle="#35e6a0";
+snake.forEach(s=>ctx.fillRect(s.x*15,s.y*15,13,13));
+ctx.fillStyle="#ff647c";ctx.fillRect(food.x*15,food.y*15,13,13);
+}
+function startSnake(){
+clearInterval(snakeTimer);
+snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+direction="right";snakePoints=0;newFood();
+$("snakeScore").textContent="Score: 0";drawSnake();
+snakeTimer=setInterval(moveSnake,130);
+}
+function newFood(){food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}}
+function snakeDirection(d){
+let opposite={up:"down",down:"up",left:"right",right:"left"};
+if(opposite[d]!==direction)direction=d;
+}
+function moveSnake(){
+let h={...snake[0]};
+if(direction==="right")h.x++;if(direction==="left")h.x--;
+if(direction==="up")h.y--;if(direction==="down")h.y++;
+if(h.x<0||h.x>=20||h.y<0||h.y>=20||snake.some(s=>s.x===h.x&&s.y===h.y)){
+clearInterval(snakeTimer);$("snakeScore").textContent="Game over! Score: "+snakePoints;
+if(snakePoints>0)gameComplete(snakePoints);return;
+}
+snake.unshift(h);
+if(h.x===food.x&&h.y===food.y){snakePoints+=10;newFood();$("snakeScore").textContent="Score: "+snakePoints}
+else snake.pop();
+drawSnake();
+}
+document.addEventListener("keydown",e=>{
+let map={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};
+if(map[e.key])snakeDirection(map[e.key]);
+});
+
+// REACTION GAME
+let reactionTimeout,reactionStartTime=0,reactionReady=false;
+function reactionStart(){
+clearTimeout(reactionTimeout);reactionReady=false;
+$("reactionButton").textContent="Wait...";
+$("reactionButton").style.background="#a54b43";
+$("reactionStatus").textContent="Wait for green...";
+reactionTimeout=setTimeout(()=>{
+reactionReady=true;reactionStartTime=performance.now();
+$("reactionButton").textContent="TAP NOW!";
+$("reactionButton").style.background="#168a57";
+},1500+Math.random()*3000);
+}
+$("reactionButton").onclick=function(){
+if(!reactionReady){$("reactionStatus").textContent="Too early! Try again.";clearTimeout(reactionTimeout);return}
+let ms=Math.round(performance.now()-reactionStartTime);
+$("reactionStatus").textContent="Your reaction time: "+ms+" ms";
+$("reactionButton").textContent="Try Again";
+reactionReady=false;gameComplete(5);
+};
+
+// MATH GAME
+let mathAnswer=0;
+function newMath(){
+let a=Math.floor(Math.random()*30)+1,b=Math.floor(Math.random()*20)+1;
+let op=Math.random()<.5?"+":"×";
+mathAnswer=op==="+"?a+b:a*b;
+$("mathQuestion").textContent=a+" "+op+" "+b+" = ?";
+$("mathAnswer").value="";$("mathStatus").textContent="";
+}
+function checkMath(){
+if(Number($("mathAnswer").value)===mathAnswer){$("mathStatus").textContent="Correct!";gameComplete(5);newMath()}
+else $("mathStatus").textContent="Try again!";
+}
+
+// WORD SCRAMBLE
+const words=["PLANET","ORANGE","PUZZLE","CODING","SHIELD","GARDEN","ROCKET","SCHOOL"];
+let currentWord="";
+function newWord(){
+currentWord=words[Math.floor(Math.random()*words.length)];
+let scrambled=currentWord.split("").sort(()=>Math.random()-.5).join("");
+if(scrambled===currentWord)scrambled=currentWord.split("").reverse().join("");
+$("scrambledWord").textContent="Unscramble: "+scrambled;
+$("wordAnswer").value="";$("wordStatus").textContent="";
+}
+function checkWord(){
+if($("wordAnswer").value.trim().toUpperCase()===currentWord){
+$("wordStatus").textContent="Correct! Well done.";gameComplete(5);newWord();
+}else $("wordStatus").textContent="Not quite. Try again.";
+}
+
+// DAILY CHALLENGE
+const challenges=[
+"Calculate 25% of 360.",
+"Complete the sequence: 3, 6, 12, 24, ?",
+"What is the capital of Australia?",
+"Find the square of 19.",
+"Which gas do plants absorb during photosynthesis?",
+"Find the LCM of 8 and 12.",
+"How many sides does a hexagon have?"
+];
+function dailyChallenge(){
+$("dailyChallengeText").textContent=challenges[Math.floor(Math.random()*challenges.length)];
+}
+
+// TYPING
+const sentence="Learning new skills makes us stronger every day.";
+function typingStart(){
+$("typingSentence").textContent=sentence;
+$("typingInput").classList.remove("hidden");
+$("typingInput").value="";$("typingInput").focus();
+$("typingResult").textContent="Type the sentence above.";
+}
+$("typingInput").addEventListener("input",()=>{
+if($("typingInput").value===sentence){
+$("typingResult").textContent="Perfect typing! Challenge completed.";
+earn(5);
+}
+});
+
+// CODING STUDIO
+function runCode(){
+let html=$("htmlCode").value;
+let css=$("cssCode").value;
+let js=$("jsCode").value.replace(/<\/script/gi,"<\\/script");
+let source="<!DOCTYPE html><html><head><style>"+css+
+"</style></head><body>"+html+"<script>"+js+"<\/script></body></html>";
+$("codePreview").srcdoc=source;
+}
+
+// CYBER AWARENESS
+function scamAnswer(safe){
+$("scamResult").textContent=safe?
+"Correct! Never trust urgent unexpected links. Verify through the official app or website.":
+"That is risky. Avoid unknown links and verify through official channels.";
+if(safe)earn(3);
+}
+
+// FEEDBACK
+function saveFeedback(){
+let text=$("feedbackText").value.trim();
+if(!text){$("feedbackResult").textContent="Please write some feedback first.";return}
+let all=JSON.parse(localStorage.getItem("nikxoV11_Feedback")||"[]");
+all.push({name:$("feedbackName").value,text,created:new Date().toISOString()});
+localStorage.setItem("nikxoV11_Feedback",JSON.stringify(all));
+$("feedbackResult").textContent="Feedback saved locally on this device.";
+$("feedbackText").value="";
+}
+
+// LIVE CLOCK IN CONSOLE / PAGE INITIALIZATION
+$("gameMessage").textContent="Select a game to begin your adventure.";
+drawSnake();
 </script>
-
 </body>
 </html>
