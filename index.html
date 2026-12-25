@@ -2,1180 +2,833 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b16">
-<title>NIKXO CYBER SHIELD V12 | Nikhil</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b18">
+<title>NIKXO CYBER SHIELD V13 ULTIMATE</title>
 <style>
 :root{
---bg:#080b16;--card:#11182a;--card2:#151f35;
---blue:#00d9ff;--purple:#9b5cff;--green:#00e6a0;
---text:#f4f7ff;--muted:#9aa8c4;--border:#263653;
+ --bg:#080b18;--card:#111a30;--card2:#182541;
+ --text:#f4f7ff;--muted:#a5b1ca;--cyan:#00e5ff;
+ --purple:#a855f7;--pink:#ff4ecd;--green:#39e6a0;
+ --border:#ffffff19;
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;line-height:1.6;
+ margin:0;background:radial-gradient(circle at top right,#18234b,#080b18 50%);
+ color:var(--text);font-family:Arial,sans-serif;
 }
-button,input,textarea,select{font:inherit}
-button{
-border:0;border-radius:9px;padding:10px 15px;
-background:linear-gradient(100deg,#087bff,#8a42ff);
-color:white;cursor:pointer;font-weight:bold;
-}
-button:hover{filter:brightness(1.2)}
-input,textarea,select{
-width:100%;padding:11px;margin:7px 0;
-border:1px solid var(--border);border-radius:9px;
-background:#090f20;color:white;
-}
-textarea{min-height:100px;resize:vertical}
-a{color:var(--blue);text-decoration:none}
 header{
-position:sticky;top:0;z-index:100;
-background:#080b16ed;backdrop-filter:blur(15px);
-border-bottom:1px solid var(--border);
-padding:14px 5%;
-display:flex;justify-content:space-between;
-align-items:center;gap:15px;flex-wrap:wrap;
+ position:sticky;top:0;z-index:20;background:#080b18ed;
+ backdrop-filter:blur(12px);padding:13px 4%;
+ border-bottom:1px solid var(--border);
+ display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
 }
-.logo{font-size:21px;font-weight:900;color:var(--blue)}
-.logo span{color:var(--purple)}
-nav{display:flex;gap:9px;flex-wrap:wrap}
-nav a{font-size:12px;color:white;padding:6px}
-.hero{
-padding:75px 7%;text-align:center;
-background:radial-gradient(ellipse at top,#182d58,#080b16 70%);
-}
-.hero h1{font-size:clamp(30px,6vw,58px);line-height:1.2}
+.logo{font-size:22px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;padding:8px 10px;font-size:12px;border-radius:8px}
+nav a:hover{background:var(--card2);color:var(--cyan)}
+.hero{text-align:center;padding:55px 15px 35px}
+.hero h1{font-size:clamp(34px,7vw,65px);margin:15px 0}
 .gradient{
-background:linear-gradient(90deg,var(--blue),var(--purple));
--webkit-background-clip:text;color:transparent;
+ background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));
+ color:transparent;background-clip:text;-webkit-background-clip:text;
 }
-.hero p{color:var(--muted);margin:17px auto;max-width:700px}
-.badge{
-display:inline-block;padding:6px 13px;border:1px solid var(--blue);
-border-radius:30px;color:var(--blue);font-size:12px;margin-bottom:17px
-}
-.container{max-width:1250px;margin:auto;padding:25px 5%}
-.section{padding:35px 0;scroll-margin-top:90px}
-.section h2{font-size:27px;margin-bottom:8px}
-.subtitle{color:var(--muted);margin-bottom:20px}
-.grid{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:15px;
-}
+.hero p{color:var(--muted);line-height:1.7;max-width:650px;margin:15px auto}
+.badge{color:var(--cyan);border:1px solid #00e5ff66;border-radius:30px;padding:8px 14px;font-size:12px}
+.container{width:min(1200px,93%);margin:auto}
+.section{padding:28px 0;scroll-margin-top:90px}
+.section h2{font-size:26px;margin-bottom:7px}
+.desc{color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}
 .card{
-background:linear-gradient(145deg,var(--card),#0d1425);
-border:1px solid var(--border);border-radius:15px;
-padding:18px;transition:.2s;min-width:0;
+ background:linear-gradient(145deg,var(--card),#0d1426);
+ border:1px solid var(--border);border-radius:16px;padding:18px;
+ box-shadow:0 8px 25px #0002;
 }
-.card:hover{border-color:var(--blue);transform:translateY(-2px)}
-.card h3{margin-bottom:8px;color:var(--blue)}
-.card p{color:var(--muted);font-size:14px;margin-bottom:10px}
-.tool{margin-top:12px}
-.result{
-margin-top:10px;padding:11px;border-radius:8px;
-background:#081d29;color:var(--green);overflow-wrap:anywhere;
+.card h3{font-size:17px;margin:7px 0 10px}
+.card p{font-size:12px;color:var(--muted);line-height:1.6}
+.icon{font-size:25px}
+input,textarea,select{
+ width:100%;padding:11px;margin:6px 0;background:#080f20;
+ color:white;border:1px solid #34415e;border-radius:8px;outline:none;
 }
-.small{font-size:12px;color:var(--muted)}
-hr{border:0;border-top:1px solid var(--border);margin:18px 0}
-.stat{font-size:27px;color:var(--green);font-weight:bold}
-.tag{
-display:inline-block;background:#172944;color:var(--blue);
-padding:4px 9px;border-radius:20px;font-size:11px;margin:3px;
+textarea{min-height:90px;resize:vertical}
+button,.btn{
+ cursor:pointer;border:0;border-radius:8px;padding:10px 13px;
+ margin:4px 3px 3px 0;background:var(--cyan);color:#06111c;font-weight:bold;
 }
-footer{
-text-align:center;padding:35px 15px;border-top:1px solid var(--border);
-color:var(--muted);margin-top:40px;
+button:hover{filter:brightness(1.15)}
+.alt{background:#a879ff;color:white}
+.green{background:var(--green)}
+.pink{background:#ff8bdc}
+.dark{background:#283653;color:white}
+.danger{background:#a33a58;color:white}
+.output{
+ background:#080f20;border:1px solid #34415e;border-radius:9px;
+ padding:11px;margin-top:9px;min-height:35px;
+ color:#c7f5ff;font-size:13px;line-height:1.6;white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
-.menu-btn{display:none}
-pre{
-background:#060b16;color:#a5f3fc;padding:12px;
-border-radius:8px;white-space:pre-wrap;overflow:auto;
+.stat{
+ background:var(--card);border:1px solid var(--border);
+ border-radius:13px;text-align:center;padding:15px;
 }
-#snakeCanvas{background:#050a14;border:1px solid var(--border);max-width:100%}
-@media(max-width:700px){
-header{position:relative}
-nav{width:100%;gap:5px}
-nav a{font-size:11px}
-.container{padding:20px 4%}
-.hero{padding:55px 5%}
+.stat strong{display:block;color:var(--cyan);font-size:25px}
+.stat span{color:var(--muted);font-size:12px}
+.tag{display:inline-block;background:#1c3150;color:#8deaff;padding:5px 9px;border-radius:20px;font-size:11px;margin:3px}
+.preview{padding:15px;border:1px dashed #607394;border-radius:10px;margin-top:10px;background:#0a1222}
+.small{font-size:11px;color:var(--muted)}
+footer{text-align:center;padding:30px 12px;margin-top:35px;border-top:1px solid var(--border);color:var(--muted);line-height:1.8}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#19334b;border:1px solid var(--cyan);padding:12px 18px;border-radius:10px;display:none;z-index:50}
+hr{border:0;border-top:1px solid var(--border);margin:13px 0}
+@media(max-width:600px){
+ header{justify-content:center}nav{justify-content:center}
+ nav a{font-size:10px;padding:7px}
+ .hero{padding-top:38px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="logo">NIKXO <span>CYBER SHIELD</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#dashboard">Dashboard</a>
-<a href="#tools">Tools</a>
-<a href="#study">Study</a>
-<a href="#games">Games</a>
-<a href="#developer">Developer</a>
-<a href="#cyber">Cyber</a>
-<a href="#about">About</a>
-</nav>
+ <div class="logo">NIKXO <span>V13</span></div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#tools">Tools</a>
+  <a href="#study">Study</a>
+  <a href="#games">Games</a>
+  <a href="#creator">Creator</a>
+  <a href="#cyber">Cyber</a>
+  <a href="#developer">Developer</a>
+ </nav>
 </header>
 
 <section class="hero" id="home">
-<div class="badge">V12 • ULTRA PREMIUM EDITION</div>
-<h1>WELCOME TO <span class="gradient">NIKXO CYBER SHIELD</span></h1>
-<p>A digital platform for learning, productivity, coding, games, useful tools and cyber awareness.</p>
-<p><b>Created & Owned by Nikhil</b></p>
-<a href="#dashboard"><button>Explore Dashboard →</button></a>
+ <span class="badge">ULTIMATE DIGITAL EXPERIENCE</span>
+ <h1>NIKXO <span class="gradient">CYBER SHIELD</span></h1>
+ <p>Tools • Education • Games • Cyber Safety • Creator Studio • Productivity</p>
+ <p>One website. Multiple possibilities. Your digital world starts here.</p>
+ <a href="#tools"><button>Explore Tools ⚡</button></a>
+ <a href="#creator"><button class="alt">GEN-Z Hub ✨</button></a>
+ <div class="grid" style="margin-top:25px">
+  <div class="stat"><strong id="visitCount">0</strong><span>Visits on this browser</span></div>
+  <div class="stat"><strong>50+</strong><span>Tools & Features</span></div>
+  <div class="stat"><strong>V13</strong><span>Ultimate Edition</span></div>
+ </div>
 </section>
 
 <main class="container">
 
+<!-- DASHBOARD -->
 <section class="section" id="dashboard">
-<h2>⚡ Main Dashboard</h2>
-<p class="subtitle">Your digital control center.</p>
+<h2>👑 Nikhil Control Center</h2>
+<p class="desc">Your personal dashboard. Your saved information stays in this browser.</p>
 <div class="grid">
-<div class="card"><h3>Total Tools</h3><div class="stat">50+</div><p>Useful digital features.</p></div>
-<div class="card"><h3>Games</h3><div class="stat">7+</div><p>Play browser games.</p></div>
-<div class="card"><h3>Study Zone</h3><div class="stat">10+</div><p>Learn and practice.</p></div>
-<div class="card"><h3>Version</h3><div class="stat">V12</div><p>NIKXO CYBER SHIELD.</p></div>
+ <div class="card">
+  <div class="icon">👤</div><h3>Personal Profile</h3>
+  <input id="myName" placeholder="Your display name">
+  <button onclick="saveProfile()">Save Profile</button>
+  <div class="output" id="welcome"></div>
+ </div>
+ <div class="card">
+  <div class="icon">📝</div><h3>Personal Notes</h3>
+  <textarea id="notes" placeholder="Write your notes..."></textarea>
+  <button onclick="saveNotes()">Save Notes</button>
+  <button class="alt" onclick="loadNotes()">Load Notes</button>
+  <div class="output" id="noteStatus"></div>
+ </div>
+ <div class="card">
+  <div class="icon">✅</div><h3>Daily Tasks</h3>
+  <input id="taskInput" placeholder="Add a task">
+  <button onclick="addTask()">Add Task</button>
+  <div class="output" id="taskList"></div>
+ </div>
+ <div class="card">
+  <div class="icon">🎯</div><h3>My Goals</h3>
+  <input id="goalInput" placeholder="Write a goal">
+  <button onclick="addGoal()">Add Goal</button>
+  <div class="output" id="goalList"></div>
+ </div>
+ <div class="card">
+  <div class="icon">🚀</div><h3>My Projects</h3>
+  <input id="projectInput" placeholder="Project name">
+  <button onclick="addProject()">Save Project</button>
+  <div class="output" id="projectList"></div>
+ </div>
+ <div class="card">
+  <div class="icon">💾</div><h3>Backup & Restore</h3>
+  <button onclick="backup()">Download Backup</button>
+  <input type="file" id="backupFile" accept=".json">
+  <button class="alt" onclick="restore()">Restore Backup</button>
+  <p class="small">Backup includes NIKXO website data saved in this browser.</p>
+ </div>
 </div>
 </section>
 
-<section class="section" id="control">
-<h2>👑 Nikhil's Control Center</h2>
-<p class="subtitle">Personal workspace. Saved data stays in this browser.</p>
-<div class="grid">
-<div class="card">
-<h3>📝 Personal Notes</h3>
-<textarea id="personalNotes" placeholder="Write your notes..."></textarea>
-<button onclick="saveText('personalNotes','nikxo_notes')">Save Notes</button>
-<button onclick="loadText('personalNotes','nikxo_notes')">Load Notes</button>
-</div>
-<div class="card">
-<h3>✅ Daily Task Manager</h3>
-<input id="taskInput" placeholder="Enter a task">
-<button onclick="addTask()">Add Task</button>
-<div id="taskList" class="tool"></div>
-</div>
-<div class="card">
-<h3>🎯 Daily Goals</h3>
-<input id="goalInput" placeholder="Enter your goal">
-<button onclick="addGoal()">Add Goal</button>
-<div id="goalList" class="tool"></div>
-</div>
-<div class="card">
-<h3>📁 My Projects</h3>
-<input id="projectInput" placeholder="Project name">
-<button onclick="addProject()">Add Project</button>
-<div id="projectList" class="tool"></div>
-</div>
-<div class="card">
-<h3>📊 My Activity</h3>
-<div class="stat" id="visitCount">1</div>
-<p>Visits on this browser.</p>
-</div>
-<div class="card">
-<h3>💾 Data Backup</h3>
-<p>Export your saved NIKXO data.</p>
-<button onclick="exportData()">Download Backup</button>
-<input type="file" id="backupFile" accept=".json">
-<button onclick="importData()">Restore Backup</button>
-</div>
-</div>
-</section>
-
+<!-- TOOLS -->
 <section class="section" id="tools">
-<h2>🛠️ Smart Digital Tools</h2>
-<p class="subtitle">Everyday tools in one place.</p>
+<h2>🛠️ All-in-One Tools</h2>
+<p class="desc">Useful everyday calculators and digital utilities.</p>
 <div class="grid">
 
-<div class="card">
-<h3>🧮 Calculator</h3>
-<input id="calcInput" placeholder="Example: 25*4+10">
-<button onclick="calculate()">Calculate</button>
-<div id="calcResult" class="result"></div>
+<div class="card"><div class="icon">🧮</div><h3>Calculator</h3>
+<input id="calcA" type="number" placeholder="First number">
+<select id="calcOp"><option value="+">Addition +</option><option value="-">Subtraction -</option><option value="*">Multiply ×</option><option value="/">Divide ÷</option></select>
+<input id="calcB" type="number" placeholder="Second number">
+<button onclick="calculate()">Calculate</button><div class="output" id="calcOut"></div>
 </div>
 
-<div class="card">
-<h3>📈 Percentage Calculator</h3>
+<div class="card"><div class="icon">📊</div><h3>Percentage Calculator</h3>
 <input id="percentA" type="number" placeholder="Percentage">
 <input id="percentB" type="number" placeholder="Number">
-<button onclick="percentage()">Calculate</button>
-<div id="percentResult" class="result"></div>
+<button onclick="percentage()">Calculate</button><div class="output" id="percentOut"></div>
 </div>
 
-<div class="card">
-<h3>📊 Average Calculator</h3>
-<input id="averageInput" placeholder="Enter numbers: 10,20,30">
-<button onclick="averageCalc()">Find Average</button>
-<div id="averageResult" class="result"></div>
+<div class="card"><div class="icon">📈</div><h3>Average Calculator</h3>
+<input id="avgInput" placeholder="Numbers separated by commas">
+<button onclick="average()">Calculate Average</button><div class="output" id="avgOut"></div>
 </div>
 
-<div class="card">
-<h3>🔢 Multiplication Table</h3>
-<input id="tableNumber" type="number" placeholder="Enter number">
-<button onclick="makeTable()">Generate</button>
-<div id="tableResult" class="result"></div>
+<div class="card"><div class="icon">✖️</div><h3>Multiplication Table</h3>
+<input id="tableNum" type="number" placeholder="Enter a number">
+<button onclick="table()">Generate Table</button><div class="output" id="tableOut"></div>
 </div>
 
-<div class="card">
-<h3>🔐 Password Strength Checker</h3>
-<input id="passwordCheck" type="password" placeholder="Enter a sample password">
-<button onclick="checkPassword()">Check Strength</button>
-<div id="passwordResult" class="result"></div>
+<div class="card"><div class="icon">🔐</div><h3>Password Generator</h3>
+<input id="passLength" type="number" min="8" max="40" value="16" placeholder="Length">
+<button onclick="passwordGen()">Generate Password</button>
+<div class="output" id="passOut"></div>
+<button class="alt" onclick="copyText($('passOut').textContent)">Copy</button>
 </div>
 
-<div class="card">
-<h3>🎲 Password Generator</h3>
-<input id="passLength" type="number" value="16" min="8" max="64">
-<button onclick="generatePassword()">Generate Password</button>
-<div id="generatedPass" class="result"></div>
+<div class="card"><div class="icon">🔎</div><h3>Password Strength Checker</h3>
+<input id="strengthInput" type="password" placeholder="Check a password">
+<button onclick="strength()">Check Strength</button><div class="output" id="strengthOut"></div>
 </div>
 
-<div class="card">
-<h3>📅 Age Calculator</h3>
+<div class="card"><div class="icon">🎂</div><h3>Age Calculator</h3>
 <input id="birthDate" type="date">
-<button onclick="ageCalc()">Calculate Age</button>
-<div id="ageResult" class="result"></div>
+<button onclick="ageCalc()">Calculate Age</button><div class="output" id="ageOut"></div>
 </div>
 
-<div class="card">
-<h3>📆 Date Difference</h3>
-<input id="dateOne" type="date">
-<input id="dateTwo" type="date">
-<button onclick="dateDiff()">Calculate Difference</button>
-<div id="dateResult" class="result"></div>
+<div class="card"><div class="icon">📅</div><h3>Date Difference</h3>
+<input id="dateOne" type="date"><input id="dateTwo" type="date">
+<button onclick="dateDiff()">Calculate Difference</button><div class="output" id="dateOut"></div>
 </div>
 
-<div class="card">
-<h3>💳 EMI Calculator</h3>
-<input id="loanAmount" type="number" placeholder="Loan amount">
-<input id="loanRate" type="number" placeholder="Annual interest %">
-<input id="loanMonths" type="number" placeholder="Months">
-<button onclick="emiCalc()">Calculate EMI</button>
-<div id="emiResult" class="result"></div>
+<div class="card"><div class="icon">💰</div><h3>EMI Calculator</h3>
+<input id="emiAmount" type="number" placeholder="Loan amount">
+<input id="emiRate" type="number" placeholder="Annual interest rate %">
+<input id="emiMonths" type="number" placeholder="Months">
+<button onclick="emiCalc()">Calculate EMI</button><div class="output" id="emiOut"></div>
 </div>
 
-<div class="card">
-<h3>🔤 Word Counter</h3>
-<textarea id="wordInput" placeholder="Write your text..." oninput="wordCount()"></textarea>
-<div id="wordResult" class="result">Words: 0 | Characters: 0</div>
+<div class="card"><div class="icon">📝</div><h3>Word Counter</h3>
+<textarea id="wordInput" oninput="wordCount()" placeholder="Type your text..."></textarea>
+<div class="output" id="wordOut">Words: 0 | Characters: 0</div>
 </div>
 
-<div class="card">
-<h3>🔠 Text Case Converter</h3>
-<textarea id="caseInput" placeholder="Enter text..."></textarea>
+<div class="card"><div class="icon">🔠</div><h3>Case Converter</h3>
+<textarea id="caseInput" placeholder="Enter text"></textarea>
 <button onclick="convertCase('upper')">UPPERCASE</button>
-<button onclick="convertCase('lower')">lowercase</button>
-<button onclick="convertCase('title')">Title Case</button>
+<button class="alt" onclick="convertCase('lower')">lowercase</button>
+<button class="green" onclick="convertCase('title')">Title Case</button>
+<div class="output" id="caseOut"></div>
 </div>
 
-<div class="card">
-<h3>🔄 Unit Converter</h3>
-<input id="unitValue" type="number" placeholder="Enter value">
-<select id="unitType">
-<option value="km">Kilometres to Miles</option>
-<option value="mile">Miles to Kilometres</option>
-<option value="kg">Kilograms to Pounds</option>
-<option value="lb">Pounds to Kilograms</option>
-<option value="cm">Centimetres to Inches</option>
-<option value="inch">Inches to Centimetres</option>
-</select>
-<button onclick="convertUnit()">Convert</button>
-<div id="unitResult" class="result"></div>
+<div class="card"><div class="icon">📏</div><h3>Unit Converter</h3>
+<input id="unitValue" type="number" placeholder="Value">
+<select id="unitType"><option value="km">Kilometres to Miles</option><option value="mile">Miles to Kilometres</option><option value="kg">Kilograms to Pounds</option><option value="lb">Pounds to Kilograms</option><option value="cm">Centimetres to Inches</option><option value="inch">Inches to Centimetres</option></select>
+<button onclick="unitConvert()">Convert</button><div class="output" id="unitOut"></div>
 </div>
 
-<div class="card">
-<h3>🕒 Stopwatch</h3>
-<div class="stat" id="stopwatch">00:00:00</div>
-<button onclick="startStopwatch()">Start</button>
-<button onclick="stopStopwatch()">Stop</button>
-<button onclick="resetStopwatch()">Reset</button>
+<div class="card"><div class="icon">🎨</div><h3>Colour Picker</h3>
+<input type="color" id="colorInput" value="#00e5ff" oninput="colorShow()">
+<div class="output" id="colorOut">#00e5ff</div>
 </div>
 
-<div class="card">
-<h3>⏱️ Focus Timer</h3>
-<input id="timerMinutes" type="number" value="25">
-<div class="stat" id="timerDisplay">25:00</div>
-<button onclick="startTimer()">Start</button>
-<button onclick="stopTimer()">Pause</button>
-<button onclick="resetTimer()">Reset</button>
+<div class="card"><div class="icon">⏱️</div><h3>Stopwatch</h3>
+<div class="output" id="stopDisplay">00:00:00</div>
+<button onclick="stopStart()">Start</button><button class="alt" onclick="stopPause()">Pause</button><button class="pink" onclick="stopReset()">Reset</button>
 </div>
 
-<div class="card">
-<h3>📖 Random Name Picker</h3>
-<textarea id="namesInput" placeholder="Enter names, one per line"></textarea>
-<button onclick="pickName()">Pick Name</button>
-<div id="nameResult" class="result"></div>
+<div class="card"><div class="icon">⏳</div><h3>Focus Timer</h3>
+<div class="output" id="focusDisplay" style="font-size:25px">25:00</div>
+<button onclick="focusStart()">Start</button><button class="alt" onclick="focusPause()">Pause</button><button class="pink" onclick="focusReset()">Reset</button>
 </div>
 
-<div class="card">
-<h3>🎨 Color Picker</h3>
-<input type="color" id="colorPicker" value="#00d9ff">
-<div id="colorResult" class="result">#00d9ff</div>
-<button onclick="copyText(document.getElementById('colorPicker').value)">Copy Color</button>
-</div>
-
-<div class="card">
-<h3>📄 Text to PDF</h3>
-<textarea id="pdfText" placeholder="Write text to print or save as PDF"></textarea>
-<button onclick="makePDF()">Print / Save as PDF</button>
-<p class="small">Choose Save as PDF in your browser's print options.</p>
-</div>
-
-<div class="card">
-<h3>🖼️ Image Compressor</h3>
-<input type="file" id="imageFile" accept="image/*">
-<select id="imageQuality"><option value=".7">Medium</option><option value=".4">High compression</option><option value=".9">High quality</option></select>
-<button onclick="compressImage()">Compress Image</button>
-<div id="imageResult" class="result"></div>
-</div>
-
-<div class="card">
-<h3>🔖 Bookmark Manager</h3>
+<div class="card"><div class="icon">🔖</div><h3>Bookmark Manager</h3>
 <input id="bookmarkName" placeholder="Website name">
 <input id="bookmarkUrl" placeholder="https://example.com">
-<button onclick="addBookmark()">Save Bookmark</button>
-<div id="bookmarkList"></div>
+<button onclick="addBookmark()">Save Bookmark</button><div class="output" id="bookmarkList"></div>
 </div>
 
-<div class="card">
-<h3>📚 Attendance Calculator</h3>
-<input id="totalClasses" type="number" placeholder="Total classes">
-<input id="attendedClasses" type="number" placeholder="Attended classes">
-<button onclick="attendanceCalc()">Calculate</button>
-<div id="attendanceResult" class="result"></div>
+<div class="card"><div class="icon">📊</div><h3>Attendance Calculator</h3>
+<input id="attTotal" type="number" placeholder="Total classes">
+<input id="attPresent" type="number" placeholder="Classes attended">
+<button onclick="attendance()">Calculate</button><div class="output" id="attOut"></div>
 </div>
 
-<div class="card">
-<h3>📋 Formula Library</h3>
-<select id="formulaSelect">
-<option value="area">Rectangle Area</option>
-<option value="triangle">Triangle Area</option>
-<option value="speed">Speed</option>
-<option value="interest">Simple Interest</option>
-<option value="circle">Circle Area</option>
-</select>
-<div id="formulaInfo" class="result">Choose a formula to see its explanation.</div>
-<button onclick="showFormula()">Show Formula</button>
+<div class="card"><div class="icon">📚</div><h3>Formula Library</h3>
+<select id="formulaType"><option value="math">Maths</option><option value="physics">Physics</option><option value="geometry">Geometry</option></select>
+<button onclick="formula()">Show Formulas</button><div class="output" id="formulaOut"></div>
 </div>
 
-<div class="card">
-<h3>🌐 Internet Speed Test</h3>
-<p>Checks download time for a small test file. Results depend on your connection and server.</p>
-<button onclick="speedTest()">Run Test</button>
-<div id="speedResult" class="result"></div>
+<div class="card"><div class="icon">🌍</div><h3>Currency Converter</h3>
+<input id="currencyAmount" type="number" placeholder="Amount in INR">
+<select id="currencyType"><option value="usd">INR to USD (approx.)</option><option value="eur">INR to EUR (approx.)</option><option value="gbp">INR to GBP (approx.)</option></select>
+<button onclick="currency()">Convert</button><div class="output" id="currencyOut"></div>
+<p class="small">Illustrative rates only, not live exchange rates.</p>
 </div>
 
-<div class="card">
-<h3>💱 Currency Converter</h3>
-<p class="small">Uses a live public exchange-rate service. Internet required.</p>
-<input id="currencyAmount" type="number" value="1">
-<select id="currencyFrom"><option>USD</option><option>INR</option><option>EUR</option><option>GBP</option></select>
-<select id="currencyTo"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select>
-<button onclick="currencyConvert()">Convert</button>
-<div id="currencyResult" class="result"></div>
+<div class="card"><div class="icon">📷</div><h3>QR Code Generator</h3>
+<input id="qrInput" placeholder="Public link or text">
+<button onclick="qrGenerate()">Generate QR</button><div class="preview" id="qrOut"></div>
+<p class="small">External service required. Do not enter private information.</p>
+</div>
+
+<div class="card"><div class="icon">🖼️</div><h3>Image Compressor</h3>
+<input type="file" id="imageFile" accept="image/*">
+<button onclick="compressImage()">Compress Image</button><div class="output" id="imageOut"></div>
+</div>
+
+<div class="card"><div class="icon">🖨️</div><h3>Print / Save PDF</h3>
+<p>Print this page or choose Save as PDF in your browser.</p>
+<button onclick="window.print()">Print / Save PDF</button>
 </div>
 
 </div>
 </section>
 
+<!-- STUDY -->
 <section class="section" id="study">
-<h2>📚 Study & Knowledge Zone</h2>
-<p class="subtitle">Practice, revise and improve your knowledge.</p>
+<h2>🎓 Study & Quiz Zone</h2>
+<p class="desc">GK, GS, Maths, Reasoning, vocabulary and revision practice.</p>
 <div class="grid">
 
-<div class="card">
-<h3>🧠 GK Daily Challenge</h3>
-<p>Which is the largest planet in our solar system?</p>
-<button onclick="answer('gk','Jupiter','gkResult')">Jupiter</button>
-<button onclick="answer('gk','Mars','gkResult')">Mars</button>
-<button onclick="answer('gk','Earth','gkResult')">Earth</button>
-<div id="gkResult" class="result"></div>
+<div class="card"><div class="icon">🌍</div><h3>GK Quiz</h3>
+<div id="gkQuestion">Start your GK quiz.</div>
+<div id="gkOptions"></div><div class="output" id="gkResult"></div>
+<button onclick="startQuiz('gk')">New GK Question</button>
 </div>
 
-<div class="card">
-<h3>🌍 GS Challenge</h3>
-<p>Which gas do plants absorb during photosynthesis?</p>
-<button onclick="answer('gs','Carbon dioxide','gsResult')">Carbon dioxide</button>
-<button onclick="answer('gs','Oxygen','gsResult')">Oxygen</button>
-<button onclick="answer('gs','Nitrogen','gsResult')">Nitrogen</button>
-<div id="gsResult" class="result"></div>
+<div class="card"><div class="icon">🏛️</div><h3>GS Quiz</h3>
+<div id="gsQuestion">Start your GS quiz.</div>
+<div id="gsOptions"></div><div class="output" id="gsResult"></div>
+<button onclick="startQuiz('gs')">New GS Question</button>
 </div>
 
-<div class="card">
-<h3>➗ Maths Challenge</h3>
-<p>What is 15 × 12?</p>
-<button onclick="answer('math','180','mathResult')">180</button>
-<button onclick="answer('math','160','mathResult')">160</button>
-<button onclick="answer('math','200','mathResult')">200</button>
-<div id="mathResult" class="result"></div>
+<div class="card"><div class="icon">➗</div><h3>Maths Quiz</h3>
+<div id="mathQuestion">Start your Maths quiz.</div>
+<div id="mathOptions"></div><div class="output" id="mathResult"></div>
+<button onclick="startQuiz('math')">New Maths Question</button>
 </div>
 
-<div class="card">
-<h3>🧩 Reasoning Challenge</h3>
-<p>Find the next number: 2, 4, 8, 16, ?</p>
-<button onclick="answer('reason','32','reasonResult')">32</button>
-<button onclick="answer('reason','24','reasonResult')">24</button>
-<button onclick="answer('reason','30','reasonResult')">30</button>
-<div id="reasonResult" class="result"></div>
+<div class="card"><div class="icon">🧩</div><h3>Reasoning Quiz</h3>
+<div id="reasonQuestion">Start your Reasoning quiz.</div>
+<div id="reasonOptions"></div><div class="output" id="reasonResult"></div>
+<button onclick="startQuiz('reason')">New Reasoning Question</button>
 </div>
 
-<div class="card">
-<h3>📖 Vocabulary Builder</h3>
-<p>Choose the correct meaning of "Brave".</p>
-<button onclick="answer('vocab','Courageous','vocabResult')">Courageous</button>
-<button onclick="answer('vocab','Lazy','vocabResult')">Lazy</button>
-<button onclick="answer('vocab','Weak','vocabResult')">Weak</button>
-<div id="vocabResult" class="result"></div>
+<div class="card"><div class="icon">📖</div><h3>Vocabulary Builder</h3>
+<button onclick="vocabulary()">New Word</button><div class="output" id="vocabOut"></div>
 </div>
 
-<div class="card">
-<h3>🃏 Flashcard Maker</h3>
-<input id="flashQ" placeholder="Question / Word">
-<input id="flashA" placeholder="Answer / Meaning">
-<button onclick="addFlash()">Save Flashcard</button>
-<button onclick="showFlash()">Show Random Card</button>
-<div id="flashResult" class="result"></div>
+<div class="card"><div class="icon">🧠</div><h3>Flashcards</h3>
+<input id="flashQ" placeholder="Question">
+<input id="flashA" placeholder="Answer">
+<button onclick="addFlash()">Add Flashcard</button>
+<button class="alt" onclick="showFlash()">Show Random Card</button>
+<div class="output" id="flashOut"></div>
 </div>
 
-<div class="card">
-<h3>📝 Custom Quiz Creator</h3>
-<input id="customQ" placeholder="Your question">
+<div class="card"><div class="icon">📝</div><h3>Custom Quiz Maker</h3>
+<input id="customQ" placeholder="Question">
 <input id="customA" placeholder="Correct answer">
-<button onclick="saveQuiz()">Save Question</button>
-<div id="customQuizList" class="result"></div>
+<button onclick="addCustom()">Save Question</button>
+<button class="alt" onclick="showCustom()">Practice Question</button>
+<div class="output" id="customOut"></div>
 </div>
 
-<div class="card">
-<h3>📅 Exam Countdown</h3>
-<input id="examDate" type="date">
-<button onclick="examCountdown()">Calculate Days Left</button>
-<div id="examResult" class="result"></div>
+<div class="card"><div class="icon">📆</div><h3>Exam Countdown</h3>
+<input type="date" id="examDate">
+<button onclick="examCountdown()">Calculate Days</button>
+<div class="output" id="examOut"></div>
 </div>
 
-<div class="card">
-<h3>📆 Study Planner</h3>
+<div class="card"><div class="icon">📚</div><h3>Study Planner</h3>
 <input id="studySubject" placeholder="Subject">
-<input id="studyTime" type="time">
-<button onclick="addStudy()">Add Study Session</button>
-<div id="studyList" class="result"></div>
+<input id="studyTime" placeholder="Study duration">
+<button onclick="addStudy()">Add Study Plan</button>
+<div class="output" id="studyList"></div>
 </div>
 
-<div class="card">
-<h3>🔔 Revision Reminder</h3>
-<input id="revisionText" placeholder="What should you revise?">
-<input id="revisionDate" type="date">
-<button onclick="addRevision()">Save Reminder</button>
-<div id="revisionList" class="result"></div>
+<div class="card"><div class="icon">🌐</div><h3>English Practice</h3>
+<button onclick="englishPractice()">Get Practice Sentence</button>
+<div class="output" id="englishOut"></div>
 </div>
 
-<div class="card">
-<h3>📰 Current Affairs</h3>
-<p>Use a trusted news source to read current events. This website does not automatically verify live news.</p>
-<a href="https://www.pib.gov.in/" target="_blank" rel="noopener">Press Information Bureau ↗</a>
-</div>
-
-<div class="card">
-<h3>📘 English Practice</h3>
-<p>Write a sentence using a new English word every day.</p>
-<textarea id="englishPractice" placeholder="Write your sentence..."></textarea>
-<button onclick="saveText('englishPractice','nikxo_english')">Save Practice</button>
+<div class="card"><div class="icon">📰</div><h3>Current Affairs</h3>
+<p>Visit a reliable current-affairs source for updated information.</p>
+<a href="https://pib.gov.in/" target="_blank" rel="noopener"><button>Open PIB</button></a>
 </div>
 
 </div>
 </section>
 
+<!-- GAMES -->
 <section class="section" id="games">
-<h2>🎮 Gaming Universe</h2>
-<p class="subtitle">Browser games. No installation required.</p>
+<h2>🎮 Offline Games Zone</h2>
+<p class="desc">Simple browser games. No account required.</p>
 <div class="grid">
 
-<div class="card">
-<h3>🎲 Number Guess</h3>
+<div class="card"><div class="icon">🔢</div><h3>Number Guess</h3>
 <p>Guess a number between 1 and 100.</p>
-<input id="guessInput" type="number">
-<button onclick="guessNumber()">Guess</button>
-<button onclick="resetGuess()">New Game</button>
-<div id="guessResult" class="result"></div>
+<input id="guessInput" type="number" placeholder="Your guess">
+<button onclick="guessNumber()">Check</button><button class="alt" onclick="newGuess()">New Game</button>
+<div class="output" id="guessOut"></div>
 </div>
 
-<div class="card">
-<h3>✊ Rock Paper Scissors</h3>
-<button onclick="rps('Rock')">Rock</button>
-<button onclick="rps('Paper')">Paper</button>
-<button onclick="rps('Scissors')">Scissors</button>
-<div id="rpsResult" class="result"></div>
+<div class="card"><div class="icon">✊</div><h3>Rock Paper Scissors</h3>
+<button onclick="rps('Rock')">Rock</button><button onclick="rps('Paper')">Paper</button><button onclick="rps('Scissors')">Scissors</button>
+<div class="output" id="rpsOut"></div>
 </div>
 
-<div class="card">
-<h3>🧠 Memory Match</h3>
-<div id="memoryBoard" class="grid"></div>
-<button onclick="newMemory()">New Game</button>
+<div class="card"><div class="icon">⭕</div><h3>Tic Tac Toe</h3>
+<div id="ticBoard" style="display:grid;grid-template-columns:repeat(3,65px);gap:5px"></div>
+<div class="output" id="ticResult"></div><button onclick="resetTic()">Restart</button>
 </div>
 
-<div class="card">
-<h3>❌ Tic Tac Toe</h3>
-<div id="ticBoard" class="grid"></div>
-<button onclick="newTic()">Restart</button>
-<div id="ticResult" class="result"></div>
+<div class="card"><div class="icon">🧠</div><h3>Memory Match</h3>
+<div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px"></div>
+<div class="output" id="memoryResult"></div><button onclick="memoryStart()">New Game</button>
 </div>
 
-<div class="card">
-<h3>⚡ Reaction Test</h3>
-<p id="reactionText">Press start and wait for green.</p>
-<button id="reactionButton" onclick="reactionStart()">Start</button>
+<div class="card"><div class="icon">⚡</div><h3>Reaction Test</h3>
+<p>Wait for the box to turn green, then click it.</p>
+<button id="reactionButton" class="dark" onclick="reactionClick()">Start Test</button>
+<div class="output" id="reactionOut"></div>
 </div>
 
-<div class="card">
-<h3>🔢 Quick Maths</h3>
-<div id="mathQuestion" class="stat">Press Start</div>
-<input id="mathAnswer" type="number" placeholder="Your answer">
-<button onclick="mathGame()">Start / Check</button>
-<div id="mathGameResult" class="result"></div>
+<div class="card"><div class="icon">➕</div><h3>Quick Maths</h3>
+<button onclick="quickMath()">New Question</button>
+<div class="output" id="quickQ"></div>
+<input id="quickAnswer" type="number" placeholder="Answer">
+<button onclick="checkQuick()">Check</button><div class="output" id="quickOut"></div>
 </div>
 
-<div class="card">
-<h3>🐍 Snake Game</h3>
-<canvas id="snakeCanvas" width="300" height="300"></canvas>
+<div class="card"><div class="icon">🔤</div><h3>Word Scramble</h3>
+<button onclick="newScramble()">New Word</button>
+<div class="output" id="scrambleQ"></div>
+<input id="scrambleAnswer" placeholder="Your answer">
+<button onclick="checkScramble()">Check</button><div class="output" id="scrambleOut"></div>
+</div>
+
+<div class="card"><div class="icon">🐍</div><h3>Snake Game</h3>
+<canvas id="snakeCanvas" width="300" height="300" style="background:#050a13;max-width:100%;border:1px solid #34415e"></canvas>
+<p>Use arrow keys or on-screen controls.</p>
 <div>
-<button onclick="snakeStart()">Start</button>
-<button onclick="snakeDirection('up')">↑</button>
-<button onclick="snakeDirection('left')">←</button>
-<button onclick="snakeDirection('down')">↓</button>
-<button onclick="snakeDirection('right')">→</button>
+<button onclick="snakeDirection('up')">⬆️</button><br>
+<button onclick="snakeDirection('left')">⬅️</button>
+<button onclick="snakeDirection('down')">⬇️</button>
+<button onclick="snakeDirection('right')">➡️</button>
 </div>
-<p class="small">Use arrow keys on a computer.</p>
-</div>
-
-<div class="card">
-<h3>🔤 Word Scramble</h3>
-<div id="scrambleWord" class="stat">Press Start</div>
-<input id="scrambleInput" placeholder="Guess the word">
-<button onclick="scrambleGame()">Start / Check</button>
-<div id="scrambleResult" class="result"></div>
+<button onclick="snakeStart()">Start / Restart</button>
+<div class="output" id="snakeScore">Score: 0</div>
 </div>
 
-<div class="card">
-<h3>🔢 Sudoku</h3>
-<p>Try filling a small 4×4 Sudoku puzzle.</p>
-<div id="sudokuBoard" class="grid"></div>
-<button onclick="newSudoku()">New Puzzle</button>
-<div id="sudokuResult" class="result"></div>
+<div class="card"><div class="icon">🔢</div><h3>Sudoku Mini</h3>
+<p>Fill the empty cells. This is a simple practice grid.</p>
+<div id="sudokuBoard" style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px"></div>
+<button onclick="checkSudoku()">Check Grid</button><button class="alt" onclick="newSudoku()">New Grid</button>
+<div class="output" id="sudokuOut"></div>
 </div>
 
 </div>
 </section>
 
-<section class="section" id="developer">
-<h2>💻 Developer & Coding Zone</h2>
-<p class="subtitle">Practice coding and create small projects.</p>
+<!-- CREATOR -->
+<section class="section" id="creator">
+<h2>✨ V13 GEN-Z Creator Studio</h2>
+<p class="desc">Create profile ideas, captions, digital cards and content plans.</p>
 <div class="grid">
-<div class="card">
-<h3>🧑‍💻 HTML Editor</h3>
-<textarea id="htmlCode"><h1>Hello Nikhil!</h1><p>My first webpage.</p></textarea>
-</div>
-<div class="card">
-<h3>🎨 CSS Editor</h3>
-<textarea id="cssCode">body{font-family:Arial;background:#101827;color:#00d9ff;text-align:center;padding:30px}</textarea>
-</div>
-<div class="card">
-<h3>⚙️ JavaScript Editor</h3>
-<textarea id="jsCode">console.log("Hello World!");</textarea>
-</div>
-</div>
-<div class="card tool">
-<button onclick="runCode()">▶ Run Code Preview</button>
-<button onclick="saveCode()">Save Code</button>
-<iframe id="codePreview" title="Code preview" sandbox="allow-scripts" style="width:100%;height:300px;background:white;border-radius:10px;margin-top:15px"></iframe>
-<div id="codeResult" class="result"></div>
+
+<div class="card"><div class="icon">✍️</div><h3>Bio Generator</h3>
+<input id="bioName" placeholder="Your name">
+<select id="bioType"><option value="creator">Creator</option><option value="student">Student</option><option value="tech">Tech Lover</option><option value="simple">Simple</option></select>
+<button onclick="makeBio()">Generate Bio</button><div class="output" id="bioOut"></div>
+<button class="alt" onclick="copyText($('bioOut').textContent)">Copy</button>
 </div>
 
-<div class="grid tool">
-<div class="card">
-<h3>🧾 JSON Formatter</h3>
-<textarea id="jsonInput" placeholder='{"name":"Nikhil"}'></textarea>
-<button onclick="formatJSON()">Format JSON</button>
-<div id="jsonResult" class="result"></div>
+<div class="card"><div class="icon">📸</div><h3>Caption Generator</h3>
+<select id="captionType"><option value="attitude">Confident</option><option value="motivation">Motivation</option><option value="friendship">Friendship</option><option value="nature">Nature</option><option value="tech">Technology</option></select>
+<button onclick="makeCaption()">Generate Caption</button><div class="output" id="captionOut"></div>
 </div>
-<div class="card">
-<h3>🔐 Base64 Encoder / Decoder</h3>
-<textarea id="baseInput" placeholder="Enter text"></textarea>
-<button onclick="baseConvert('encode')">Encode</button>
-<button onclick="baseConvert('decode')">Decode</button>
-<div id="baseResult" class="result"></div>
+
+<div class="card"><div class="icon">#️⃣</div><h3>Hashtag Generator</h3>
+<input id="hashInput" placeholder="coding, study, technology">
+<button onclick="makeHashtags()">Generate</button><div class="output" id="hashOut"></div>
+<button class="alt" onclick="copyText($('hashOut').textContent)">Copy</button>
 </div>
-<div class="card">
-<h3>🎨 HTML Color Codes</h3>
-<input type="color" id="devColor" value="#9b5cff">
-<button onclick="showDevColor()">Get Color Code</button>
-<div id="devColorResult" class="result"></div>
+
+<div class="card"><div class="icon">🪪</div><h3>Username Generator</h3>
+<input id="usernameInput" placeholder="Enter a name or keyword">
+<button onclick="makeUsername()">Generate Ideas</button><div class="output" id="usernameOut"></div>
 </div>
-<div class="card">
-<h3>💾 Code Snippet Saver</h3>
-<input id="snippetName" placeholder="Snippet name">
-<textarea id="snippetCode" placeholder="Paste your code"></textarea>
-<button onclick="saveSnippet()">Save Snippet</button>
-<div id="snippetList" class="result"></div>
+
+<div class="card"><div class="icon">💼</div><h3>Portfolio Maker</h3>
+<input id="portfolioName" placeholder="Your name">
+<input id="portfolioSkills" placeholder="Your skills">
+<textarea id="portfolioAbout" placeholder="About you"></textarea>
+<button onclick="makePortfolio()">Create Portfolio</button><div class="preview" id="portfolioOut"></div>
 </div>
-<div class="card">
-<h3>🚀 Project Ideas</h3>
-<button onclick="projectIdea()">Generate Project Idea</button>
-<div id="ideaResult" class="result"></div>
+
+<div class="card"><div class="icon">🪪</div><h3>Digital Visiting Card</h3>
+<input id="digitalName" placeholder="Name">
+<input id="digitalRole" placeholder="Role">
+<input id="digitalLink" placeholder="Public website link">
+<button onclick="makeDigitalCard()">Create Card</button><div class="preview" id="digitalCardOut"></div>
 </div>
-<div class="card">
-<h3>📘 Coding Lessons</h3>
-<select id="lessonSelect">
-<option value="html">HTML Basics</option>
-<option value="css">CSS Basics</option>
-<option value="js">JavaScript Basics</option>
-</select>
-<button onclick="showLesson()">Learn</button>
-<div id="lessonResult" class="result"></div>
+
+<div class="card"><div class="icon">💡</div><h3>Content Idea Generator</h3>
+<select id="contentType"><option>Technology</option><option>Education</option><option>Entertainment</option><option>Motivation</option></select>
+<button onclick="makeContentIdea()">Generate Idea</button><div class="output" id="contentIdeaOut"></div>
 </div>
+
+<div class="card"><div class="icon">🤔</div><h3>Would You Rather?</h3>
+<button onclick="rather()">New Question</button><div class="output" id="ratherOut"></div>
+</div>
+
+<div class="card"><div class="icon">🎭</div><h3>Safe Truth or Dare</h3>
+<button onclick="truthDare('truth')">Truth</button><button class="pink" onclick="truthDare('dare')">Dare</button>
+<div class="output" id="truthDareOut"></div>
+</div>
+
+<div class="card"><div class="icon">🧩</div><h3>Text Summarizer</h3>
+<textarea id="summaryInput" placeholder="Paste text here"></textarea>
+<button onclick="summarize()">Summarize</button><div class="output" id="summaryOut"></div>
+</div>
+
+<div class="card"><div class="icon">📄</div><h3>Resume Builder</h3>
+<input id="resumeName" placeholder="Name">
+<input id="resumeEducation" placeholder="Education">
+<input id="resumeSkills" placeholder="Skills">
+<textarea id="resumeObjective" placeholder="Career objective"></textarea>
+<button onclick="makeResume()">Build Resume Text</button><div class="output" id="resumeOut"></div>
+<button class="alt" onclick="copyText($('resumeOut').textContent)">Copy Resume</button>
+</div>
+
+<div class="card"><div class="icon">📅</div><h3>Content Calendar</h3>
+<input id="contentDate" type="date">
+<input id="contentTitle" placeholder="Post idea">
+<button onclick="saveContentPlan()">Save Plan</button><div class="output" id="contentPlanList"></div>
+</div>
+
+<div class="card"><div class="icon">🎨</div><h3>Emoji Translator</h3>
+<textarea id="emojiInput" placeholder="I love music and coffee"></textarea>
+<button onclick="emojiConvert()">Translate</button><div class="output" id="emojiOut"></div>
+</div>
+
+<div class="card"><div class="icon">🎯</div><h3>Random Positive Challenge</h3>
+<button onclick="challenge()">Give Challenge</button><div class="output" id="challengeOut"></div>
+</div>
+
 </div>
 </section>
 
+<!-- CYBER SAFETY -->
 <section class="section" id="cyber">
-<h2>🛡️ Cyber Safety Learning Center</h2>
-<p class="subtitle">Learn how to protect your accounts and personal information.</p>
+<h2>🛡️ Cyber Safety Center</h2>
+<p class="desc">Learn to protect your accounts, privacy and devices.</p>
 <div class="grid">
-<div class="card">
-<h3>🎣 Phishing Awareness</h3>
-<p>Phishing messages often create urgency, use suspicious links or ask for passwords and OTPs.</p>
-<button onclick="showCyber('phishing')">Learn More</button>
-<div id="phishing" class="result"></div>
-</div>
-<div class="card">
-<h3>🚨 Scam Awareness</h3>
-<p>Be careful with unexpected prizes, payment requests and impersonation messages.</p>
-<button onclick="showCyber('scam')">Learn More</button>
-<div id="scam" class="result"></div>
-</div>
-<div class="card">
-<h3>🔒 Privacy Checklist</h3>
-<p>Check your basic account safety habits.</p>
-<button onclick="showCyber('privacy')">Open Checklist</button>
-<div id="privacy" class="result"></div>
-</div>
-<div class="card">
-<h3>🔑 Two-Factor Authentication</h3>
-<p>Learn how an additional verification step can protect accounts.</p>
-<button onclick="showCyber('twofa')">Learn More</button>
-<div id="twofa" class="result"></div>
-</div>
-<div class="card">
-<h3>🌐 Safe Browsing Guide</h3>
-<p>Use updated software, trusted websites and strong unique passwords.</p>
-<button onclick="showCyber('browsing')">Open Guide</button>
-<div id="browsing" class="result"></div>
-</div>
-<div class="card">
-<h3>🧪 Cyber Safety Quiz</h3>
-<p>Should you share an OTP with someone who calls claiming to be support?</p>
-<button onclick="answer('cyber','No','cyberResult')">No</button>
-<button onclick="answer('cyber','Yes','cyberResult')">Yes</button>
-<div id="cyberResult" class="result"></div>
-</div>
+ <div class="card"><div class="icon">🎣</div><h3>Phishing Awareness</h3>
+  <p>Be careful with unexpected messages, urgent warnings and suspicious links.</p>
+  <span class="tag">Check sender</span><span class="tag">Verify URL</span><span class="tag">Don't share OTP</span>
+ </div>
+ <div class="card"><div class="icon">🔐</div><h3>Account Security Checklist</h3>
+  <p>Use unique passwords, enable two-step verification and review logged-in devices.</p>
+  <label><input type="checkbox" style="width:auto"> Unique password</label><br>
+  <label><input type="checkbox" style="width:auto"> Two-step verification</label><br>
+  <label><input type="checkbox" style="width:auto"> Recovery details updated</label><br>
+  <label><input type="checkbox" style="width:auto"> Login activity reviewed</label>
+ </div>
+ <div class="card"><div class="icon">📱</div><h3>Privacy Checklist</h3>
+  <p>Review app permissions, location sharing and public profile information.</p>
+  <label><input type="checkbox" style="width:auto"> Review app permissions</label><br>
+  <label><input type="checkbox" style="width:auto"> Limit public personal details</label><br>
+  <label><input type="checkbox" style="width:auto"> Review account privacy</label>
+ </div>
+ <div class="card"><div class="icon">🚨</div><h3>Online Scam Awareness</h3>
+  <p>Never trust guaranteed prizes, unexpected payment requests or pressure to act immediately.</p>
+  <span class="tag">Pause</span><span class="tag">Verify</span><span class="tag">Report</span>
+ </div>
+ <div class="card"><div class="icon">🌐</div><h3>Safe Browsing</h3>
+  <p>Keep your browser updated. Download apps from trusted stores and avoid unknown attachments.</p>
+ </div>
+ <div class="card"><div class="icon">🧠</div><h3>Cyber Safety Quiz</h3>
+  <p>Someone asks for your OTP. What should you do?</p>
+  <button onclick="cyberAnswer(false)">Share it</button>
+  <button class="green" onclick="cyberAnswer(true)">Never share it</button>
+  <div class="output" id="cyberQuizOut"></div>
+ </div>
 </div>
 </section>
 
-<section class="section" id="extras">
-<h2>🌟 Extra Productivity Features</h2>
+<!-- DEVELOPER -->
+<section class="section" id="developer">
+<h2>💻 Developer Studio</h2>
+<p class="desc">Beginner-friendly coding and formatting tools.</p>
 <div class="grid">
-<div class="card">
-<h3>📅 Smart Calendar</h3>
-<input id="calendarDate" type="date">
-<input id="calendarEvent" placeholder="Event or reminder">
-<button onclick="addCalendarEvent()">Add Event</button>
-<div id="calendarList" class="result"></div>
-</div>
-<div class="card">
-<h3>💰 Expense Tracker</h3>
-<input id="expenseName" placeholder="Expense name">
-<input id="expenseAmount" type="number" placeholder="Amount">
-<button onclick="addExpense()">Add Expense</button>
-<div id="expenseList" class="result"></div>
-</div>
-<div class="card">
-<h3>📷 QR Code Generator</h3>
-<input id="qrText" placeholder="Enter text or website URL">
-<button onclick="makeQR()">Generate QR</button>
-<div id="qrResult" class="result"></div>
-<p class="small">QR generation requires an internet connection.</p>
-</div>
-<div class="card">
-<h3>⏰ Alarm</h3>
-<input id="alarmTime" type="time">
-<button onclick="setAlarm()">Set Alarm</button>
-<button onclick="stopAlarm()">Stop Alarm</button>
-<div id="alarmResult" class="result"></div>
-</div>
-<div class="card">
-<h3>📈 Goal Tracker</h3>
-<input id="goalName" placeholder="Goal name">
-<input id="goalProgress" type="number" min="0" max="100" placeholder="Progress %">
-<button onclick="trackGoal()">Save Progress</button>
-<div id="goalTrackResult" class="result"></div>
-</div>
-<div class="card">
-<h3>🧮 Daily Brain Challenge</h3>
-<p>How many sides do 3 triangles have altogether?</p>
-<button onclick="answer('brain','9','brainResult')">9</button>
-<button onclick="answer('brain','6','brainResult')">6</button>
-<button onclick="answer('brain','12','brainResult')">12</button>
-<div id="brainResult" class="result"></div>
-</div>
-</div>
-</section>
-
-<section class="section" id="about">
-<h2>👨‍💻 About NIKXO</h2>
-<div class="card">
-<h3>NIKXO CYBER SHIELD V12</h3>
-<p>A learning and productivity project created to bring useful browser tools, educational resources, coding practice, mini-games and cyber safety awareness together.</p>
-<p><b>Created & Owned by Nikhil</b></p>
-<div class="tag">Learning</div><div class="tag">Productivity</div>
-<div class="tag">Coding</div><div class="tag">Cyber Safety</div>
-<div class="tag">Games</div>
+ <div class="card"><div class="icon">🌐</div><h3>HTML/CSS/JS Playground</h3>
+  <textarea id="codeEditor" style="min-height:160px" placeholder="Write HTML code here..."><h1>Hello NIKXO!</h1><p>My first webpage.</p></textarea>
+  <button onclick="runCode()">Run Preview</button>
+  <button class="alt" onclick="saveCode()">Save Code</button>
+  <iframe id="codeFrame" sandbox="allow-scripts" style="width:100%;height:180px;background:white;border:0;border-radius:9px;margin-top:10px"></iframe>
+ </div>
+ <div class="card"><div class="icon">📦</div><h3>JSON Formatter</h3>
+  <textarea id="jsonInput" placeholder='{"name":"NIKXO","version":13}'></textarea>
+  <button onclick="formatJSON()">Format JSON</button><div class="output" id="jsonOut"></div>
+ </div>
+ <div class="card"><div class="icon">🔡</div><h3>Base64 Encoder / Decoder</h3>
+  <textarea id="baseInput" placeholder="Enter text"></textarea>
+  <button onclick="base64('encode')">Encode</button><button class="alt" onclick="base64('decode')">Decode</button>
+  <div class="output" id="baseOut"></div>
+ </div>
+ <div class="card"><div class="icon">🎨</div><h3>HEX Colour Helper</h3>
+  <input id="hexInput" type="color" value="#00e5ff" oninput="hexShow()">
+  <div class="output" id="hexOut">#00e5ff</div>
+ </div>
+ <div class="card"><div class="icon">💡</div><h3>Project Ideas</h3>
+  <button onclick="devIdea()">Generate Project Idea</button><div class="output" id="devIdeaOut"></div>
+ </div>
+ <div class="card"><div class="icon">📘</div><h3>Coding Lessons</h3>
+  <select id="lessonSelect"><option value="html">HTML</option><option value="css">CSS</option><option value="js">JavaScript</option></select>
+  <button onclick="lesson()">Learn Basics</button><div class="output" id="lessonOut"></div>
+ </div>
 </div>
 </section>
 
 </main>
 
 <footer>
-<h3 class="gradient">NIKXO CYBER SHIELD</h3>
-<p>Created & Owned by Nikhil</p>
-<p>V12 • Learn • Create • Explore • Stay Safe</p>
-<p class="small">Personal data is stored locally in your browser. Clearing browser data may erase it.</p>
+ <div class="logo">NIKXO <span>CYBER SHIELD</span></div>
+ <p>V13 ULTIMATE EDITION</p>
+ <p>Created & Owned by Nikhil</p>
+ <p>© <span id="year"></span> NIKXO. All Rights Reserved.</p>
+ <p>Built for learning, creativity and digital productivity.</p>
 </footer>
 
+<div id="toast"></div>
+
 <script>
+"use strict";
 const $=id=>document.getElementById(id);
-const store=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function copyText(t){navigator.clipboard?.writeText(t).then(()=>alert("Copied!")).catch(()=>alert("Copy not available"))}
-function saveText(id,key){localStorage.setItem(key,$(id).value);alert("Saved!")}
-function loadText(id,key){$(id).value=localStorage.getItem(key)||""}
-function renderList(id,key,remove=true){
-let data=read(key);
-$(id).innerHTML=data.map((x,i)=>`<p>${safe(x)} ${remove?`<button onclick="removeItem('${key}',${i},'${id}')">×</button>`:""}</p>`).join("");
+const KEY="nikxo_";
+function get(k,d){try{let x=localStorage.getItem(KEY+k);return x===null?d:JSON.parse(x)}catch(e){return d}}
+function set(k,v){try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){notify("Storage unavailable.")}}
+function text(id){return $(id).value.trim()}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function notify(s){let t=$("toast");t.textContent=s;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2200)}
+function copyText(s){
+ if(!s){notify("Nothing to copy.");return}
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(()=>notify("Copied!")).catch(()=>fallbackCopy(s));
+ else fallbackCopy(s);
 }
-function removeItem(key,i,id){let a=read(key);a.splice(i,1);store(key,a);renderList(id,key)}
-function addToList(input,key,id){
-let v=$(input).value.trim();if(!v)return;
-let a=read(key);a.push(v);store(key,a);$(input).value="";renderList(id,key);
+function fallbackCopy(s){let a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();try{document.execCommand("copy");notify("Copied!")}catch(e){notify("Copy unavailable.")}a.remove()}
+function listRender(id,arr,delFn){
+ $(id).innerHTML=arr.length?arr.map((x,i)=>`<div>${safe(typeof x==="string"?x:x.text)} <button class="pink" onclick="${delFn}(${i})">×</button></div>`).join(""):"Nothing saved yet.";
 }
-function addTask(){addToList('taskInput','nikxo_tasks','taskList')}
-function addGoal(){addToList('goalInput','nikxo_goals','goalList')}
-function addProject(){addToList('projectInput','nikxo_projects','projectList')}
+function addTo(key,value,render){let a=get(key,[]);a.push(value);set(key,a);render();notify("Saved!")}
 
-function exportData(){
-let obj={};
-for(let i=0;i<localStorage.length;i++){
-let k=localStorage.key(i);if(k.startsWith('nikxo_'))obj[k]=localStorage.getItem(k);
+/* DASHBOARD */
+function saveProfile(){let n=text("myName");set("profile",n);$("welcome").textContent=n?"Welcome, "+n+"!":"Profile saved."}
+function saveNotes(){set("notes",$("notes").value);$("noteStatus").textContent="Notes saved in this browser."}
+function loadNotes(){$("notes").value=get("notes","");$("noteStatus").textContent="Notes loaded."}
+function addTask(){let x=text("taskInput");if(!x)return notify("Write a task.");addTo("tasks",x,renderTasks);$("taskInput").value=""}
+function renderTasks(){let a=get("tasks",[]);$("taskList").innerHTML=a.length?a.map((x,i)=>`<div>${safe(x)} <button class="pink" onclick="removeItem('tasks',${i},renderTasks)">×</button></div>`).join(""):"No tasks yet."}
+function addGoal(){let x=text("goalInput");if(!x)return;addTo("goals",x,renderGoals);$("goalInput").value=""}
+function renderGoals(){listRender("goalList",get("goals",[]),"removeGoal")}
+function removeGoal(i){removeItem("goals",i,renderGoals)}
+function addProject(){let x=text("projectInput");if(!x)return;addTo("projects",x,renderProjects);$("projectInput").value=""}
+function renderProjects(){listRender("projectList",get("projects",[]),"removeProject")}
+function removeProject(i){removeItem("projects",i,renderProjects)}
+function removeItem(k,i,fn){let a=get(k,[]);a.splice(i,1);set(k,a);fn()}
+
+/* BACKUP */
+function backup(){
+ let d={};for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i);if(k&&k.startsWith(KEY))d[k]=localStorage.getItem(k)}
+ let b=new Blob([JSON.stringify(d,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");
+ a.href=u;a.download="nikxo-cyber-shield-backup.json";a.click();URL.revokeObjectURL(u);notify("Backup downloaded.");
 }
-let blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
-let a=document.createElement('a');a.href=URL.createObjectURL(blob);
-a.download='nikxo-backup.json';a.click();URL.revokeObjectURL(a.href);
-}
-function importData(){
-let f=$('backupFile').files[0];if(!f)return alert("Choose a backup file first");
-let r=new FileReader();r.onload=()=>{
-try{let obj=JSON.parse(r.result);Object.keys(obj).forEach(k=>{if(k.startsWith('nikxo_'))localStorage.setItem(k,obj[k])});alert("Backup restored. Refresh the page.");}
-catch(e){alert("Invalid backup file")}
-};r.readAsText(f);
+function restore(){
+ let f=$("backupFile").files[0];if(!f)return notify("Choose a backup file.");
+ let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d||typeof d!=="object"||Array.isArray(d))throw 0;for(let k in d)if(k.startsWith(KEY)&&typeof d[k]==="string")localStorage.setItem(k,d[k]);init();notify("Backup restored.")}catch(e){notify("Invalid backup file.")}};r.readAsText(f);
 }
 
-function calculate(){
-let s=$('calcInput').value;
-if(!/^[0-9+\-*/().%\s]+$/.test(s))return $('calcResult').textContent="Invalid expression";
-try{let n=Function('"use strict";return ('+s+')')();$('calcResult').textContent=Number.isFinite(n)?n:"Invalid result"}catch(e){$('calcResult').textContent="Invalid expression"}
-}
-function percentage(){
-let a=+$('percentA').value,b=+$('percentB').value;
-$('percentResult').textContent=(a*b/100);
-}
-function averageCalc(){
-let a=$('averageInput').value.split(',').map(Number);
-if(!a.length||a.some(n=>!Number.isFinite(n)))return $('averageResult').textContent="Enter valid numbers";
-$('averageResult').textContent=a.reduce((x,y)=>x+y,0)/a.length;
-}
-function makeTable(){
-let n=+$('tableNumber').value;
-$('tableResult').innerHTML=Array.from({length:10},(_,i)=>`${n} × ${i+1} = ${n*(i+1)}`).join("<br>");
-}
-function checkPassword(){
-let p=$('passwordCheck').value,s=0;
-if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;
-if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;
-$('passwordResult').textContent=["Weak","Fair","Good","Strong","Very Strong"][s];
-}
-function generatePassword(){
-let n=Math.max(8,Math.min(64,Number($('passLength').value)||16));
-let chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?";
-let out="";for(let i=0;i<n;i++)out+=chars[Math.floor(Math.random()*chars.length)];
-$('generatedPass').textContent=out;
-}
-function ageCalc(){
-let d=new Date($('birthDate').value),now=new Date();
-if(isNaN(d)||d>now)return $('ageResult').textContent="Enter a valid birth date";
-let y=now.getFullYear()-d.getFullYear(),m=now.getMonth()-d.getMonth();
-if(now.getDate()<d.getDate())m--;if(m<0){y--;m+=12}
-$('ageResult').textContent=`${y} years and ${m} months`;
-}
-function dateDiff(){
-let a=new Date($('dateOne').value),b=new Date($('dateTwo').value);
-if(isNaN(a)||isNaN(b))return $('dateResult').textContent="Choose both dates";
-$('dateResult').textContent=Math.abs(Math.round((b-a)/86400000))+" days";
-}
-function emiCalc(){
-let p=+$('loanAmount').value,r=+$('loanRate').value/1200,n=+$('loanMonths').value;
-if(p<=0||n<=0||r<0)return $('emiResult').textContent="Enter valid values";
-let emi=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
-$('emiResult').textContent="Monthly EMI: "+emi.toFixed(2);
-}
-function wordCount(){
-let t=$('wordInput').value.trim();
-$('wordResult').textContent=`Words: ${t?t.split(/\s+/).length:0} | Characters: ${$('wordInput').value.length}`;
-}
-function convertCase(type){
-let t=$('caseInput').value;
-if(type==='upper')t=t.toUpperCase();
-if(type==='lower')t=t.toLowerCase();
-if(type==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
-$('caseInput').value=t;
-}
-function convertUnit(){
-let n=+$('unitValue').value,type=$('unitType').value;
-let factors={km:0.621371,mile:1.60934,kg:2.20462,lb:0.453592,cm:0.393701,inch:2.54};
-let v=type==='km'||type==='kg'||type==='cm'?n*factors[type]:n*factors[type];
-$('unitResult').textContent=v.toFixed(4);
-}
-function pickName(){
-let a=$('namesInput').value.split('\n').map(x=>x.trim()).filter(Boolean);
-$('nameResult').textContent=a.length?a[Math.floor(Math.random()*a.length)]:"Enter names first";
-}
-$('colorPicker').addEventListener('input',e=>$('colorResult').textContent=e.target.value);
-function makePDF(){
-let w=window.open('','_blank');if(!w)return alert("Allow pop-ups to print");
-w.document.write('<html><head><title>Document</title></head><body style="font-family:Arial;padding:30px;white-space:pre-wrap">'+safe($('pdfText').value)+'</body></html>');
-w.document.close();w.print();
-}
+/* CALCULATORS */
+function calculate(){let a=Number(text("calcA")),b=Number(text("calcB")),op=$("calcOp").value;if(!text("calcA")||!text("calcB"))return notify("Enter both numbers.");let r=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:b===0?"Cannot divide by zero":a/b;$("calcOut").textContent=r}
+function percentage(){let a=Number(text("percentA")),b=Number(text("percentB"));$("percentOut").textContent=text("percentA")&&text("percentB")?(a/100*b).toFixed(2):"Enter both values."}
+function average(){let a=text("avgInput").split(",").map(Number);if(!a.length||a.some(Number.isNaN))return $("avgOut").textContent="Enter comma-separated numbers."; $("avgOut").textContent=(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2)}
+function table(){let n=Number(text("tableNum"));if(!text("tableNum"))return;$("tableOut").textContent=Array.from({length:10},(_,i)=>`${n} × ${i+1} = ${n*(i+1)}`).join("\n")}
+function passwordGen(){let n=Math.max(8,Math.min(40,Number(text("passLength"))||16)),chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";let a=new Uint32Array(n);crypto.getRandomValues(a);$("passOut").textContent=Array.from(a,x=>chars[x%chars.length]).join("")}
+function strength(){let p=text("strengthInput"),s=0;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^a-zA-Z0-9]/.test(p))s++;$("strengthOut").textContent=!p?"Enter a password.":s>=4?"Strong pattern":s>=2?"Moderate pattern":"Weak pattern — use a longer, unique password."}
+function ageCalc(){let d=new Date(text("birthDate")),now=new Date();if(!text("birthDate")||d>now)return $("ageOut").textContent="Enter a valid past date.";let y=now.getFullYear()-d.getFullYear();if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))y--;$("ageOut").textContent="Age: "+y+" years"}
+function dateDiff(){let a=new Date(text("dateOne")),b=new Date(text("dateTwo"));if(!text("dateOne")||!text("dateTwo"))return;$("dateOut").textContent=Math.abs(Math.round((b-a)/86400000))+" days"}
+function emiCalc(){let p=Number(text("emiAmount")),r=Number(text("emiRate"))/1200,n=Number(text("emiMonths"));if(p<=0||n<=0)return $("emiOut").textContent="Enter valid values.";let e=r===0?p/n:p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);$("emiOut").textContent="Monthly EMI: ₹"+e.toFixed(2)}
+function wordCount(){let s=$("wordInput").value;$("wordOut").textContent=`Words: ${s.trim()?s.trim().split(/\s+/).length:0} | Characters: ${s.length} | Sentences: ${(s.match(/[.!?]+/g)||[]).length}`}
+function convertCase(t){let s=text("caseInput");if(t==="upper")s=s.toUpperCase();if(t==="lower")s=s.toLowerCase();if(t==="title")s=s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());$("caseOut").textContent=s}
+function unitConvert(){let n=Number(text("unitValue")),t=$("unitType").value;if(!text("unitValue"))return;let m={km:n*.621371,mile:n/0.621371,kg:n*2.20462,lb:n/2.20462,cm:n/2.54,inch:n*2.54};$("unitOut").textContent=m[t].toFixed(3)}
+function colorShow(){$("colorOut").textContent=$("colorInput").value}
+function attendance(){let t=Number(text("attTotal")),p=Number(text("attPresent"));if(t<=0||p<0||p>t)return $("attOut").textContent="Enter valid class counts.";let x=p/t*100;$("attOut").textContent=x.toFixed(2)+"% attendance"}
+const formulas={math:"Area of circle = πr²\nSpeed = Distance / Time\nSimple Interest = P × R × T / 100\nAverage = Sum / Count",physics:"Force = Mass × Acceleration\nWork = Force × Distance\nPower = Work / Time\nDensity = Mass / Volume",geometry:"Rectangle area = Length × Breadth\nTriangle area = ½ × Base × Height\nSquare area = Side²\nCircle circumference = 2πr"};
+function formula(){$("formulaOut").textContent=formulas[$("formulaType").value]}
+function currency(){let n=Number(text("currencyAmount")),r={usd:.012,eur:.011,gbp:.0095}[$("currencyType").value];$("currencyOut").textContent=text("currencyAmount")?(n*r).toFixed(2):"Enter amount."}
+function qrGenerate(){let v=text("qrInput");if(!v)return notify("Enter text or link.");$("qrOut").innerHTML=`<img width="190" height="190" alt="QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(v)}">`}
 function compressImage(){
-let f=$('imageFile').files[0];if(!f)return alert("Choose an image");
-let img=new Image(),url=URL.createObjectURL(f);
-img.onload=()=>{
-let c=document.createElement('canvas'),max=1600,scale=Math.min(1,max/Math.max(img.width,img.height));
-c.width=img.width*scale;c.height=img.height*scale;
-c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-c.toBlob(blob=>{
-if(!blob)return;
-let link=document.createElement('a');link.href=URL.createObjectURL(blob);
-link.download='compressed-image.jpg';link.click();
-$('imageResult').textContent=`Original: ${(f.size/1024).toFixed(1)} KB | New: ${(blob.size/1024).toFixed(1)} KB`;
-},'image/jpeg',Number($('imageQuality').value));
-URL.revokeObjectURL(url);
-};img.src=url;
-}
-function addBookmark(){
-let name=$('bookmarkName').value.trim(),url=$('bookmarkUrl').value.trim();
-try{let u=new URL(url);if(!['http:','https:'].includes(u.protocol))throw 0;
-let a=read('nikxo_bookmarks');a.push({name,url:u.href});store('nikxo_bookmarks',a);renderBookmarks();
-}catch(e){alert("Enter a valid http or https URL")}
-}
-function renderBookmarks(){
-let a=read('nikxo_bookmarks');
-$('bookmarkList').innerHTML=a.map((x,i)=>`<p><a href="${safe(x.url)}" target="_blank" rel="noopener">${safe(x.name||x.url)}</a> <button onclick="deleteBookmark(${i})">×</button></p>`).join("");
-}
-function deleteBookmark(i){let a=read('nikxo_bookmarks');a.splice(i,1);store('nikxo_bookmarks',a);renderBookmarks()}
-function attendanceCalc(){
-let t=+$('totalClasses').value,a=+$('attendedClasses').value;
-if(t<=0||a<0||a>t)return $('attendanceResult').textContent="Enter valid class counts";
-$('attendanceResult').textContent=(a/t*100).toFixed(2)+"% attendance";
-}
-function showFormula(){
-let f={
-area:"Rectangle area = length × width",
-triangle:"Triangle area = ½ × base × height",
-speed:"Speed = Distance ÷ Time",
-interest:"Simple Interest = (Principal × Rate × Time) ÷ 100",
-circle:"Circle area = π × radius²"
-};
-$('formulaInfo').textContent=f[$('formulaSelect').value];
-}
-async function speedTest(){
-$('speedResult').textContent="Testing...";
-try{
-let start=performance.now();
-let r=await fetch('https://www.google.com/favicon.ico?x='+Date.now(),{mode:'no-cors',cache:'no-store'});
-let sec=(performance.now()-start)/1000;
-$('speedResult').textContent=`Small request completed in ${sec.toFixed(2)} seconds. This is not a full broadband speed test.`;
-}catch(e){$('speedResult').textContent="Test unavailable"}
-}
-async function currencyConvert(){
-let a=+$('currencyAmount').value,from=$('currencyFrom').value,to=$('currencyTo').value;
-$('currencyResult').textContent="Loading rate...";
-try{
-let r=await fetch('https://open.er-api.com/v6/latest/'+from),d=await r.json();
-if(!d.rates||!d.rates[to])throw 0;
-$('currencyResult').textContent=(a*d.rates[to]).toFixed(2)+" "+to;
-}catch(e){$('currencyResult').textContent="Exchange rate unavailable. Check internet."}
+ let f=$("imageFile").files[0];if(!f)return notify("Choose an image.");
+ let r=new FileReader();r.onload=e=>{let im=new Image();im.onload=()=>{let c=document.createElement("canvas"),scale=Math.min(1,1600/im.width,1600/im.height);c.width=im.width*scale;c.height=im.height*scale;c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{let u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="nikxo-compressed.jpg";a.click();$("imageOut").textContent=`Original: ${(f.size/1024).toFixed(1)} KB\nCompressed: ${(b.size/1024).toFixed(1)} KB`;URL.revokeObjectURL(u)},"image/jpeg",.75)};im.src=e.target.result};r.readAsDataURL(f);
 }
 
-function addFlash(){
-let q=$('flashQ').value.trim(),a=$('flashA').value.trim();if(!q||!a)return;
-let x=read('nikxo_flash');x.push({q,a});store('nikxo_flash',x);alert("Flashcard saved");
-}
-function showFlash(){
-let a=read('nikxo_flash');if(!a.length)return $('flashResult').textContent="No cards saved";
-let x=a[Math.floor(Math.random()*a.length)];
-$('flashResult').textContent=x.q+" — "+x.a;
-}
-function saveQuiz(){
-let q=$('customQ').value.trim(),a=$('customA').value.trim();if(!q||!a)return;
-let x=read('nikxo_customquiz');x.push({q,a});store('nikxo_customquiz',x);
-$('customQuizList').textContent=x.length+" questions saved";
-}
-function examCountdown(){
-let d=new Date($('examDate').value);if(isNaN(d))return;
-$('examResult').textContent=Math.ceil((d-new Date())/86400000)+" days remaining";
-}
-function addStudy(){addToList('studySubject','nikxo_study','studyList')}
-function addRevision(){
-let t=$('revisionText').value,d=$('revisionDate').value;if(!t||!d)return;
-let a=read('nikxo_revision');a.push(t+" — "+d);store('nikxo_revision',a);renderList('revisionList','nikxo_revision');
-}
-function addCalendarEvent(){
-let d=$('calendarDate').value,t=$('calendarEvent').value.trim();if(!d||!t)return;
-let a=read('nikxo_calendar');a.push(t+" — "+d);store('nikxo_calendar',a);renderList('calendarList','nikxo_calendar');
-}
-function addExpense(){
-let n=$('expenseName').value.trim(),v=+$('expenseAmount').value;if(!n||v<=0)return;
-let a=read('nikxo_expenses');a.push({n,v});store('nikxo_expenses',a);renderExpenses();
-}
-function renderExpenses(){
-let a=read('nikxo_expenses'),total=a.reduce((s,x)=>s+x.v,0);
-$('expenseList').innerHTML="Total: ₹"+total.toFixed(2)+"<hr>"+a.map((x,i)=>`${safe(x.n)} — ₹${x.v} <button onclick="deleteExpense(${i})">×</button>`).join("<br>");
-}
-function deleteExpense(i){let a=read('nikxo_expenses');a.splice(i,1);store('nikxo_expenses',a);renderExpenses()}
-function makeQR(){
-let t=$('qrText').value.trim();if(!t)return;
-$('qrResult').innerHTML=`<img alt="QR code" width="180" height="180" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(t)}"><br><span class="small">Generated using an online QR service.</span>`;
-}
-let alarmInterval=null;
-function setAlarm(){
-let v=$('alarmTime').value;if(!v)return;
-if(!('Notification' in window)){$('alarmResult').textContent="Notifications not supported";return}
-Notification.requestPermission().then(p=>{
-$('alarmResult').textContent="Alarm set for "+v+" (keep this page open)";
-if(alarmInterval)clearInterval(alarmInterval);
-alarmInterval=setInterval(()=>{
-let now=new Date(),cur=String(now.getHours()).padStart(2,'0')+":"+String(now.getMinutes()).padStart(2,'0');
-if(cur===v){if(p==='granted')new Notification("NIKXO Alarm",{body:"Your reminder is due"});alert("Alarm!");clearInterval(alarmInterval)}
-},10000);
-});
-}
-function stopAlarm(){clearInterval(alarmInterval);$('alarmResult').textContent="Alarm stopped"}
-function trackGoal(){
-let n=$('goalName').value,p=Math.max(0,Math.min(100,+$('goalProgress').value));
-if(!n)return;$('goalTrackResult').textContent=`${n}: ${p}% complete`;
-}
-function answer(key,right,id){
-let correct={gk:"Jupiter",gs:"Carbon dioxide",math:"180",reason:"32",vocab:"Courageous",cyber:"No",brain:"9"};
-$(id).textContent=right===correct[key]?"Correct answer! ✓":"Try again!";
-}
-function showCyber(id){
-let t={
-phishing:"Never open unexpected suspicious links. Verify the sender and website address. Never share passwords or OTPs.",
-scam:"Do not send money to unknown people. Verify claims through official channels and report suspicious messages.",
-privacy:"Use unique passwords, enable 2FA, review app permissions and avoid oversharing personal details.",
-twofa:"Two-factor authentication adds a second verification step. Use an authenticator app or a supported security key where possible.",
-browsing:"Keep your browser updated, use HTTPS, download from trusted sources and avoid unknown attachments."
-};
-$(id).textContent=t[id];
-}
-function projectIdea(){
-let a=["Personal portfolio website","Offline quiz application","Study timetable manager","Weather dashboard","Digital notes application","Book reading tracker","Expense tracker"];
-$('ideaResult').textContent=a[Math.floor(Math.random()*a.length)];
-}
-function showLesson(){
-let x={
-html:"HTML creates the structure of a webpage. Learn headings, paragraphs, links, images and forms.",
-css:"CSS styles a webpage. Learn selectors, colors, spacing, Flexbox and Grid.",
-js:"JavaScript adds interaction. Learn variables, functions, events, arrays and objects."
-};
-$('lessonResult').textContent=x[$('lessonSelect').value];
-}
-function runCode(){
-let html=$('htmlCode').value,css=$('cssCode').value,js=$('jsCode').value;
-let doc='<!DOCTYPE html><html><head><style>'+css+'</style></head><body>'+html+'<script>'+js.replace(/<\/script/gi,'<\\/script')+'<\/script></body></html>';
-$('codePreview').srcdoc=doc;
-$('codeResult').textContent="Preview generated. Code runs inside a sandboxed frame.";
-}
-function saveCode(){
-store('nikxo_code',{html:$('htmlCode').value,css:$('cssCode').value,js:$('jsCode').value});
-$('codeResult').textContent="Code saved in this browser.";
-}
-function formatJSON(){
-try{$('jsonResult').textContent=JSON.stringify(JSON.parse($('jsonInput').value),null,2)}
-catch(e){$('jsonResult').textContent="Invalid JSON"}
-}
-function baseConvert(type){
-try{
-let t=$('baseInput').value;
-$('baseResult').textContent=type==='encode'?btoa(unescape(encodeURIComponent(t))):decodeURIComponent(escape(atob(t)));
-}catch(e){$('baseResult').textContent="Invalid input"}
-}
-function showDevColor(){$('devColorResult').textContent=$('devColor').value}
-function saveSnippet(){
-let n=$('snippetName').value.trim(),c=$('snippetCode').value;if(!n||!c)return;
-let a=read('nikxo_snippets');a.push({n,c});store('nikxo_snippets',a);renderSnippets();
-}
-function renderSnippets(){
-let a=read('nikxo_snippets');
-$('snippetList').innerHTML=a.map(x=>`<details><summary>${safe(x.n)}</summary><pre>${safe(x.c)}</pre></details>`).join("");
-}
+/* TIMERS */
+let sw=0,swInt=null;
+function swDisplay(){let h=Math.floor(sw/3600),m=Math.floor(sw%3600/60),s=sw%60;$("stopDisplay").textContent=[h,m,s].map(x=>String(x).padStart(2,"0")).join(":")}
+function stopStart(){if(swInt)return;swInt=setInterval(()=>{sw++;swDisplay()},1000)}
+function stopPause(){clearInterval(swInt);swInt=null}
+function stopReset(){stopPause();sw=0;swDisplay()}
+let focus=1500,focusInt=null;
+function focusDisplay(){$("focusDisplay").textContent=String(Math.floor(focus/60)).padStart(2,"0")+":"+String(focus%60).padStart(2,"0")}
+function focusStart(){if(focusInt)return;focusInt=setInterval(()=>{if(focus>0){focus--;focusDisplay()}else{focusPause();notify("Focus session complete!")}},1000)}
+function focusPause(){clearInterval(focusInt);focusInt=null}
+function focusReset(){focusPause();focus=1500;focusDisplay()}
 
-let guessSecret=Math.floor(Math.random()*100)+1;
-function guessNumber(){
-let n=+$('guessInput').value;
-$('guessResult').textContent=n===guessSecret?"Correct! New game?":n<guessSecret?"Try a higher number":"Try a lower number";
-}
-function resetGuess(){guessSecret=Math.floor(Math.random()*100)+1;$('guessResult').textContent="New number selected"}
-function rps(p){
-let a=['Rock','Paper','Scissors'],c=a[Math.floor(Math.random()*3)];
-let result=p===c?"Draw":((p==='Rock'&&c==='Scissors')||(p==='Paper'&&c==='Rock')||(p==='Scissors'&&c==='Paper'))?"You win!":"Computer wins!";
-$('rpsResult').textContent=`You: ${p} | Computer: ${c} | ${result}`;
-}
-let memoryCards=[],memoryOpen=[],memoryLock=false;
-function newMemory(){
-memoryCards=['🐱','🐶','🍎','🚀','⚽','🌟','🐱','🐶','🍎','🚀','⚽','🌟'].sort(()=>Math.random()-.5);
-memoryOpen=[];memoryLock=false;
-$('memoryBoard').innerHTML=memoryCards.map((x,i)=>`<button id="mem${i}" onclick="flipMemory(${i})">?</button>`).join("");
-}
-function flipMemory(i){
-if(memoryLock||memoryOpen.includes(i)||$('mem'+i).textContent!=='?')return;
-$('mem'+i).textContent=memoryCards[i];memoryOpen.push(i);
-if(memoryOpen.length===2){
-memoryLock=true;let [a,b]=memoryOpen;
-if(memoryCards[a]===memoryCards[b]){memoryOpen=[];memoryLock=false}
-else setTimeout(()=>{$('mem'+a).textContent='?';$('mem'+b).textContent='?';memoryOpen=[];memoryLock=false},700);
-}
-}
-let tic=['','','','','','','','',''],ticTurn='X';
-function newTic(){tic=['','','','','','','','',''];ticTurn='X';drawTic();$('ticResult').textContent=""}
-function drawTic(){
-$('ticBoard').innerHTML=tic.map((x,i)=>`<button style="height:55px;font-size:22px" onclick="ticMove(${i})">${x||'·'}</button>`).join("");
-}
-function ticMove(i){
-if(tic[i]||ticWinner())return;
-tic[i]=ticTurn;
-if(ticWinner())$('ticResult').textContent=ticWinner()+" wins!";
-else if(tic.every(Boolean))$('ticResult').textContent="Draw!";
-else ticTurn=ticTurn==='X'?'O':'X';
-drawTic();
-}
-function ticWinner(){
-let lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-let l=lines.find(x=>tic[x[0]]&&tic[x[0]]===tic[x[1]]&&tic[x[1]]===tic[x[2]]);
-return l?tic[l[0]]:null;
-}
-let reactionTimeout=null,reactionStartTime=0,reactionReady=false;
-function reactionStart(){
-clearTimeout(reactionTimeout);reactionReady=false;
-$('reactionText').textContent="Wait for green...";
-$('reactionButton').textContent="Wait";
-reactionTimeout=setTimeout(()=>{reactionReady=true;reactionStartTime=performance.now();$('reactionText').textContent="NOW!";$('reactionButton').textContent="CLICK!"},1500+Math.random()*3000);
-$('reactionButton').onclick=()=>{
-if(!reactionReady){clearTimeout(reactionTimeout);$('reactionText').textContent="Too early! Try again.";return}
-$('reactionText').textContent="Your reaction: "+Math.round(performance.now()-reactionStartTime)+" ms";
-reactionReady=false;$('reactionButton').textContent="Start";$('reactionButton').onclick=reactionStart;
+/* BOOKMARKS */
+function addBookmark(){let n=text("bookmarkName"),u=text("bookmarkUrl");if(!n||!/^https?:\/\//i.test(u))return notify("Enter a name and valid URL.");let a=get("bookmarks",[]);a.push({name:n,url:u});set("bookmarks",a);renderBookmarks()}
+function renderBookmarks(){$("bookmarkList").innerHTML=get("bookmarks",[]).map((x,i)=>`<div><a style="color:#00e5ff" target="_blank" rel="noopener" href="${safe(x.url)}">${safe(x.name)}</a> <button class="pink" onclick="deleteBookmark(${i})">×</button></div>`).join("")||"No bookmarks saved."}
+function deleteBookmark(i){let a=get("bookmarks",[]);a.splice(i,1);set("bookmarks",a);renderBookmarks()}
+
+/* QUIZZES */
+const quiz={
+gk:[
+["What is the capital of India?",["Mumbai","New Delhi","Kolkata","Chennai"],1],
+["Which planet is called the Red Planet?",["Earth","Venus","Mars","Jupiter"],2],
+["What is the largest ocean?",["Atlantic","Indian","Arctic","Pacific"],3],
+["Which is the national animal of India?",["Tiger","Lion","Elephant","Leopard"],0],
+["How many colours are traditionally shown in a rainbow?",["5","6","7","8"],2]],
+gs:[
+["Who wrote the Indian national anthem?",["Bankim Chandra","Rabindranath Tagore","Sarojini Naidu","Premchand"],1],
+["The Constitution of India came into effect in?",["1947","1949","1950","1952"],2],
+["Which is the lower house of Parliament?",["Rajya Sabha","Lok Sabha","Vidhan Parishad","None"],1],
+["Which gas do plants absorb?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2]],
+math:[
+["12 × 8 = ?",["86","96","108","88"],1],
+["Square root of 144?",["10","11","12","14"],2],
+["25% of 200?",["25","40","50","75"],2],
+["15 + 27 = ?",["32","42","52","40"],1]],
+reason:[
+["Find next: 2, 4, 6, 8, ?",["9","10","11","12"],1],
+["Odd one out:",["Apple","Mango","Carrot","Banana"],2],
+["If A=1, B=2, then C=?",["2","3","4","5"],1],
+["Find next: 5, 10, 15, 20, ?",["22","24","25","30"],2]]
 };
+let activeQuiz={};
+function startQuiz(type){
+ let q=quiz[type],item=q[Math.floor(Math.random()*q.length)];activeQuiz[type]=item;
+ let prefix=type==="math"?"math":type==="reason"?"reason":type;
+ $(prefix+"Question").textContent=item[0];
+ $(prefix+"Result").textContent="";
+ $(prefix+"Options").innerHTML=item[1].map((x,i)=>`<button class="dark" onclick="answerQuiz('${type}',${i})">${safe(x)}</button>`).join("");
 }
-let mathExpected=0;
-function mathGame(){
-if(mathExpected!==null&&$('mathQuestion').textContent!=="Press Start"&&$('mathQuestion').textContent!==""){
-if(+$('mathAnswer').value===mathExpected)$('mathGameResult').textContent="Correct!";
-else $('mathGameResult').textContent="Answer: "+mathExpected;
-}
-let a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1;
-mathExpected=a+b;$('mathQuestion').textContent=`${a} + ${b} = ?`;$('mathAnswer').value="";
-}
-let words=['planet','shield','coding','browser','school','puzzle'],scrambledAnswer='';
-function scrambleGame(){
-if(scrambledAnswer&&$('scrambleInput').value){
-$('scrambleResult').textContent=$('scrambleInput').value.toLowerCase()===scrambledAnswer?"Correct!":"Try again";
-}
-scrambledAnswer=words[Math.floor(Math.random()*words.length)];
-$('scrambleWord').textContent=scrambledAnswer.split('').sort(()=>Math.random()-.5).join('');
-$('scrambleInput').value="";
-}
-function newSudoku(){
-let puzzle=[[1,0,0,4],[0,4,1,0],[2,0,4,0],[0,3,0,2]];
-$('sudokuBoard').innerHTML=puzzle.flat().map((v,i)=>`<input id="su${i}" type="number" min="1" max="4" value="${v||''}" placeholder="?" style="width:45px;text-align:center">`).join("");
-$('sudokuResult').textContent="Fill the empty cells using numbers 1 to 4. Each row and column must contain each number once.";
-}
-let snake=[],snakeFood={x:5,y:5},snakeDir={x:1,y:0},snakeTimer=null;
-function snakeStart(){
-clearInterval(snakeTimer);snake=[{x:5,y:5},{x:4,y:5},{x:3,y:5}];snakeDir={x:1,y:0};snakeDraw();
-snakeTimer=setInterval(()=>{
-let h={x:snake[0].x+snakeDir.x,y:snake[0].y+snakeDir.y};
-if(h.x<0||h.x>=15||h.y<0||h.y>=15||snake.some(p=>p.x===h.x&&p.y===h.y)){clearInterval(snakeTimer);return}
-snake.unshift(h);
-if(h.x===snakeFood.x&&h.y===snakeFood.y)snakeFood={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)};
-else snake.pop();
-snakeDraw();
-},150);
-}
-function snakeDraw(){
-let c=$('snakeCanvas').getContext('2d');c.clearRect(0,0,300,300);
-c.fillStyle='#00e6a0';snake.forEach(p=>c.fillRect(p.x*20,p.y*20,18,18));
-c.fillStyle='#ff4d6d';c.fillRect(snakeFood.x*20,snakeFood.y*20,18,18);
-}
-function snakeDirection(d){
-let dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
-let v=dirs[d];if(v.x!==-snakeDir.x||v.y!==-snakeDir.y)snakeDir=v;
-}
-document.addEventListener('keydown',e=>{
-let k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.key];
-if(k){snakeDirection(k)}
-});
+function answerQuiz(type,i){let q=activeQuiz[type];if(!q)return;let prefix=type==="math"?"math":type==="reason"?"reason":type;$ (prefix+"Result").textContent=i===q[2]?"Correct! 🎉":"Not correct. Correct answer: "+q[1][q[2]]}
+const words=[["Curious","Eager to learn or know"],["Creative","Able to make new ideas"],["Reliable","Can be trusted"],["Improve","Make something better"],["Explore","Discover something new"]];
+function vocabulary(){let x=words[Math.floor(Math.random()*words.length)];$("vocabOut").textContent=x[0]+" — "+x[1]}
+function addFlash(){let q=text("flashQ"),a=text("flashA");if(!q||!a)return;addTo("flashcards",{q,a},()=>{});$("flashQ").value="";$("flashA").value=""}
+function showFlash(){let a=get("flashcards",[]);if(!a.length)return $("flashOut").textContent="Add a card first.";let x=a[Math.floor(Math.random()*a.length)];$("flashOut").textContent="Question: "+x.q+"\nAnswer: "+x.a}
+function addCustom(){let q=text("customQ"),a=text("customA");if(!q||!a)return;addTo("customQuiz",{q,a},()=>{});$("customQ").value="";$("customA").value=""}
+function showCustom(){let a=get("customQuiz",[]);if(!a.length)return $("customOut").textContent="No questions saved.";let x=a[Math.floor(Math.random()*a.length)];$("customOut").textContent="Question: "+x.q+"\nAnswer: "+x.a}
+function examCountdown(){let d=new Date(text("examDate"));if(!text("examDate"))return;$("examOut").textContent=Math.ceil((d-new Date())/86400000)+" days"}
+function addStudy(){let s=text("studySubject"),t=text("studyTime");if(!s||!t)return;let a=get("study",[]);a.push(s+" — "+t);set("study",a);renderStudy()}
+function renderStudy(){listRender("studyList",get("study",[]),"deleteStudy")}
+function deleteStudy(i){removeItem("study",i,renderStudy)}
+function englishPractice(){let a=["I am learning something new every day.","Practice makes progress.","Could you please explain this topic?","I enjoy solving challenging problems."];$("englishOut").textContent=a[Math.floor(Math.random()*a.length)]}
 
-let sw=0,swInterval=null;
-function swShow(){
-let s=Math.floor(sw/100),m=Math.floor(s/60),h=Math.floor(m/60);
-$('stopwatch').textContent=[h%60,m%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');
-}
-function startStopwatch(){if(swInterval)return;swInterval=setInterval(()=>{sw++;swShow()},10)}
-function stopStopwatch(){clearInterval(swInterval);swInterval=null}
-function resetStopwatch(){stopStopwatch();sw=0;swShow()}
-let timerRemaining=1500,timerInterval=null;
-function timerShow(){$('timerDisplay').textContent=String(Math.floor(timerRemaining/60)).padStart(2,'0')+":"+String(timerRemaining%60).padStart(2,'0')}
-function startTimer(){
-if(timerInterval)return;
-if(timerRemaining<=0)timerRemaining=Math.max(1,+$('timerMinutes').value||25)*60;
-timerInterval=setInterval(()=>{timerRemaining--;timerShow();if(timerRemaining<=0){stopTimer();alert("Focus session completed!")}},1000);
-}
-function stopTimer(){clearInterval(timerInterval);timerInterval=null}
-function resetTimer(){stopTimer();timerRemaining=Math.max(1,+$('timerMinutes').value||25)*60;timerShow()}
+/* GAMES */
+let target=0;function newGuess(){target=1+Math.floor(Math.random()*100);$("guessOut").textContent="New number selected.";$("guessInput").value=""}
+function guessNumber(){let n=Number(text("guessInput"));if(!target)newGuess();$("guessOut").textContent=n===target?"Correct! 🎉":n<target?"Try a higher number.":"Try a lower number."}
+function rps(p){let a=["Rock","Paper","Scissors"],c=a[Math.floor(Math.random()*3)],r=p===c?"Draw":(p==="Rock"&&c==="Scissors")||(p==="Paper"&&c==="Rock")||(p==="Scissors"&&c==="Paper")?"You win!":"Computer wins!";$("rpsOut").textContent=`You: ${p}\nComputer: ${c}\n${r}`}
+let tic=["","","","","","","","",""],ticTurn="X",ticDone=false;
+function renderTic(){$("ticBoard").innerHTML=tic.map((v,i)=>`<button style="height:60px;font-size:22px" onclick="ticMove(${i})">${v}</button>`).join("")}
+function ticMove(i){if(tic[i]||ticDone)return;tic[i]=ticTurn;let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];let w=wins.find(a=>a.every(x=>tic[x]===ticTurn));if(w){$("ticResult").textContent=ticTurn+" wins!";ticDone=true}else if(tic.every(Boolean)){$("ticResult").textContent="Draw!";ticDone=true}else ticTurn=ticTurn==="X"?"O":"X";renderTic()}
+function resetTic(){tic=["","","","","","","","",""];ticTurn="X";ticDone=false;$("ticResult").textContent="";renderTic()}
+let memVals=[],memOpen=[],memMatched=[];
+function memoryStart(){memVals=["🐱","🐶","🍎","🚀","🐱","🐶","🍎","🚀"];memVals.sort(()=>Math.random()-.5);memOpen=[];memMatched=[];renderMemory()}
+function renderMemory(){$("memoryBoard").innerHTML=memVals.map((v,i)=>`<button class="dark" style="font-size:22px;height:55px" onclick="memoryFlip(${i})">${memMatched.includes(i)||memOpen.includes(i)?v:"❔"}</button>`).join("");$("memoryResult").textContent="Matched: "+memMatched.length/2+" / 4"}
+function memoryFlip(i){if(memOpen.length===2||memOpen.includes(i)||memMatched.includes(i))return;memOpen.push(i);renderMemory();if(memOpen.length===2){if(memVals[memOpen[0]]===memVals[memOpen[1]]){memMatched.push(...memOpen);memOpen=[];renderMemory()}else setTimeout(()=>{memOpen=[];renderMemory()},700)}}
+let reactionState="idle",reactionTimer=null,reactionStart=0;
+function reactionClick(){let b=$("reactionButton");if(reactionState==="idle"){reactionState="wait";b.textContent="Wait...";b.style.background="#b94b69";reactionTimer=setTimeout(()=>{reactionState="ready";reactionStart=performance.now();b.textContent="CLICK NOW!";b.style.background="#39e6a0"},1500+Math.random()*3000)}else if(reactionState==="wait"){clearTimeout(reactionTimer);reactionState="idle";b.textContent="Too early! Try again";$("reactionOut").textContent="Wait for green."}else{let ms=Math.round(performance.now()-reactionStart);$("reactionOut").textContent="Reaction time: "+ms+" ms";reactionState="idle";b.textContent="Start Test";b.style.background=""}}
+let quickAns=0;function quickMath(){let a=1+Math.floor(Math.random()*30),b=1+Math.floor(Math.random()*30);quickAns=a+b;$("quickQ").textContent=`${a} + ${b} = ?`;$("quickOut").textContent=""}
+function checkQuick(){$("quickOut").textContent=Number(text("quickAnswer"))===quickAns?"Correct!":"Try again."}
+let scrambleWord="";function newScramble(){let a=["PLANET","GARDEN","PYTHON","ORANGE","PUZZLE","SCHOOL"];scrambleWord=a[Math.floor(Math.random()*a.length)];$("scrambleQ").textContent=scrambleWord.split("").sort(()=>Math.random()-.5).join(" ")}
+function checkScramble(){$("scrambleOut").textContent=text("scrambleAnswer").toUpperCase()===scrambleWord?"Correct!":"Try again."}
 
-function renderAll(){
-$('visitCount').textContent=Number(localStorage.getItem('nikxo_visits')||0)+1;
-localStorage.setItem('nikxo_visits',$('visitCount').textContent);
-renderList('taskList','nikxo_tasks');renderList('goalList','nikxo_goals');
-renderList('projectList','nikxo_projects');renderBookmarks();renderExpenses();
-renderList('calendarList','nikxo_calendar');renderList('studyList','nikxo_study');
-renderList('revisionList','nikxo_revision');renderSnippets();
-let n=read('nikxo_notes','');$('personalNotes').value=n;
-let code=read('nikxo_code',null);
-if(code){$('htmlCode').value=code.html;$('cssCode').value=code.css;$('jsCode').value=code.js}
-newMemory();newTic();newSudoku();swShow();timerShow();
+/* SNAKE */
+const canvas=$("snakeCanvas"),ctx=canvas.getContext("2d");let snake=[],food={},dir="right",snakeTimer=null,score=0;
+function snakeStart(){clearInterval(snakeTimer);snake=[{x:6,y:6},{x:5,y:6},{x:4,y:6}];dir="right";score=0;placeFood();drawSnake();snakeTimer=setInterval(snakeStep,130)}
+function placeFood(){food={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)}}
+function snakeDirection(d){if(d==="up"&&dir!=="down")dir=d;if(d==="down"&&dir!=="up")dir=d;if(d==="left"&&dir!=="right")dir=d;if(d==="right"&&dir!=="left")dir=d}
+function snakeStep(){let h={...snake[0]};if(dir==="up")h.y--;if(dir==="down")h.y++;if(dir==="left")h.x--;if(dir==="right")h.x++;if(h.x<0||h.x>=15||h.y<0||h.y>=15||snake.some((s,i)=>i>0&&s.x===h.x&&s.y===h.y)){clearInterval(snakeTimer);snakeTimer=null;$("snakeScore").textContent="Game over! Score: "+score;return}snake.unshift(h);if(h.x===food.x&&h.y===food.y){score++;placeFood()}else snake.pop();$("snakeScore").textContent="Score: "+score;drawSnake()}
+function drawSnake(){ctx.fillStyle="#050a13";ctx.fillRect(0,0,300,300);ctx.fillStyle="#00e5ff";snake.forEach(s=>ctx.fillRect(s.x*20+1,s.y*20+1,18,18));ctx.fillStyle="#ff4ecd";ctx.fillRect(food.x*20+2,food.y*20+2,16,16)}
+document.addEventListener("keydown",e=>{let m={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};if(m[e.key]&&$("games").getBoundingClientRect().top<innerHeight&&$("games").getBoundingClientRect().bottom>0){e.preventDefault();snakeDirection(m[e.key])}});
+let sudokuSolution=[[1,2,3,4],[3,4,1,2],[2,1,4,3],[4,3,2,1]],sudokuPuzzle=[];
+function newSudoku(){sudokuPuzzle=sudokuSolution.map(r=>r.slice());[[0,1],[1,2],[2,0],[3,3]].forEach(([r,c])=>sudokuPuzzle[r][c]=0);$("sudokuBoard").innerHTML=sudokuPuzzle.flatMap((row,r)=>row.map((v,c)=>`<input type="number" min="1" max="4" id="s${r}${c}" value="${v||""}" style="text-align:center;padding:9px">`)).join("")}
+function checkSudoku(){let ok=true;for(let r=0;r<4;r++)for(let c=0;c<4;c++)if(Number($("s"+r+c).value)!==sudokuSolution[r][c])ok=false;$("sudokuOut").textContent=ok?"Correct grid! 🎉":"Some cells are incorrect. Try again."}
+
+/* CREATOR */
+function makeBio(){let n=text("bioName")||"Your Name",t=$("bioType").value;let b={creator:`✨ ${n}\n🎬 Creating ideas into reality\n🚀 Learn • Create • Grow`,student:`📚 ${n}\n🎯 Learning every day\n🌱 Small steps, big dreams`,tech:`💻 ${n}\n⚡ Tech Explorer\n🧠 Curious mind`,simple:`🌟 ${n}\n✨ Keep it simple\n🚀 Stay creative`};$("bioOut").textContent=b[t]}
+const captions={attitude:["Quiet moves, strong results. ⚡","My journey, my rules.","Focus speaks louder."],motivation:["One step today. A stronger tomorrow.","Progress over perfection.","Keep learning. Keep growing."],friendship:["Good people make great memories.","Together is a good place to be."],nature:["Finding peace in little things. 🌿","Nature is the best reset."],tech:["Curiosity is my favourite technology. 💻","Building ideas, one line at a time."]};
+function makeCaption(){$("captionOut").textContent=rand(captions[$("captionType").value])}
+function makeHashtags(){$("hashOut").textContent=text("hashInput").split(/[,\s]+/).filter(Boolean).map(x=>"#"+x.replace(/[^a-z0-9]/gi,"")).join(" ")}
+function makeUsername(){let x=text("usernameInput").replace(/[^a-z0-9]/gi,"").toLowerCase();if(!x)return;$("usernameOut").textContent=[x+"_official","the_"+x,"its_"+x,x+".world","real_"+x,x+"_hub"].join("\n")}
+function makePortfolio(){$("portfolioOut").innerHTML=`<h2>${safe(text("portfolioName"))}</h2><p>${safe(text("portfolioAbout"))}</p><hr><b>Skills</b><p>${safe(text("portfolioSkills"))}</p>`}
+function makeDigitalCard(){$("digitalCardOut").innerHTML=`<h2>${safe(text("digitalName"))}</h2><p>${safe(text("digitalRole"))}</p><p>${safe(text("digitalLink"))}</p><span class="tag">NIKXO DIGITAL CARD</span>`}
+const contentIdeas={Technology:["Explain one useful browser feature.","Make a beginner coding tutorial."],Education:["Create a GK quiz.","Explain one maths shortcut."],Entertainment:["Create an everyday-life meme.","Make a fun quiz."],Motivation:["Share a skill you are learning.","Talk about a small achievement."]};
+function makeContentIdea(){$("contentIdeaOut").textContent=rand(contentIdeas[$("contentType").value])}
+function rand(a){return a[Math.floor(Math.random()*a.length)]}
+function rather(){$("ratherOut").textContent=rand(["Explore space or the deep ocean?","Learn any language or play any instrument?","Build a game or build a website?","Travel to the past or visit the future?"])}
+function truthDare(t){let a=t==="truth"?["What skill do you want to learn?","What is one goal you are proud of?","What is your favourite subject?"]:["Draw a robot in 30 seconds.","Name five countries in 15 seconds.","Write a two-line poem.","Give someone a genuine compliment."];$("truthDareOut").textContent=rand(a)}
+function summarize(){let s=text("summaryInput");if(!s)return;$("summaryOut").textContent=(s.match(/[^.!?]+[.!?]*/g)||[s]).slice(0,2).join(" ").trim()}
+function makeResume(){$("resumeOut").textContent=`${text("resumeName")}\n\nCAREER OBJECTIVE\n${text("resumeObjective")}\n\nEDUCATION\n${text("resumeEducation")}\n\nSKILLS\n${text("resumeSkills")}\n\nPROJECTS\nAdd your projects here.`}
+function saveContentPlan(){let d=text("contentDate"),t=text("contentTitle");if(!d||!t)return;let a=get("contentPlans",[]);a.push({d,t});set("contentPlans",a);renderContentPlans()}
+function renderContentPlans(){$("contentPlanList").innerHTML=get("contentPlans",[]).map((x,i)=>`<div>${safe(x.d)} — ${safe(x.t)} <button class="pink" onclick="removeContentPlan(${i})">×</button></div>`).join("")||"No plans saved."}
+function removeContentPlan(i){removeItem("contentPlans",i,renderContentPlans)}
+function emojiConvert(){let s=text("emojiInput"),m={love:"❤️",music:"🎵",coffee:"☕",happy:"😊",sad:"😢",fire:"🔥",study:"📚",coding:"💻",game:"🎮",friend:"🤝"};$("emojiOut").textContent=s.replace(/\b(love|music|coffee|happy|sad|fire|study|coding|game|friend)\b/gi,w=>m[w.toLowerCase()])}
+function challenge(){$("challengeOut").textContent=rand(["Learn one new word today.","Organize your desk.","Read for ten minutes.","Write three project ideas.","Practise a skill you are learning."])}
+
+/* CYBER */
+function cyberAnswer(ok){$("cyberQuizOut").textContent=ok?"Correct! Never share your OTP with anyone.":"Incorrect. Never share your OTP."}
+
+/* DEVELOPER */
+function runCode(){let s=$("codeEditor").value;$("codeFrame").srcdoc=s}
+function saveCode(){set("savedCode",$("codeEditor").value);notify("Code saved in this browser.")}
+function formatJSON(){try{$("jsonOut").textContent=JSON.stringify(JSON.parse(text("jsonInput")),null,2)}catch(e){$("jsonOut").textContent="Invalid JSON."}}
+function base64(t){let s=text("baseInput");try{$("baseOut").textContent=t==="encode"?btoa(unescape(encodeURIComponent(s))):decodeURIComponent(escape(atob(s)))}catch(e){$("baseOut").textContent="Invalid input."}}
+function hexShow(){$("hexOut").textContent=$("hexInput").value}
+function devIdea(){$("devIdeaOut").textContent=rand(["Build a personal portfolio.","Create a quiz application.","Make a notes manager.","Build a study planner.","Create a digital bookmark tool."])}
+function lesson(){let a={html:"HTML creates the structure of a webpage. Learn headings, paragraphs, links, images and forms.",css:"CSS styles a webpage. Learn selectors, colours, spacing, flexbox and grid.",js:"JavaScript adds behaviour. Learn variables, functions, conditions, arrays and events."};$("lessonOut").textContent=a[$("lessonSelect").value]}
+
+/* INIT */
+function init(){
+ $("year").textContent=new Date().getFullYear();
+ $("visitCount").textContent=get("visits",0)+1;set("visits",get("visits",0)+1);
+ $("myName").value=get("profile","");
+ $("welcome").textContent=get("profile","")?"Welcome, "+get("profile","")+"!":"Set your profile name.";
+ loadNotes();renderTasks();renderGoals();renderProjects();renderBookmarks();renderStudy();renderContentPlans();
+ $("codeEditor").value=get("savedCode",$("codeEditor").value);
+ renderTic();memoryStart();newGuess();newSudoku();focusDisplay();swDisplay();drawSnake();
 }
-renderAll();
+init();
 </script>
 </body>
 </html>
