@@ -3,14 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b18">
-<title>NIKXO CYBER SHIELD V14</title>
+<meta name="theme-color" content="#030817">
+<title>NIKXO CYBER SHIELD V14 ULTIMATE</title>
 
 <style>
 :root{
---bg:#080b18;--panel:#11182b;--card:#17213a;
---text:#f3f6ff;--muted:#9eabc7;--blue:#4d8dff;
---cyan:#19d6d0;--border:#283653;--green:#25d695;
+--bg:#030817;
+--panel:#0b1428;
+--card:#101d34;
+--border:#263b5c;
+--blue:#087cff;
+--cyan:#20d9ee;
+--green:#00e5a0;
+--purple:#a45bff;
+--text:#eaf3ff;
+--muted:#a8bad5;
 }
 *{box-sizing:border-box}
 body{
@@ -18,53 +25,119 @@ margin:0;background:var(--bg);color:var(--text);
 font-family:Arial,sans-serif;
 }
 header{
-padding:22px 16px;text-align:center;
-background:linear-gradient(130deg,#111b3d,#123c65,#10182e);
-border-bottom:1px solid var(--border);
+text-align:center;padding:24px 10px 17px;
+background:linear-gradient(120deg,#06102e,#092a59,#07112b);
+border-bottom:1px solid #153b6a;
 }
-header h1{margin:0;font-size:25px;color:var(--cyan)}
-header p{color:var(--muted)}
+header h1{color:var(--cyan);margin:0;font-size:25px}
+header p{color:#c2d4ee;font-size:12px}
+header h2{color:#42d9ff;margin:10px}
 nav{
-display:flex;gap:8px;overflow:auto;padding:12px;
-background:#0d1426;position:sticky;top:0;z-index:5;
+position:sticky;top:0;z-index:100;
+display:flex;gap:6px;overflow-x:auto;
+padding:10px;background:#080d1e;
+border-bottom:1px solid #1e3150;
 }
-nav button{white-space:nowrap}
 button{
-border:0;border-radius:10px;padding:11px 15px;
-background:var(--blue);color:white;font-weight:bold;
-cursor:pointer;margin:3px;
+background:linear-gradient(120deg,#087cff,#0755c7);
+color:white;border:1px solid #247bff;
+padding:9px 13px;border-radius:8px;
+font-weight:bold;cursor:pointer;
 }
-button:disabled{opacity:.5;cursor:not-allowed}
-input,select,textarea{
-width:100%;padding:12px;margin:7px 0;
-background:#080f20;color:white;
-border:1px solid var(--border);border-radius:9px;
+button:hover{filter:brightness(1.2)}
+nav button{white-space:nowrap;font-size:11px}
+main{max-width:1250px;margin:auto;padding:12px}
+section{margin:17px 0;scroll-margin-top:70px}
+h2{
+font-size:17px;color:var(--green);
+margin:12px 2px;
 }
-section{display:none;padding:18px;max-width:1100px;margin:auto}
-section.active{display:block}
-h2{color:var(--cyan)}
-h3{margin-top:5px}
+h3{font-size:13px;margin:5px 0 8px}
+p{font-size:12px;color:var(--muted);line-height:1.5}
 .grid{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:13px;
+display:grid;
+grid-template-columns:repeat(6,minmax(0,1fr));
+gap:7px;
 }
 .card{
-background:var(--panel);padding:17px;border-radius:15px;
-border:1px solid var(--border);margin-bottom:12px;
+background:linear-gradient(145deg,#111e35,#091326);
+border:1px solid var(--border);
+border-radius:9px;padding:12px 8px;
+text-align:center;min-width:0;
+transition:.2s;
 }
-.card p{color:var(--muted);line-height:1.5}
-.big{font-size:30px;font-weight:bold;color:var(--cyan)}
+.card:hover{
+border-color:var(--cyan);
+transform:translateY(-2px);
+}
+.icon{font-size:23px;margin-bottom:5px}
+.card h3{color:#e8f2ff}
+.card p{margin:4px 0;font-size:11px}
+.card button{width:100%;padding:7px;font-size:11px}
+.welcome{text-align:left}
+.welcome h3{text-align:left}
+.welcome p{text-align:left}
+.welcome button{width:auto}
+.small{font-size:10px;color:var(--muted)}
+.featurebox{
+background:linear-gradient(120deg,#081b36,#11102c);
+border:1px solid #14537b;border-radius:12px;
+padding:12px;margin-top:20px;
+box-shadow:0 0 20px #06385c55;
+}
+.featurebox h2{color:#ffe45e}
+.featurebox .card{border-color:#147c91}
+.featurebox .card h3{color:#fff}
+.featurebox .grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+input,textarea,select{
+width:100%;padding:10px;margin:5px 0;
+border:1px solid #304563;border-radius:7px;
+background:#050d1c;color:white;
+}
+textarea{min-height:75px;resize:vertical}
 .output{
-background:#080f20;border-radius:9px;padding:12px;
-margin-top:10px;overflow-wrap:anywhere;
+background:#050d1c;border:1px solid #243954;
+border-radius:8px;padding:10px;margin:8px 0;
+font-size:12px;white-space:pre-wrap;
+overflow-wrap:anywhere;
 }
-.option{
-display:block;width:100%;text-align:left;
-background:#202d49;margin:9px 0;
+footer{
+text-align:center;padding:25px 10px;
+background:#050b1c;border-top:1px solid #17355c;
+margin-top:20px;
 }
-.option.correct{background:#087c55}
-.option.wrong{background:#a52d43}
-footer{text-align:center;padding:25px;color:var(--muted)}
+footer h2{color:var(--cyan);font-size:20px}
+footer p{font-size:11px}
+.modal{
+display:none;position:fixed;inset:0;
+background:#000c;z-index:200;
+align-items:center;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.modalbox{
+background:#101b32;border:1px solid var(--cyan);
+border-radius:13px;padding:18px;
+width:min(550px,100%);max-height:85vh;overflow:auto;
+}
+.modalbox h2{color:var(--cyan)}
+.close{float:right;background:#a32d47}
+.quizoption{
+display:block;width:100%;margin:8px 0;
+text-align:left;background:#172b49;
+}
+.quizoption.correct{background:#087c55}
+.quizoption.wrong{background:#a52d43}
+@media(max-width:900px){
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.featurebox .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:520px){
+header h1{font-size:20px}
+main{padding:8px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.featurebox .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{padding:10px 6px}
+}
 </style>
 </head>
 
@@ -72,295 +145,241 @@ footer{text-align:center;padding:25px;color:var(--muted)}
 
 <header>
 <h1>⚡ NIKXO CYBER SHIELD V14</h1>
-<p>Smart Digital Hub • Study • Tools • Games • Creator</p>
-<div class="big">V14 ULTIMATE</div>
+<p>Smart Digital Hub • Study • Tools • Games • Creator • Safety • Developer</p>
+<h2>V14 ULTIMATE</h2>
 <p>Created by Nikhil</p>
 </header>
 
 <nav>
-<button onclick="showPage('home')">🏠 Home</button>
-<button onclick="showPage('tools')">🛠 Tools</button>
-<button onclick="showPage('study')">📚 Study</button>
-<button onclick="showPage('games')">🎮 Games</button>
-<button onclick="showPage('creator')">✨ Creator</button>
-<button onclick="showPage('safety')">🛡 Safety</button>
-<button onclick="showPage('developer')">💻 Developer</button>
+<button onclick="go('home')">⌂ Home</button>
+<button onclick="go('dashboard')">▣ Dashboard</button>
+<button onclick="go('tools')">🛠 Tools</button>
+<button onclick="go('study')">♟ Study</button>
+<button onclick="go('games')">🎮 Games</button>
+<button onclick="go('creator')">✨ Creator</button>
+<button onclick="go('cyber')">♢ Cyber</button>
+<button onclick="go('developer')">▣ Developer</button>
+<button onclick="go('newfeatures')">V14 New</button>
+<button onclick="toggleDark()">☾ Dark</button>
 </nav>
 
-<section id="home" class="active">
+<main>
+
+<section id="home">
+<h2>Welcome to NIKXO CYBER SHIELD</h2>
+<div class="card welcome">
+<h3>⚡ Your Digital World</h3>
+<p>Welcome to NIKXO CYBER SHIELD V14. Learn, create, explore and improve your digital skills.</p>
+<button onclick="go('tools')">Explore Tools</button>
+<button onclick="go('study')">Start Learning</button>
+</div>
+</section>
+
+<section id="dashboard">
 <h2>Dashboard</h2>
 <div class="grid">
-<div class="card"><h3>Welcome</h3><p>NIKXO CYBER SHIELD V14 mein aapka swagat hai.</p></div>
-<div class="card"><h3>📝 Quick Notes</h3>
-<textarea id="notes" placeholder="Write your notes..."></textarea>
-<button onclick="saveText('notes')">Save Notes</button>
+
+<div class="card welcome">
+<h3>👑 Welcome</h3>
+<p>NIKXO CYBER SHIELD V14<br>mein aapka swagat hai.</p>
+<p>Make today productive!</p>
 </div>
-<div class="card"><h3>✅ My Tasks</h3>
-<input id="taskInput" placeholder="Enter a task">
+
+<div class="card">
+<h3>📝 Quick Notes</h3>
+<textarea id="notes" placeholder="Write your notes..."></textarea>
+<button onclick="save('notes')">Save Notes</button>
+</div>
+
+<div class="card">
+<h3>✅ My Tasks</h3>
+<input id="taskInput" placeholder="Enter a task...">
 <button onclick="addTask()">Add Task</button>
 <div id="taskList"></div>
 </div>
-<div class="card"><h3>🎯 Daily Goal</h3>
-<input id="goal" placeholder="Write your goal">
-<button onclick="saveText('goal')">Save Goal</button>
+
+<div class="card">
+<h3>🎯 Daily Goal</h3>
+<input id="goal" placeholder="Write your goal...">
+<button onclick="save('goal')">Save Goal</button>
 </div>
+
 </div>
 </section>
 
 <section id="tools">
-<h2>🛠 Smart Tools</h2>
+<h2>All-in-One Tools</h2>
 <div class="grid">
 
-<div class="card">
-<h3>Calculator</h3>
-<input id="calcInput" placeholder="Example: 25*4+10">
-<button onclick="calculate()">Calculate</button>
-<div class="output" id="calcResult"></div>
-</div>
+<div class="card"><div class="icon">🧮</div><h3>Calculator</h3><p>Do basic calculations</p><button onclick="openTool('Calculator')">Open</button></div>
+<div class="card"><div class="icon">％</div><h3>Percentage</h3><p>Calculate percentage</p><button onclick="openTool('Percentage')">Open</button></div>
+<div class="card"><div class="icon">📊</div><h3>Average</h3><p>Find average of numbers</p><button onclick="openTool('Average')">Open</button></div>
+<div class="card"><div class="icon">🔢</div><h3>Table</h3><p>Multiplication Table</p><button onclick="openTool('Table')">Open</button></div>
+<div class="card"><div class="icon">🔑</div><h3>Password Gen</h3><p>Strong password maker</p><button onclick="openTool('Password Gen')">Open</button></div>
+<div class="card"><div class="icon">🎂</div><h3>Age Calculator</h3><p>Calculate your age</p><button onclick="openTool('Age Calculator')">Open</button></div>
 
-<div class="card">
-<h3>Percentage Calculator</h3>
-<input id="percentA" type="number" placeholder="Percentage">
-<input id="percentB" type="number" placeholder="Number">
-<button onclick="percentage()">Calculate</button>
-<div class="output" id="percentResult"></div>
-</div>
+<div class="card"><div class="icon">📋</div><h3>Word Counter</h3><p>Count words & chars</p><button onclick="openTool('Word Counter')">Open</button></div>
+<div class="card"><div class="icon">🔠</div><h3>Case Converter</h3><p>Convert text case</p><button onclick="openTool('Case Converter')">Open</button></div>
+<div class="card"><div class="icon">📏</div><h3>Unit Converter</h3><p>Convert units easily</p><button onclick="openTool('Unit Converter')">Open</button></div>
+<div class="card"><div class="icon">🔳</div><h3>QR Generator</h3><p>Generate QR codes</p><button onclick="openTool('QR Generator')">Open</button></div>
+<div class="card"><div class="icon">🖼</div><h3>Image Compressor</h3><p>Compress images</p><button onclick="openTool('Image Compressor')">Open</button></div>
+<div class="card"><div class="icon">🎨</div><h3>Colour Picker</h3><p>Pick any colour</p><button onclick="openTool('Colour Picker')">Open</button></div>
 
-<div class="card">
-<h3>Average Calculator</h3>
-<input id="averageInput" placeholder="10,20,30,40">
-<button onclick="average()">Calculate Average</button>
-<div class="output" id="averageResult"></div>
-</div>
+<div class="card"><div class="icon">⏱</div><h3>Stopwatch</h3><p>Track time</p><button onclick="openTool('Stopwatch')">Open</button></div>
+<div class="card"><div class="icon">⏱️</div><h3>Focus Timer</h3><p>25 min focus timer</p><button onclick="openTool('Focus Timer')">Open</button></div>
+<div class="card"><div class="icon">📋</div><h3>To-Do List</h3><p>Manage tasks</p><button onclick="go('dashboard')">Open</button></div>
+<div class="card"><div class="icon">🔖</div><h3>Bookmarks</h3><p>Save your links</p><button onclick="openTool('Bookmarks')">Open</button></div>
+<div class="card"><div class="icon">👥</div><h3>Attendance</h3><p>Calculate attendance</p><button onclick="openTool('Attendance')">Open</button></div>
+<div class="card"><div class="icon">🧮</div><h3>EMI Calculator</h3><p>Calculate loan EMI</p><button onclick="openTool('EMI Calculator')">Open</button></div>
 
-<div class="card">
-<h3>Password Strength Checker</h3>
-<input id="passCheck" type="password" placeholder="Enter password">
-<button onclick="checkPassword()">Check</button>
-<div class="output" id="passResult"></div>
-</div>
-
-<div class="card">
-<h3>Word Counter</h3>
-<textarea id="wordInput" placeholder="Write something..."></textarea>
-<button onclick="wordCount()">Count</button>
-<div class="output" id="wordResult"></div>
-</div>
-
-<div class="card">
-<h3>Case Converter</h3>
-<textarea id="caseInput" placeholder="Enter text"></textarea>
-<button onclick="convertCase('upper')">UPPERCASE</button>
-<button onclick="convertCase('lower')">lowercase</button>
-<button onclick="convertCase('title')">Title Case</button>
-<div class="output" id="caseResult"></div>
-</div>
-
-<div class="card">
-<h3>Age Calculator</h3>
-<input id="birthDate" type="date">
-<button onclick="ageCalc()">Calculate Age</button>
-<div class="output" id="ageResult"></div>
-</div>
-
-<div class="card">
-<h3>Multiplication Table</h3>
-<input id="tableNumber" type="number" placeholder="Enter number">
-<button onclick="tableCalc()">Generate</button>
-<div class="output" id="tableResult"></div>
-</div>
-
-<div class="card">
-<h3>Stopwatch</h3>
-<div class="big" id="stopwatch">00:00</div>
-<button onclick="startWatch()">Start</button>
-<button onclick="stopWatch()">Stop</button>
-<button onclick="resetWatch()">Reset</button>
-</div>
-
-<div class="card">
-<h3>Focus Timer</h3>
-<div class="big" id="focusTimer">25:00</div>
-<button onclick="startFocus()">Start 25 Min</button>
-<button onclick="stopFocus()">Stop</button>
-</div>
-
-<div class="card">
-<h3>Random Number</h3>
-<input id="randomMin" type="number" placeholder="Minimum">
-<input id="randomMax" type="number" placeholder="Maximum">
-<button onclick="randomNumber()">Generate</button>
-<div class="output" id="randomResult"></div>
-</div>
-
-<div class="card">
-<h3>Color Picker</h3>
-<input id="colorPick" type="color" value="#19d6d0">
-<div class="output" id="colorResult">#19d6d0</div>
-</div>
+<div class="card"><div class="icon">📅</div><h3>Date Difference</h3><p>Find days between dates</p><button onclick="openTool('Date Difference')">Open</button></div>
+<div class="card"><div class="icon">📚</div><h3>Formula Library</h3><p>Maths, Physics, More</p><button onclick="openTool('Formula Library')">Open</button></div>
+<div class="card"><div class="icon">💵</div><h3>Currency Conv.</h3><p>Convert currencies</p><button onclick="openTool('Currency Converter')">Open</button></div>
+<div class="card"><div class="icon">🖨</div><h3>Print / PDF</h3><p>Print or Save PDF</p><button onclick="window.print()">Open</button></div>
+<div class="card"><div class="icon">{ }</div><h3>JSON Formatter</h3><p>Format JSON data</p><button onclick="go('developer')">Open</button></div>
+<div class="card"><div class="icon">🔤</div><h3>Base64 Tool</h3><p>Encode / Decode</p><button onclick="go('developer')">Open</button></div>
 
 </div>
 </section>
 
 <section id="study">
-<h2>📚 Study & Quiz Center</h2>
-<div class="card">
+<h2>Study & Quiz Zone (100+ Questions Each)</h2>
+
+<div class="grid">
+<div class="card"><div class="icon">🌍</div><h3>GK Quiz</h3><p>100+ Qs</p><button onclick="startQuiz('gk')">Start Quiz</button></div>
+<div class="card"><div class="icon">🏛️</div><h3>GS Quiz</h3><p>100+ Qs</p><button onclick="startQuiz('gs')">Start Quiz</button></div>
+<div class="card"><div class="icon">🧮</div><h3>Maths Quiz</h3><p>100+ Qs</p><button onclick="startQuiz('math')">Start Quiz</button></div>
+<div class="card"><div class="icon">🧠</div><h3>Reasoning Quiz</h3><p>100+ Qs</p><button onclick="startQuiz('reason')">Start Quiz</button></div>
+<div class="card"><div class="icon">🧪</div><h3>Science Quiz</h3><p>100+ Qs</p><button onclick="startQuiz('science')">Start Quiz</button></div>
+<div class="card"><div class="icon">📖</div><h3>English Quiz</h3><p>100+ Qs</p><button onclick="startQuiz('english')">Start Quiz</button></div>
+</div>
+
+<div class="grid" style="margin-top:8px">
+<div class="card"><h3>🧑‍🎓 Vocabulary</h3><p>Improve words</p><button onclick="openTool('Vocabulary')">Open</button></div>
+<div class="card"><h3>🗂 Flashcards</h3><p>Practice cards</p><button onclick="openTool('Flashcards')">Open</button></div>
+<div class="card"><h3>📝 Custom Quiz</h3><p>Make your quiz</p><button onclick="openTool('Custom Quiz')">Open</button></div>
+<div class="card"><h3>📅 Exam Countdown</h3><p>Days left for exam</p><button onclick="openTool('Exam Countdown')">Open</button></div>
+<div class="card"><h3>🗓 Study Planner</h3><p>Plan your study</p><button onclick="openTool('Study Planner')">Open</button></div>
+<div class="card"><h3>📰 Current Affairs</h3><p>Read daily news</p><button onclick="openTool('Current Affairs')">Open</button></div>
+</div>
+
+<div class="card" style="margin-top:10px">
 <h3>Quiz Settings</h3>
-<label>Language / भाषा</label>
-<select id="quizLang">
+<select id="language">
 <option value="en">English</option>
 <option value="hi">हिन्दी</option>
 </select>
-<label>Difficulty</label>
-<select id="quizLevel">
-<option value="easy">Easy</option>
-<option value="medium">Medium</option>
-<option value="hard">Hard</option>
+<select id="difficulty">
+<option>Easy</option>
+<option>Medium</option>
+<option>Hard</option>
 </select>
-</div>
-
-<div class="grid">
-<div class="card"><h3>🌍 GK Quiz</h3><button onclick="startQuiz('gk')">Start GK</button></div>
-<div class="card"><h3>🔬 GS Quiz</h3><button onclick="startQuiz('gs')">Start GS</button></div>
-<div class="card"><h3>➗ Maths Quiz</h3><button onclick="startQuiz('math')">Start Maths</button></div>
-<div class="card"><h3>🧠 Reasoning Quiz</h3><button onclick="startQuiz('reason')">Start Reasoning</button></div>
-</div>
-
-<div class="card">
-<h3 id="quizSubject">Select a Quiz</h3>
-<p id="quizProgress">Questions: 0/100</p>
-<div class="big" id="quizTimer">30</div>
-<h3 id="quizQuestion">Your question will appear here.</h3>
-<div id="quizOptions"></div>
-<div class="output" id="quizFeedback"></div>
-<button id="quizNext" onclick="nextQuestion()" disabled>Next Question ➜</button>
-<div class="output" id="quizResult"></div>
-<div id="quizBest"></div>
-</div>
-
-<div class="card">
-<h3>📖 English Vocabulary</h3>
-<p>Curious — जिज्ञासु</p>
-<p>Brave — बहादुर</p>
-<p>Honest — ईमानदार</p>
-<p>Improve — सुधारना</p>
-<p>Knowledge — ज्ञान</p>
-<p>Success — सफलता</p>
 </div>
 </section>
 
 <section id="games">
-<h2>🎮 Mini Games</h2>
+<h2>Games Zone (Offline Games)</h2>
 <div class="grid">
-<div class="card">
-<h3>Number Guess</h3>
-<p>1 से 100 के बीच नंबर पहचानो।</p>
-<input id="guessInput" type="number" placeholder="Your guess">
-<button onclick="guessNumber()">Guess</button>
-<div class="output" id="guessResult"></div>
-</div>
-<div class="card">
-<h3>Rock Paper Scissors</h3>
-<button onclick="rps('Rock')">Rock</button>
-<button onclick="rps('Paper')">Paper</button>
-<button onclick="rps('Scissors')">Scissors</button>
-<div class="output" id="rpsResult"></div>
-</div>
-<div class="card">
-<h3>Quick Maths</h3>
-<div id="quickQuestion"></div>
-<input id="quickAnswer" type="number" placeholder="Answer">
-<button onclick="quickMath()">Check</button>
-<div class="output" id="quickResult"></div>
-</div>
+<div class="card"><div class="icon">🔢</div><h3>Number Guess</h3><p>Guess 1 to 100</p><button onclick="openTool('Number Guess')">Play</button></div>
+<div class="card"><div class="icon">✋</div><h3>Rock Paper Scissors</h3><p>Challenge computer</p><button onclick="openTool('Rock Paper Scissors')">Play</button></div>
+<div class="card"><div class="icon">⭕</div><h3>Tic Tac Toe</h3><p>Classic game</p><button onclick="openTool('Tic Tac Toe')">Play</button></div>
+<div class="card"><div class="icon">▣</div><h3>Memory Match</h3><p>Match the pairs</p><button onclick="openTool('Memory Match')">Play</button></div>
+<div class="card"><div class="icon">⚡</div><h3>Reaction Test</h3><p>Test your reflex</p><button onclick="openTool('Reaction Test')">Play</button></div>
+<div class="card"><div class="icon">➕</div><h3>Quick Maths</h3><p>Fast calculation</p><button onclick="openTool('Quick Maths')">Play</button></div>
+<div class="card"><div class="icon">🔠</div><h3>Word Scramble</h3><p>Unscramble words</p><button onclick="openTool('Word Scramble')">Play</button></div>
+<div class="card"><div class="icon">🐍</div><h3>Snake Game</h3><p>Eat food & grow</p><button onclick="openTool('Snake Game')">Play</button></div>
+<div class="card"><div class="icon">🔢</div><h3>Sudoku Mini</h3><p>4x4 sudoku</p><button onclick="openTool('Sudoku Mini')">Play</button></div>
+<div class="card"><div class="icon">🎮</div><h3>More Games</h3><p>More coming soon</p><button onclick="openTool('More Games')">Explore</button></div>
 </div>
 </section>
 
 <section id="creator">
-<h2>✨ Creator Studio</h2>
+<h2>GEN-Z Creator Studio</h2>
 <div class="grid">
-<div class="card">
-<h3>Bio Generator</h3>
-<input id="bioName" placeholder="Your name">
-<input id="bioInterest" placeholder="Your interest">
-<button onclick="makeBio()">Generate Bio</button>
-<div class="output" id="bioResult"></div>
-</div>
-<div class="card">
-<h3>Caption Generator</h3>
-<button onclick="makeCaption()">Generate Caption</button>
-<div class="output" id="captionResult"></div>
-</div>
-<div class="card">
-<h3>Hashtag Generator</h3>
-<input id="hashTopic" placeholder="Topic">
-<button onclick="makeHashtags()">Generate</button>
-<div class="output" id="hashResult"></div>
-</div>
-<div class="card">
-<h3>Username Ideas</h3>
-<input id="userTopic" placeholder="Your keyword">
-<button onclick="makeUsername()">Generate</button>
-<div class="output" id="usernameResult"></div>
-</div>
+<div class="card"><div class="icon">👤</div><h3>Bio Generator</h3><p>Create your bio</p><button onclick="openTool('Bio Generator')">Open</button></div>
+<div class="card"><div class="icon">🖼️</div><h3>Caption Generator</h3><p>Trendy captions</p><button onclick="openTool('Caption Generator')">Open</button></div>
+<div class="card"><div class="icon">#️⃣</div><h3>Hashtag Generator</h3><p>Best hashtags</p><button onclick="openTool('Hashtag Generator')">Open</button></div>
+<div class="card"><div class="icon">👤</div><h3>Username Generator</h3><p>Unique usernames</p><button onclick="openTool('Username Generator')">Open</button></div>
+<div class="card"><div class="icon">🗂</div><h3>Portfolio Maker</h3><p>Build portfolio</p><button onclick="openTool('Portfolio Maker')">Open</button></div>
+<div class="card"><div class="icon">📇</div><h3>Digital Card Maker</h3><p>Create digital card</p><button onclick="openTool('Digital Card Maker')">Open</button></div>
+<div class="card"><div class="icon">💡</div><h3>Content Ideas</h3><p>Get new ideas</p><button onclick="openTool('Content Ideas')">Open</button></div>
+<div class="card"><div class="icon">🔮</div><h3>Would You Rather</h3><p>Fun questions</p><button onclick="openTool('Would You Rather')">Open</button></div>
+<div class="card"><div class="icon">🌹</div><h3>Truth or Dare</h3><p>Safe & fun</p><button onclick="openTool('Truth or Dare')">Open</button></div>
+<div class="card"><div class="icon">📄</div><h3>Text Summarizer</h3><p>Summarize text</p><button onclick="openTool('Text Summarizer')">Open</button></div>
+<div class="card"><div class="icon">📃</div><h3>Resume Builder</h3><p>Build resume</p><button onclick="openTool('Resume Builder')">Open</button></div>
+<div class="card"><div class="icon">🗓</div><h3>Content Calendar</h3><p>Plan content</p><button onclick="openTool('Content Calendar')">Open</button></div>
+<div class="card"><div class="icon">🎭</div><h3>Emoji Translator</h3><p>Text to emojis</p><button onclick="openTool('Emoji Translator')">Open</button></div>
+<div class="card"><div class="icon">🏆</div><h3>Positive Challenge</h3><p>Get challenge</p><button onclick="openTool('Positive Challenge')">Open</button></div>
+<div class="card"><div class="icon">🛠</div><h3>More Creator Tools</h3><p>More coming soon</p><button onclick="openTool('More Creator Tools')">Explore</button></div>
 </div>
 </section>
 
-<section id="safety">
-<h2>🛡 Cyber Safety Center</h2>
+<section id="cyber">
+<h2>Cyber Safety Center</h2>
 <div class="grid">
-<div class="card"><h3>Phishing Awareness</h3><p>Unknown links par click mat karo. Website ka address check karo. Suspicious attachments se bacho.</p></div>
-<div class="card"><h3>Account Security</h3><p>Strong unique passwords rakho. Two-factor authentication enable karo. OTP kisi ko mat batao.</p></div>
-<div class="card"><h3>Privacy Protection</h3><p>Personal information public mat karo. App permissions check karo. Unknown people ko sensitive details mat bhejo.</p></div>
-<div class="card"><h3>Scam Awareness</h3><p>Free gifts, fake offers aur urgent payment messages ko verify karo. Paise bhejne se pehle trusted adult se baat karo.</p></div>
+<div class="card"><div class="icon">🚨</div><h3>Phishing Awareness</h3><p>Stay alert online</p><button onclick="openTool('Phishing Awareness')">Read</button></div>
+<div class="card"><div class="icon">🛡️</div><h3>Security Checklist</h3><p>Secure your accounts</p><button onclick="openTool('Security Checklist')">Open</button></div>
+<div class="card"><div class="icon">🔐</div><h3>Privacy Checklist</h3><p>Check privacy</p><button onclick="openTool('Privacy Checklist')">Open</button></div>
+<div class="card"><div class="icon">⚠️</div><h3>Scam Awareness</h3><p>Avoid online scams</p><button onclick="openTool('Scam Awareness')">Read</button></div>
+<div class="card"><div class="icon">🌐</div><h3>Safe Browsing</h3><p>Browse safely</p><button onclick="openTool('Safe Browsing')">Read</button></div>
+<div class="card"><div class="icon">🔒</div><h3>Cyber Quiz</h3><p>Test your knowledge</p><button onclick="startQuiz('cyber')">Start</button></div>
 </div>
 </section>
 
 <section id="developer">
-<h2>💻 Developer Studio</h2>
+<h2>Developer Studio</h2>
 <div class="grid">
-<div class="card">
-<h3>HTML Playground</h3>
-<textarea id="htmlCode" rows="7" placeholder="<h1>Hello World</h1>"></textarea>
-<button onclick="runHTML()">Run Code</button>
-<iframe id="htmlPreview" sandbox style="width:100%;height:180px;background:white;border:0"></iframe>
+<div class="card"><div class="icon">‹›</div><h3>Code Playground</h3><p>HTML / CSS / JS</p><button onclick="openTool('Code Playground')">Open</button></div>
+<div class="card"><div class="icon">{ }</div><h3>JSON Formatter</h3><p>Format JSON</p><button onclick="openTool('JSON Formatter')">Open</button></div>
+<div class="card"><div class="icon">🔤</div><h3>Base64 Tool</h3><p>Encode / Decode</p><button onclick="openTool('Base64 Tool')">Open</button></div>
+<div class="card"><div class="icon">🎨</div><h3>HEX Colour Helper</h3><p>Find HEX code</p><button onclick="openTool('HEX Colour Helper')">Open</button></div>
+<div class="card"><div class="icon">🗂️</div><h3>Project Ideas</h3><p>Get project ideas</p><button onclick="openTool('Project Ideas')">Open</button></div>
+<div class="card"><div class="icon">📚</div><h3>Coding Lessons</h3><p>Learn basics</p><button onclick="openTool('Coding Lessons')">Open</button></div>
 </div>
-<div class="card">
-<h3>JSON Formatter</h3>
-<textarea id="jsonInput" placeholder='{"name":"Nikhil"}'></textarea>
-<button onclick="formatJSON()">Format JSON</button>
-<div class="output" id="jsonResult"></div>
-</div>
-<div class="card">
-<h3>Base64 Encoder / Decoder</h3>
-<textarea id="baseInput" placeholder="Enter text"></textarea>
-<button onclick="baseEncode()">Encode</button>
-<button onclick="baseDecode()">Decode</button>
-<div class="output" id="baseResult"></div>
+</section>
+
+<section id="newfeatures">
+<div class="featurebox">
+<h2>⚡ V14 New Features</h2>
+<div class="grid">
+<div class="card"><div class="icon">🔴</div><h3>400+ Quiz Questions</h3><p>All subjects</p><button onclick="go('study')">Explore</button></div>
+<div class="card"><div class="icon">⏱️</div><h3>Quiz Timer</h3><p>Test with timer</p><button onclick="go('study')">Explore</button></div>
+<div class="card"><div class="icon">🟢</div><h3>Performance Stats</h3><p>Track your progress</p><button onclick="showStats()">View Stats</button></div>
+<div class="card"><div class="icon">♧</div><h3>More Themes</h3><p>Custom themes</p><button onclick="toggleDark()">Change Theme</button></div>
+<div class="card"><div class="icon">⭐</div><h3>Favorites</h3><p>Save your favorites</p><button onclick="openTool('Favorites')">Open</button></div>
+<div class="card"><div class="icon">📥</div><h3>Export / Import</h3><p>Backup data</p><button onclick="backupData()">Backup Data</button></div>
 </div>
 </div>
 </section>
 
+</main>
+
 <footer>
-NIKXO CYBER SHIELD V14 ULTIMATE<br>
-Created by Nikhil • Learn • Create • Explore
+<h2>🛡 NIKXO CYBER SHIELD</h2>
+<p>V14 ULTIMATE EDITION</p>
+<p>Created & Owned by Nikhil</p>
+<p>© 2026 NIKXO. All Rights Reserved.</p>
+<p>Built for learning, creativity, productivity & secure digital life.</p>
 </footer>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<button class="close" onclick="closeModal()">✕ Close</button>
+<div id="modalContent"></div>
+</div>
+</div>
 
 <script>
 const $=id=>document.getElementById(id);
-const KEY="nikxo_";
+const KEY="nikxo_v14_";
 
-function showPage(id){
-document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
-$(id).classList.add("active");
-window.scrollTo(0,0);
+function go(id){
+$(id).scrollIntoView({behavior:"smooth"});
 }
-
-function saveText(id){
+function save(id){
 localStorage.setItem(KEY+id,$(id).value);
 alert("Saved successfully!");
 }
-
 ["notes","goal"].forEach(id=>{
 $(id).value=localStorage.getItem(KEY+id)||"";
 });
@@ -368,351 +387,452 @@ $(id).value=localStorage.getItem(KEY+id)||"";
 function addTask(){
 let v=$("taskInput").value.trim();
 if(!v)return;
-let tasks=JSON.parse(localStorage.getItem(KEY+"tasks")||"[]");
-tasks.push(v);
-localStorage.setItem(KEY+"tasks",JSON.stringify(tasks));
+let a=JSON.parse(localStorage.getItem(KEY+"tasks")||"[]");
+a.push(v);
+localStorage.setItem(KEY+"tasks",JSON.stringify(a));
 $("taskInput").value="";
 renderTasks();
 }
 function renderTasks(){
 let box=$("taskList");
 box.replaceChildren();
-let tasks=JSON.parse(localStorage.getItem(KEY+"tasks")||"[]");
-tasks.forEach((t,i)=>{
-let row=document.createElement("p");
-row.textContent="☐ "+t+" ";
+let a=JSON.parse(localStorage.getItem(KEY+"tasks")||"[]");
+a.forEach((v,i)=>{
+let p=document.createElement("p");
+p.textContent="☑ "+v+" ";
 let b=document.createElement("button");
-b.textContent="Delete";
+b.textContent="✕";
 b.onclick=()=>{
-tasks.splice(i,1);
-localStorage.setItem(KEY+"tasks",JSON.stringify(tasks));
+a.splice(i,1);
+localStorage.setItem(KEY+"tasks",JSON.stringify(a));
 renderTasks();
 };
-row.appendChild(b);box.appendChild(row);
+p.appendChild(b);
+box.appendChild(p);
 });
 }
 renderTasks();
 
-function calculate(){
+function toggleDark(){
+document.body.classList.toggle("light");
+if(document.body.classList.contains("light")){
+document.body.style.background="#eaf1ff";
+document.body.style.color="#10203a";
+}else{
+document.body.style.background="var(--bg)";
+document.body.style.color="var(--text)";
+}
+}
+
+function openTool(name){
+let html="<h2>"+name+"</h2>";
+
+if(name==="Calculator"){
+html+=`<input id="toolInput" placeholder="Example: 25*4+10">
+<button onclick="toolCalc()">Calculate</button><div class="output" id="toolOut"></div>`;
+}
+else if(name==="Percentage"){
+html+=`<input id="p1" type="number" placeholder="Percentage">
+<input id="p2" type="number" placeholder="Number">
+<button onclick="$('toolOut').textContent=Number($('p1').value)*Number($('p2').value)/100">Calculate</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Average"){
+html+=`<input id="avg" placeholder="10,20,30">
+<button onclick="let a=$('avg').value.split(',').map(Number);$('toolOut').textContent=a.reduce((x,y)=>x+y,0)/a.length"><span>Calculate</span></button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Table"){
+html+=`<input id="tn" type="number" placeholder="Enter number">
+<button onclick="let n=+$('tn').value;$('toolOut').textContent=Array.from({length:10},(_,i)=>n+' × '+(i+1)+' = '+n*(i+1)).join('\\n')">Generate</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Password Gen"){
+html+=`<input id="plen" type="number" value="16" placeholder="Length">
+<button onclick="let n=Math.min(64,Math.max(8,+$('plen').value||16));let s='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%';let v=Array.from({length:n},()=>s[Math.floor(Math.random()*s.length)]).join('');$('toolOut').textContent=v">Generate Password</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Word Counter"){
+html+=`<textarea id="txt" placeholder="Write text"></textarea><button onclick="$('toolOut').textContent='Words: '+($('txt').value.trim()?$('txt').value.trim().split(/\\s+/).length:0)+' | Characters: '+$('txt').value.length">Count</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Case Converter"){
+html+=`<textarea id="txt"></textarea><button onclick="$('toolOut').textContent=$('txt').value.toUpperCase()">UPPERCASE</button><button onclick="$('toolOut').textContent=$('txt').value.toLowerCase()">lowercase</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Age Calculator"){
+html+=`<input id="birth" type="date"><button onclick="let d=new Date($('birth').value);let a=new Date().getFullYear()-d.getFullYear();if(new Date().getMonth()<d.getMonth()||(new Date().getMonth()===d.getMonth()&&new Date().getDate()<d.getDate()))a--;$('toolOut').textContent='Age: '+a+' years'">Calculate</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Colour Picker"||name==="HEX Colour Helper"){
+html+=`<input id="picker" type="color"><div id="toolOut" class="output"></div><button onclick="$('toolOut').textContent=$('picker').value">Get HEX</button>`;
+}
+else if(name==="Stopwatch"){
+html+=`<div class="output" id="watch">00:00</div><button onclick="startStopwatch()">Start</button><button onclick="stopStopwatch()">Stop</button><button onclick="resetStopwatch()">Reset</button>`;
+}
+else if(name==="Focus Timer"){
+html+=`<div class="output" id="focus">25:00</div><button onclick="startFocus()">Start</button><button onclick="stopFocus()">Stop</button>`;
+}
+else if(name==="QR Generator"){
+html+=`<input id="qrText" placeholder="Enter text or link"><button onclick="makeQR()">Generate QR</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="JSON Formatter"){
+html+=`<textarea id="jsonText" placeholder='{"name":"Nikhil"}'></textarea><button onclick="try{$('toolOut').textContent=JSON.stringify(JSON.parse($('jsonText').value),null,2)}catch(e){$('toolOut').textContent='Invalid JSON'}">Format</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Base64 Tool"){
+html+=`<textarea id="baseText"></textarea><button onclick="$('toolOut').textContent=btoa(unescape(encodeURIComponent($('baseText').value)))">Encode</button><button onclick="try{$('toolOut').textContent=decodeURIComponent(escape(atob($('baseText').value)))}catch(e){$('toolOut').textContent='Invalid Base64'}">Decode</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Number Guess"){
+html+=`<p>Guess a number between 1 and 100.</p><input id="guess" type="number"><button onclick="let n=+$('guess').value;$('toolOut').textContent=n===secret?'Correct!':n<secret?'Try higher':'Try lower';if(n===secret)secret=Math.floor(Math.random()*100)+1"><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Rock Paper Scissors"){
+html+=`<button onclick="playRPS('Rock')">Rock</button><button onclick="playRPS('Paper')">Paper</button><button onclick="playRPS('Scissors')">Scissors</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Bio Generator"){
+html+=`<input id="bioName" placeholder="Your name"><input id="bioTopic" placeholder="Your interest"><button onclick="$('toolOut').textContent=$('bioName').value+' | '+$('bioTopic').value+' | Learning and growing every day.'">Generate</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Caption Generator"||name==="Content Ideas"||name==="Positive Challenge"){
+html+=`<button onclick="generateIdea('${name}')">Generate</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Hashtag Generator"){
+html+=`<input id="topic" placeholder="Enter topic"><button onclick="$('toolOut').textContent='#'+$('topic').value.replace(/\\s/g,'')+' #NIKXO #Creator #Explore #Digital'">Generate</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Username Generator"){
+html+=`<input id="topic" placeholder="Enter keyword"><button onclick="$('toolOut').textContent=$('topic').value+'_'+Math.floor(Math.random()*9999)">Generate</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Bookmarks"){
+html+=`<input id="bookmark" placeholder="Paste link"><button onclick="saveBookmark()">Save Link</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Attendance"){
+html+=`<input id="attended" type="number" placeholder="Classes attended"><input id="total" type="number" placeholder="Total classes"><button onclick="$('toolOut').textContent=(100*Number($('attended').value)/Number($('total').value)).toFixed(2)+'%'">Calculate</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="EMI Calculator"){
+html+=`<input id="loan" type="number" placeholder="Loan amount"><input id="rate" type="number" placeholder="Annual interest %"><input id="months" type="number" placeholder="Months"><button onclick="let p=+$('loan').value,r=+$('rate').value/1200,n=+$('months').value,m=r? p*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1):p/n;$('toolOut').textContent='Monthly EMI: '+m.toFixed(2)">Calculate</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Date Difference"){
+html+=`<input type="date" id="date1"><input type="date" id="date2"><button onclick="$('toolOut').textContent=Math.abs(new Date($('date2').value)-new Date($('date1').value))/86400000+' days'">Calculate</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Print / PDF"){
+html+=`<button onclick="window.print()">Print / Save PDF</button>`;
+}
+else if(name==="Formula Library"){
+html+=`<p>Area of square = side × side</p><p>Area of rectangle = length × breadth</p><p>Area of triangle = ½ × base × height</p><p>Speed = Distance ÷ Time</p><p>Force = Mass × Acceleration</p><p>Simple Interest = P × R × T / 100</p>`;
+}
+else if(name==="Phishing Awareness"||name==="Scam Awareness"||name==="Safe Browsing"||name==="Security Checklist"||name==="Privacy Checklist"){
+html+=`<p>🛡️ Never share OTPs or passwords.</p><p>🛡️ Verify links before opening.</p><p>🛡️ Use unique passwords.</p><p>🛡️ Enable two-factor authentication.</p><p>🛡️ Review app permissions and privacy settings.</p><p>🛡️ Ask a trusted adult if an online offer or message seems suspicious.</p>`;
+}
+else if(name==="Code Playground"){
+html+=`<textarea id="code" placeholder="<h1>Hello World</h1>"></textarea><button onclick="$('preview').srcdoc=$('code').value">Run HTML</button><iframe id="preview" sandbox style="width:100%;height:180px;background:white"></iframe>`;
+}
+else if(name==="Image Compressor"){
+html+=`<input type="file" id="imageFile" accept="image/*"><button onclick="compressImage()">Compress Image</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Emoji Translator"){
+html+=`<textarea id="txt" placeholder="Write text"></textarea><button onclick="$('toolOut').textContent=$('txt').value.replace(/love/gi,'❤️').replace(/happy/gi,'😊').replace(/fire/gi,'🔥').replace(/star/gi,'⭐')">Translate</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Text Summarizer"){
+html+=`<textarea id="txt"></textarea><button onclick="$('toolOut').textContent=$('txt').value.split(/[.!?]/).slice(0,3).join('. ')">Summarize</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Would You Rather"||name==="Truth or Dare"){
+html+=`<button onclick="generateIdea('${name}')">Get Question</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Flashcards"){
+html+=`<p>Question: What is HTML?</p><button onclick="$('toolOut').textContent='HTML stands for HyperText Markup Language.'">Show Answer</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Vocabulary"){
+html+=`<p>Curious = जिज्ञासु</p><p>Honest = ईमानदार</p><p>Brave = बहादुर</p><p>Knowledge = ज्ञान</p><p>Improve = सुधारना</p>`;
+}
+else if(name==="Study Planner"||name==="Content Calendar"||name==="Exam Countdown"||name==="Custom Quiz"||name==="Portfolio Maker"||name==="Resume Builder"||name==="Digital Card Maker"||name==="Project Ideas"||name==="Coding Lessons"){
+html+=`<textarea id="savedWork" placeholder="Write your information here..."></textarea><button onclick="localStorage.setItem(KEY+'${name.replace(/[^a-z]/gi,'')}', $('savedWork').value);alert('Saved!')">Save</button>`;
+}
+else if(name==="Currency Converter"){
+html+=`<p>For an approximate calculation, enter your own conversion rate.</p><input id="amount" type="number" placeholder="Amount"><input id="exchange" type="number" placeholder="Conversion rate"><button onclick="$('toolOut').textContent=(+$('amount').value*+$('exchange').value).toFixed(2)">Convert</button><div id="toolOut" class="output"></div>`;
+}
+else if(name==="Unit Converter"){
+html+=`<input id="unit" type="number" placeholder="Kilometres"><button onclick="$('toolOut').textContent=(+$('unit').value*1000)+' metres'">Convert km to metres</button><div id="toolOut" class="output"></div>`;
+}
+else{
+html+=`<p>${name} is part of NIKXO CYBER SHIELD V14.</p><p>Use this workspace to learn, create and explore.</p>`;
+}
+
+$("modalContent").innerHTML=html;
+$("modal").classList.add("show");
+}
+function closeModal(){$("modal").classList.remove("show")}
+
+function toolCalc(){
 try{
-let s=$("calcInput").value;
+let s=$("toolInput").value;
 if(!/^[0-9+\-*/().%\s]+$/.test(s))throw Error();
-let result=Function('"use strict";return ('+s+')')();
-$("calcResult").textContent=Number.isFinite(result)?result:"Invalid";
-}catch(e){$("calcResult").textContent="Invalid calculation";}
+$("toolOut").textContent=Function('"use strict";return ('+s+')')();
+}catch(e){$("toolOut").textContent="Invalid calculation"}
 }
-function percentage(){
-let a=+$("percentA").value,b=+$("percentB").value;
-$("percentResult").textContent=(a*b/100);
+let secret=Math.floor(Math.random()*100)+1;
+function playRPS(u){
+let a=["Rock","Paper","Scissors"],c=a[Math.floor(Math.random()*3)];
+let r=u===c?"Draw":(
+(u==="Rock"&&c==="Scissors")||
+(u==="Paper"&&c==="Rock")||
+(u==="Scissors"&&c==="Paper")?"You win!":"Computer wins!"
+);
+$("toolOut").textContent="You: "+u+" | Computer: "+c+" | "+r;
 }
-function average(){
-let a=$("averageInput").value.split(",").map(Number);
-$("averageResult").textContent=a.length&&a.every(Number.isFinite)?a.reduce((x,y)=>x+y,0)/a.length:"Invalid";
+function generateIdea(name){
+let data={
+"Caption Generator":["Dream big. Work smart.","Create your own journey.","Stay curious. Keep learning.","Small steps, big progress."],
+"Content Ideas":["Create a learning video.","Share a useful website tip.","Make a quiz challenge.","Explain a science fact."],
+"Positive Challenge":["Learn one new thing today.","Organize your study notes.","Help someone with a task.","Read for 20 minutes."],
+"Would You Rather":["Would you rather explore space or the deep ocean?","Would you rather learn coding or design?","Would you rather travel or build something?"],
+"Truth or Dare":["Truth: What skill do you want to learn?","Dare: Write five positive things.","Truth: What is your favourite subject?"]
+};
+let a=data[name]||["Keep learning and creating!"];
+$("toolOut").textContent=a[Math.floor(Math.random()*a.length)];
 }
-function checkPassword(){
-let p=$("passCheck").value,s=0;
-if(p.length>=8)s++;
-if(/[A-Z]/.test(p))s++;
-if(/[a-z]/.test(p))s++;
-if(/[0-9]/.test(p))s++;
-if(/[^A-Za-z0-9]/.test(p))s++;
-$("passResult").textContent=["Very weak","Weak","Fair","Good","Strong","Very strong"][s];
+function saveBookmark(){
+let v=$("bookmark").value.trim();
+if(!v)return;
+let a=JSON.parse(localStorage.getItem(KEY+"bookmarks")||"[]");
+a.push(v);
+localStorage.setItem(KEY+"bookmarks",JSON.stringify(a));
+$("toolOut").textContent=a.join("\n");
 }
-function wordCount(){
-let t=$("wordInput").value;
-$("wordResult").textContent="Words: "+(t.trim()?t.trim().split(/\s+/).length:0)+" | Characters: "+t.length;
+function makeQR(){
+let v=$("qrText").value.trim();
+if(!v)return;
+let img=document.createElement("img");
+img.alt="QR code";
+img.src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data="+encodeURIComponent(v);
+img.style.maxWidth="200px";
+$("toolOut").replaceChildren(img);
 }
-function convertCase(type){
-let t=$("caseInput").value;
-if(type==="upper")t=t.toUpperCase();
-if(type==="lower")t=t.toLowerCase();
-if(type==="title")t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
-$("caseResult").textContent=t;
+function compressImage(){
+let file=$("imageFile").files[0];
+if(!file)return;
+let img=new Image(),url=URL.createObjectURL(file);
+img.onload=()=>{
+let c=document.createElement("canvas");
+let scale=Math.min(1,1200/Math.max(img.width,img.height));
+c.width=img.width*scale;c.height=img.height*scale;
+c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+c.toBlob(blob=>{
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="nikxo-compressed.jpg";
+a.click();
+URL.revokeObjectURL(url);
+$("toolOut").textContent="Compressed image downloaded.";
+},"image/jpeg",.75);
+};
+img.src=url;
 }
-function ageCalc(){
-let d=new Date($("birthDate").value);
-if(isNaN(d))return;
-let now=new Date();
-let age=now.getFullYear()-d.getFullYear();
-if(now.getMonth()<d.getMonth()||(now.getMonth()===d.getMonth()&&now.getDate()<d.getDate()))age--;
-$("ageResult").textContent="Age: "+age+" years";
+
+let sw=0,swInterval=null,focusSeconds=1500,focusInterval=null;
+function startStopwatch(){
+if(swInterval)return;
+swInterval=setInterval(()=>{
+sw++;
+let el=document.getElementById("watch");
+if(el)el.textContent=Math.floor(sw/60)+":"+String(sw%60).padStart(2,"0");
+},1000);
 }
-function tableCalc(){
-let n=+$("tableNumber").value;
-$("tableResult").textContent=Array.from({length:10},(_,i)=>`${n} × ${i+1} = ${n*(i+1)}`).join("\n");
-}
-let watch=0,watchTimer=null;
-function drawWatch(){
-$("stopwatch").textContent=String(Math.floor(watch/60)).padStart(2,"0")+":"+String(watch%60).padStart(2,"0");
-}
-function startWatch(){if(!watchTimer)watchTimer=setInterval(()=>{watch++;drawWatch()},1000)}
-function stopWatch(){clearInterval(watchTimer);watchTimer=null}
-function resetWatch(){stopWatch();watch=0;drawWatch()}
-let focusSeconds=1500,focusInterval=null;
-function drawFocus(){
-$("focusTimer").textContent=String(Math.floor(focusSeconds/60)).padStart(2,"0")+":"+String(focusSeconds%60).padStart(2,"0");
-}
+function stopStopwatch(){clearInterval(swInterval);swInterval=null}
+function resetStopwatch(){stopStopwatch();sw=0;let el=document.getElementById("watch");if(el)el.textContent="00:00"}
 function startFocus(){
 if(focusInterval)return;
 focusInterval=setInterval(()=>{
-if(focusSeconds>0){focusSeconds--;drawFocus()}
-else{stopFocus();alert("Focus session completed!")}
+if(focusSeconds>0)focusSeconds--;
+let el=document.getElementById("focus");
+if(el)el.textContent=Math.floor(focusSeconds/60)+":"+String(focusSeconds%60).padStart(2,"0");
+else stopFocus();
+if(focusSeconds===0){stopFocus();alert("Focus session completed!")}
 },1000);
 }
 function stopFocus(){clearInterval(focusInterval);focusInterval=null}
-function randomNumber(){
-let a=+$("randomMin").value,b=+$("randomMax").value;
-if(a>b)[a,b]=[b,a];
-$("randomResult").textContent=Math.floor(Math.random()*(b-a+1))+a;
-}
-$("colorPick").oninput=()=>{$("colorResult").textContent=$("colorPick").value;$("colorResult").style.color=$("colorPick").value};
 
-let secret=Math.floor(Math.random()*100)+1;
-function guessNumber(){
-let n=+$("guessInput").value;
-$("guessResult").textContent=n===secret?"Correct! New number generated.":n<secret?"Try a higher number.":"Try a lower number.";
-if(n===secret)secret=Math.floor(Math.random()*100)+1;
-}
-function rps(user){
-let choices=["Rock","Paper","Scissors"];
-let cpu=choices[Math.floor(Math.random()*3)];
-let result=user===cpu?"Draw":(
-(user==="Rock"&&cpu==="Scissors")||
-(user==="Paper"&&cpu==="Rock")||
-(user==="Scissors"&&cpu==="Paper")?"You win!":"Computer wins!"
-);
-$("rpsResult").textContent="You: "+user+" | Computer: "+cpu+" | "+result;
-}
-let qa,qb;
-function newQuick(){
-qa=Math.floor(Math.random()*20)+1;qb=Math.floor(Math.random()*20)+1;
-$("quickQuestion").textContent=qa+" + "+qb+" = ?";
-}
-function quickMath(){
-$("quickResult").textContent=+$("quickAnswer").value===qa+qb?"Correct!":"Try again!";
-newQuick();$("quickAnswer").value="";
-}
-newQuick();
+/* QUIZ SYSTEM */
+const quizData={gk:[],gs:[],math:[],reason:[],science:[],english:[],cyber:[]};
 
-function makeBio(){
-$("bioResult").textContent=$("bioName").value+" | "+$("bioInterest").value+" | Learning, creating and growing every day.";
-}
-let captions=["Dream big. Work smart.","Create your own journey.","Small steps, big progress.","Stay curious. Keep learning."];
-function makeCaption(){$("captionResult").textContent=captions[Math.floor(Math.random()*captions.length)]}
-function makeHashtags(){
-let t=$("hashTopic").value.trim().replace(/\s+/g,"");
-$("hashResult").textContent="#"+t+" #NIKXO #Creator #Explore #Learn #DigitalWorld";
-}
-function makeUsername(){
-let t=$("userTopic").value.trim().replace(/\s+/g,"");
-$("usernameResult").textContent=t+"_"+Math.floor(100+Math.random()*900)+" | The"+t+" | Real"+t;
-}
-function runHTML(){
-$("htmlPreview").srcdoc=$("htmlCode").value;
-}
-function formatJSON(){
-try{$("jsonResult").textContent=JSON.stringify(JSON.parse($("jsonInput").value),null,2)}
-catch(e){$("jsonResult").textContent="Invalid JSON"}
-}
-function baseEncode(){
-try{$("baseResult").textContent=btoa(unescape(encodeURIComponent($("baseInput").value)))}
-catch(e){$("baseResult").textContent="Could not encode"}
-}
-function baseDecode(){
-try{$("baseResult").textContent=decodeURIComponent(escape(atob($("baseInput").value)))}
-catch(e){$("baseResult").textContent="Invalid Base64"}
-}
+const facts={
+gk:[
+["What is the capital of India?","भारत की राजधानी क्या है?","New Delhi","नई दिल्ली","Mumbai","मुंबई","Kolkata","कोलकाता","Chennai","चेन्नई",0],
+["Which is the largest planet?","सबसे बड़ा ग्रह कौन सा है?","Jupiter","बृहस्पति","Mars","मंगल","Earth","पृथ्वी","Venus","शुक्र",0],
+["Which is the national animal of India?","भारत का राष्ट्रीय पशु कौन है?","Tiger","बाघ","Lion","शेर","Elephant","हाथी","Horse","घोड़ा",0],
+["Which is the largest ocean?","सबसे बड़ा महासागर कौन सा है?","Pacific","प्रशांत","Atlantic","अटलांटिक","Indian","हिंद","Arctic","आर्कटिक",0],
+["Who wrote India's national anthem?","भारत का राष्ट्रगान किसने लिखा?","Rabindranath Tagore","रवीन्द्रनाथ टैगोर","Mahatma Gandhi","महात्मा गांधी","Premchand","प्रेमचंद","Nehru","नेहरू",0],
+["What is the currency of Japan?","जापान की मुद्रा क्या है?","Yen","येन","Dollar","डॉलर","Euro","यूरो","Rupee","रुपया",0],
+["Which is the highest mountain?","सबसे ऊंचा पर्वत कौन सा है?","Mount Everest","माउंट एवरेस्ट","K2","के2","Nanda Devi","नंदा देवी","Kilimanjaro","किलिमंजारो",0],
+["How many continents are there?","कितने महाद्वीप हैं?","Seven","सात","Five","पांच","Six","छह","Eight","आठ",0],
+["Which planet is called the Red Planet?","लाल ग्रह किसे कहते हैं?","Mars","मंगल","Venus","शुक्र","Jupiter","बृहस्पति","Saturn","शनि",0],
+["What is India's national flower?","भारत का राष्ट्रीय फूल क्या है?","Lotus","कमल","Rose","गुलाब","Lily","लिली","Sunflower","सूरजमुखी",0]
+],
+gs:[
+["What is the chemical formula of water?","पानी का रासायनिक सूत्र क्या है?","H2O","एच2ओ","CO2","सीओ2","O2","ओ2","NaCl","एनएसीएल",0],
+["Which organ pumps blood?","कौन सा अंग रक्त पंप करता है?","Heart","हृदय","Lungs","फेफड़े","Brain","मस्तिष्क","Kidney","गुर्दा",0],
+["What is the SI unit of force?","बल की SI इकाई क्या है?","Newton","न्यूटन","Joule","जूल","Watt","वाट","Pascal","पास्कल",0],
+["Which vitamin comes from sunlight?","धूप से कौन सा विटामिन मिलता है?","Vitamin D","विटामिन डी","Vitamin A","विटामिन ए","Vitamin C","विटामिन सी","Vitamin B","विटामिन बी",0],
+["What is the boiling point of water at sea level?","समुद्र तल पर पानी का क्वथनांक क्या है?","100°C","100 डिग्री","50°C","50 डिग्री","80°C","80 डिग्री","120°C","120 डिग्री",0],
+["Which plant part absorbs water?","पौधे का कौन सा भाग पानी सोखता है?","Root","जड़","Leaf","पत्ती","Flower","फूल","Stem","तना",0],
+["What is the hardest natural substance?","सबसे कठोर प्राकृतिक पदार्थ क्या है?","Diamond","हीरा","Gold","सोना","Iron","लोहा","Silver","चांदी",0],
+["Which gas is most abundant in air?","हवा में सबसे अधिक कौन सी गैस है?","Nitrogen","नाइट्रोजन","Oxygen","ऑक्सीजन","Hydrogen","हाइड्रोजन","Carbon dioxide","कार्बन डाइऑक्साइड",0],
+["What is the pH of pure water?","शुद्ध पानी का pH कितना है?","7","7","5","5","9","9","2","2",0],
+["Which blood cells carry oxygen?","कौन सी रक्त कोशिकाएं ऑक्सीजन ले जाती हैं?","Red blood cells","लाल रक्त कोशिकाएं","White blood cells","श्वेत रक्त कोशिकाएं","Platelets","प्लेटलेट्स","None","कोई नहीं",0]
+],
+science:[
+["Which planet is nearest to the Sun?","सूर्य के सबसे निकट ग्रह कौन सा है?","Mercury","बुध","Venus","शुक्र","Earth","पृथ्वी","Mars","मंगल",0],
+["What is the unit of electric current?","विद्युत धारा की इकाई क्या है?","Ampere","एम्पियर","Volt","वोल्ट","Ohm","ओम","Watt","वाट",0]
+],
+english:[
+["What is the opposite of Hot?","Hot का विलोम क्या है?","Cold","ठंडा","Warm","गर्म","Heat","ताप","Fire","आग",0],
+["What is the plural of Child?","Child का बहुवचन क्या है?","Children","बच्चे","Childs","चाइल्ड्स","Childes","चाइल्डेस","Child","बच्चा",0]
+],
+cyber:[
+["What should you never share?","आपको क्या साझा नहीं करना चाहिए?","OTP","ओटीपी","Public news","सार्वजनिक समाचार","Weather","मौसम","Study notes","पढ़ाई के नोट्स",0],
+["What does HTTPS indicate?","HTTPS क्या दर्शाता है?","Encrypted connection","एन्क्रिप्टेड कनेक्शन","A game","एक गेम","A password","एक पासवर्ड","A video","एक वीडियो",0]
+]
+};
 
-/* QUIZ DATABASE */
-const quizData={gk:[],gs:[],math:[],reason:[]};
+Object.keys(facts).forEach(k=>quizData[k].push(...facts[k]));
 
-const gkFacts=[
-["India's capital","भारत की राजधानी","New Delhi","नई दिल्ली","Mumbai","मुंबई","Kolkata","कोलकाता","Chennai","चेन्नई",0],
-["largest planet","सबसे बड़ा ग्रह","Jupiter","बृहस्पति","Mars","मंगल","Earth","पृथ्वी","Venus","शुक्र",0],
-["national animal of India","भारत का राष्ट्रीय पशु","Tiger","बाघ","Lion","शेर","Elephant","हाथी","Horse","घोड़ा",0],
-["largest ocean","सबसे बड़ा महासागर","Pacific","प्रशांत","Atlantic","अटलांटिक","Indian","हिंद","Arctic","आर्कटिक",0],
-["author of India's national anthem","भारत के राष्ट्रगान के लेखक","Rabindranath Tagore","रवीन्द्रनाथ टैगोर","Mahatma Gandhi","महात्मा गांधी","Premchand","प्रेमचंद","Sarojini Naidu","सरोजिनी नायडू",0],
-["currency of Japan","जापान की मुद्रा","Yen","येन","Dollar","डॉलर","Euro","यूरो","Rupee","रुपया",0],
-["highest mountain in the world","विश्व का सबसे ऊंचा पर्वत","Mount Everest","माउंट एवरेस्ट","K2","के2","Kangchenjunga","कंचनजंगा","Nanda Devi","नंदा देवी",0],
-["number of continents","महाद्वीपों की संख्या","Seven","सात","Five","पांच","Six","छह","Eight","आठ",0],
-["Red Planet","लाल ग्रह","Mars","मंगल","Venus","शुक्र","Jupiter","बृहस्पति","Saturn","शनि",0],
-["national flower of India","भारत का राष्ट्रीय फूल","Lotus","कमल","Rose","गुलाब","Sunflower","सूरजमुखी","Lily","लिली",0]
-];
-
-const gsFacts=[
-["chemical formula of water","पानी का रासायनिक सूत्र","H2O","एच2ओ","CO2","सीओ2","O2","ओ2","NaCl","एनएसीएल",0],
-["organ that pumps blood","रक्त पंप करने वाला अंग","Heart","हृदय","Lungs","फेफड़े","Brain","मस्तिष्क","Kidney","गुर्दा",0],
-["SI unit of force","बल की SI इकाई","Newton","न्यूटन","Joule","जूल","Watt","वाट","Pascal","पास्कल",0],
-["vitamin obtained from sunlight","धूप से मिलने वाला विटामिन","Vitamin D","विटामिन डी","Vitamin A","विटामिन ए","Vitamin C","विटामिन सी","Vitamin B","विटामिन बी",0],
-["boiling point of water at sea level","समुद्र तल पर पानी का क्वथनांक","100°C","100 डिग्री","50°C","50 डिग्री","80°C","80 डिग्री","120°C","120 डिग्री",0],
-["part of plant that absorbs water","पानी सोखने वाला पौधे का भाग","Root","जड़","Leaf","पत्ती","Flower","फूल","Stem","तना",0],
-["hardest natural substance","सबसे कठोर प्राकृतिक पदार्थ","Diamond","हीरा","Gold","सोना","Iron","लोहा","Silver","चांदी",0],
-["most abundant gas in air","हवा में सबसे अधिक पाई जाने वाली गैस","Nitrogen","नाइट्रोजन","Oxygen","ऑक्सीजन","Carbon dioxide","कार्बन डाइऑक्साइड","Hydrogen","हाइड्रोजन",0],
-["pH of pure water","शुद्ध पानी का pH","7","7","5","5","9","9","2","2",0],
-["red pigment in blood","रक्त का लाल रंगद्रव्य","Haemoglobin","हीमोग्लोबिन","Melanin","मेलेनिन","Insulin","इंसुलिन","Keratin","केराटिन",0]
-];
-
-function addFactQuestions(type,facts){
-facts.forEach((f,i)=>{
-let q=[
-"Which is the "+f[0]+"?",
-f[1]+" क्या है?",
-f[2],f[3],f[4],f[5],f[6],f[7],f[8],f[9],f[10]
-];
-quizData[type].push(q);
-});
-}
-
-addFactQuestions("gk",gkFacts);
-addFactQuestions("gs",gsFacts);
-
-/* 100 generated maths questions */
 for(let i=1;i<=100;i++){
-let a,b,op,ans;
-switch(i%5){
-case 0:a=i+12;b=i*2;op="+";ans=a+b;break;
-case 1:a=i*3+20;b=i+5;op="-";ans=a-b;break;
-case 2:a=i%15+2;b=i%9+3;op="×";ans=a*b;break;
-case 3:b=i%10+2;a=b*(i%12+2);op="÷";ans=a/b;break;
-default:a=i*5;b=i*2;op="%";ans=a*b/100;
-}
-let en=op==="%"?`What is ${b}% of ${a}?`:`Solve: ${a} ${op} ${b}`;
-let hi=op==="%"?`${a} का ${b}% कितना है?`:`हल करें: ${a} ${op} ${b}`;
-let opts=[ans,ans+3,ans+5,ans-2];
-quizData.math.push([en,hi,...opts.flatMap(x=>[String(x),String(x)]),0]);
-}
+let a=i+12,b=i*2;
+let ans=a+b;
+quizData.math.push([
+`Solve: ${a} + ${b}`,
+`हल करें: ${a} + ${b}`,
+String(ans),String(ans),
+String(ans+3),String(ans+3),
+String(ans+5),String(ans+5),
+String(ans-2),String(ans-2),0
+]);
 
-/* 100 reasoning questions */
-for(let i=1;i<=100;i++){
-let a=i+2,b=a+2,c=b+2,d=c+2;
+let x=i+2,y=x+2,z=y+2,n=z+2;
 quizData.reason.push([
-`Find the next number: ${a}, ${b}, ${c}, ?`,
-`अगली संख्या बताएं: ${a}, ${b}, ${c}, ?`,
-String(d),String(d),
-String(d+1),String(d+1),
-String(d+3),String(d+3),
-String(d-1),String(d-1),0
+`Find the next number: ${x}, ${y}, ${z}, ?`,
+`अगली संख्या बताएं: ${x}, ${y}, ${z}, ?`,
+String(n),String(n),
+String(n+1),String(n+1),
+String(n+3),String(n+3),
+String(n-1),String(n-1),0
 ]);
 }
 
-/* Add additional generated GK and GS variations */
-for(let i=11;i<=100;i++){
-let base=gkFacts[(i-11)%gkFacts.length];
-let copy=base.slice();
-quizData.gk.push([
-`General knowledge question ${i}: ${base[0]}?`,
-`सामान्य ज्ञान प्रश्न ${i}: ${base[1]} क्या है?`,
-...base.slice(2)
-]);
-let science=gsFacts[(i-11)%gsFacts.length];
-quizData.gs.push([
-`Science question ${i}: ${science[0]}?`,
-`विज्ञान प्रश्न ${i}: ${science[1]} क्या है?`,
-...science.slice(2)
-]);
-}
-
-let currentQuiz="",questions=[],qIndex=0,score=0,correct=0,wrong=0;
-let timer=30,interval=null,locked=false;
-
-function shuffle(arr){
-let a=arr.slice();
-for(let i=a.length-1;i>0;i--){
+function shuffle(a){
+let b=a.slice();
+for(let i=b.length-1;i>0;i--){
 let j=Math.floor(Math.random()*(i+1));
-[a[i],a[j]]=[a[j],a[i]];
+[b[i],b[j]]=[b[j],b[i]];
 }
-return a;
+return b;
 }
+let quizType="",quizQuestions=[],quizIndex=0,quizScore=0,quizRight=0,quizWrong=0,quizTime=30,quizTimer=null,quizLocked=false;
 
 function startQuiz(type){
-clearInterval(interval);
-currentQuiz=type;
-questions=shuffle(quizData[type]).slice(0,100);
-qIndex=0;score=0;correct=0;wrong=0;
-$("quizResult").textContent="";
-$("quizBest").textContent="";
-$("quizSubject").textContent=type.toUpperCase()+" QUIZ";
+quizType=type;
+quizQuestions=shuffle(quizData[type]||[]);
+if(!quizQuestions.length){
+alert("Questions are being prepared for this subject.");
+return;
+}
+quizIndex=0;quizScore=0;quizRight=0;quizWrong=0;
+$("modalContent").innerHTML=`
+<button class="close" onclick="closeModal()">✕ Close</button>
+<h2>${type.toUpperCase()} QUIZ</h2>
+<p>Language: <span id="qLang">English</span></p>
+<p>Difficulty: ${$("difficulty").value}</p>
+<h3 id="qProgress"></h3>
+<h2 id="qTimer">⏱ 30</h2>
+<h3 id="qText"></h3>
+<div id="qOptions"></div>
+<div id="qFeedback" class="output"></div>
+<button id="qNext" onclick="nextQuiz()" disabled>Next Question</button>
+<div id="qResult" class="output"></div>`;
+$("modal").classList.add("show");
 showQuestion();
 }
-
 function showQuestion(){
-clearInterval(interval);
-if(qIndex>=questions.length){finishQuiz();return}
-locked=false;timer=30;
-let q=questions[qIndex];
-let lang=$("quizLang").value;
-$("quizProgress").textContent=`Question ${qIndex+1}/100 | Score: ${score}`;
-$("quizTimer").textContent="⏱️ 30";
-$("quizQuestion").textContent=lang==="hi"?q[1]:q[0];
-$("quizFeedback").textContent="";
-$("quizNext").disabled=true;
-$("quizOptions").replaceChildren();
+clearInterval(quizTimer);
+quizLocked=false;quizTime=30;
+if(quizIndex>=quizQuestions.length){finishQuiz();return}
+let q=quizQuestions[quizIndex],lang=$("language").value;
+$("qLang").textContent=lang==="hi"?"हिन्दी":"English";
+$("qProgress").textContent=`Question ${quizIndex+1}/${quizQuestions.length} | Score ${quizScore}`;
+$("qText").textContent=lang==="hi"?q[1]:q[0];
+$("qTimer").textContent="⏱ 30";
+$("qFeedback").textContent="";
+$("qNext").disabled=true;
+$("qOptions").replaceChildren();
 
-let choices=[
+let opts=[
 {text:lang==="hi"?q[3]:q[2],id:0},
 {text:lang==="hi"?q[5]:q[4],id:1},
 {text:lang==="hi"?q[7]:q[6],id:2},
 {text:lang==="hi"?q[9]:q[8],id:3}
 ];
-
-shuffle(choices).forEach(c=>{
-let btn=document.createElement("button");
-btn.className="option";
-btn.textContent=c.text;
-btn.onclick=()=>answerQuestion(c.id);
-$("quizOptions").appendChild(btn);
+shuffle(opts).forEach(o=>{
+let b=document.createElement("button");
+b.className="quizoption";
+b.textContent=o.text;
+b.onclick=()=>answerQuiz(o.id);
+$("qOptions").appendChild(b);
 });
-
-interval=setInterval(()=>{
-timer--;
-$("quizTimer").textContent="⏱️ "+timer;
-if(timer<=0){
-clearInterval(interval);
-if(!locked){
-locked=true;wrong++;
-$("quizFeedback").textContent="⏰ Time is up!";
-lockOptions();
-$("quizNext").disabled=false;
+quizTimer=setInterval(()=>{
+quizTime--;
+$("qTimer").textContent="⏱ "+quizTime;
+if(quizTime<=0){
+clearInterval(quizTimer);
+if(!quizLocked){
+quizLocked=true;quizWrong++;
+$("qFeedback").textContent="⏰ Time up!";
+lockQuiz();
+$("qNext").disabled=false;
 }
 }
 },1000);
 }
-
-function answerQuestion(selected){
-if(locked)return;
-locked=true;clearInterval(interval);
-let q=questions[qIndex],right=q[10];
-if(selected===right){
-score++;correct++;
-$("quizFeedback").textContent="✅ Correct!";
+function answerQuiz(i){
+if(quizLocked)return;
+quizLocked=true;clearInterval(quizTimer);
+if(i===quizQuestions[quizIndex][10]){
+quizScore++;quizRight++;
+$("qFeedback").textContent="✅ Correct answer!";
 }else{
-wrong++;
-$("quizFeedback").textContent="❌ Incorrect!";
+quizWrong++;
+$("qFeedback").textContent="❌ Incorrect answer!";
 }
-lockOptions();
-$("quizNext").disabled=false;
+lockQuiz();
+$("qNext").disabled=false;
 }
-function lockOptions(){
-document.querySelectorAll("#quizOptions button").forEach(b=>b.disabled=true);
+function lockQuiz(){
+$("qOptions").querySelectorAll("button").forEach(b=>b.disabled=true);
 }
-function nextQuestion(){
-if(!locked)return;
-qIndex++;showQuestion();
+function nextQuiz(){
+if(!quizLocked)return;
+quizIndex++;showQuestion();
 }
 function finishQuiz(){
-clearInterval(interval);
-let accuracy=Math.round(correct/questions.length*100);
-let key=KEY+"best_"+currentQuiz;
+clearInterval(quizTimer);
+let total=quizQuestions.length;
+let accuracy=Math.round(quizRight/total*100);
+let key=KEY+"best_"+quizType;
 let best=Number(localStorage.getItem(key)||0);
-if(score>best){best=score;localStorage.setItem(key,best)}
-$("quizQuestion").textContent="🏆 Quiz Completed!";
-$("quizOptions").replaceChildren();
-$("quizTimer").textContent="Finished";
-$("quizProgress").textContent="100 Questions Completed";
-$("quizResult").textContent=
-`Score: ${score}/100 | Correct: ${correct} | Wrong: ${wrong} | Accuracy: ${accuracy}%`;
-$("quizBest").textContent="🏅 Best Score: "+best;
-$("quizNext").disabled=true;
+if(quizScore>best){best=quizScore;localStorage.setItem(key,best)}
+$("qText").textContent="🏆 Quiz Completed!";
+$("qOptions").replaceChildren();
+$("qTimer").textContent="FINISHED";
+$("qProgress").textContent="All questions completed!";
+$("qResult").textContent=`Score: ${quizScore}/${total} | Correct: ${quizRight} | Wrong: ${quizWrong} | Accuracy: ${accuracy}% | Best: ${best}`;
+$("qNext").disabled=true;
+}
+function showStats(){
+let names=["gk","gs","math","reason","science","english"];
+let s=names.map(n=>n.toUpperCase()+": "+(localStorage.getItem(KEY+"best_"+n)||0)).join("\n");
+alert("🏆 YOUR BEST SCORES\n\n"+s);
+}
+function backupData(){
+let data={};
+for(let i=0;i<localStorage.length;i++){
+let k=localStorage.key(i);
+if(k.startsWith(KEY))data[k]=localStorage.getItem(k);
+}
+let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+let a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="nikxo-backup.json";
+a.click();
+URL.revokeObjectURL(a.href);
 }
 </script>
 </body>
